@@ -27,8 +27,12 @@ namespace Studio.Editor.Modules.BuildManager
             }
         }
 
+        /// <summary>The sizes of the last successful build, or null when it failed or none was made yet.</summary>
+        public BuildSizeReport LastSizeReport { get; private set; }
+
         public BuildOutcome Build(BuildPlan plan)
         {
+            LastSizeReport = null;
             Directory.CreateDirectory(plan.OutputDirectory);
 
             var flags = BuildOptions.None;
@@ -53,6 +57,10 @@ namespace Studio.Editor.Modules.BuildManager
             var report = BuildPipeline.BuildPlayer(options);
             var summary = report.summary;
             var succeeded = summary.result == BuildResult.Succeeded;
+            if (succeeded)
+            {
+                LastSizeReport = BuildSizeCollector.Collect(report);
+            }
 
             return new BuildOutcome
             {

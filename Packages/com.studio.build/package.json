@@ -10,7 +10,8 @@
     "studio",
     "build",
     "deploy",
-    "profiles"
+    "profiles",
+    "size"
   ],
   "author": {
     "name": "JSCode",

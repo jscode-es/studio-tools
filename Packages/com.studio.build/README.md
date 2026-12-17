@@ -1,9 +1,9 @@
 # Studio Build
 
-Módulo de Studio para builds. Incluye el **Build Manager**.
+Módulo de Studio para builds. Incluye el **Build Manager** y el **Build Size**.
 
 - Paquete UPM: `com.studio.build` (requiere el núcleo `com.studio.tools` 0.4.0 o superior)
-- Menú: **Studio > Build and Deploy > Build Manager**
+- Menú: **Studio > Build and Deploy > Build Manager** y **Studio > Build and Deploy > Build Size**
 - Ajustes: **Project Settings > Studio > Build Manager**
 
 ![Ventana Build Manager](Documentation~/images/build-manager.png)
@@ -61,9 +61,36 @@ Los perfiles y el contador viven en `ProjectSettings/StudioBuildManager.asset`, 
 - **Añade `Builds/` al `.gitignore`.** El módulo no toca el `.gitignore` del proyecto.
 - **No sube nada** a tiendas ni a servidores. Eso sería un paso aparte.
 
+## Build Size
+
+Responde a "¿por qué pesa tanto la build?" sin abrir el Editor.log. Cada build correcta hecha con el Build Manager guarda cuánto ocupa cada asset dentro del juego, y la ventana **Studio > Build and Deploy > Build Size** lo muestra.
+
+![Ventana Build Size](Documentation~/images/build-size.png)
+
+- **Categories.** Texturas, mallas, audio, animación, shaders, materiales, escenas y prefabs, etc., con su porcentaje. La primera línea es lo que no son assets empaquetados: motor, código compilado y datos de ejecución.
+- **Folders.** Lo mismo por carpeta. El campo **Folder depth** decide cuántos niveles se agrupan (3 da `Assets/_Project/Art`).
+- **Assets.** Los assets más pesados, con buscador (todas las palabras tienen que coincidir con la ruta, el tipo o la categoría).
+- **Files.** Los archivos que escribió la build (ejecutable, datos, bibliotecas).
+- **Changes.** Aparece al elegir otra build en **Compare with**. Muestra qué categorías y qué assets han crecido o bajado, y cuáles son nuevos o han desaparecido, ordenados por el tamaño del cambio.
+
+Los tamaños son los que Unity da en `BuildReport.packedAssets` y `BuildReport.GetFiles()`: lo que ocupa cada asset ya empaquetado (comprimido o convertido para la plataforma), no el archivo original de `Assets/`. Un mismo archivo puede salir en varias líneas, una por tipo de dato (por ejemplo, un FBX con malla y animaciones).
+
+### Dónde se guarda
+
+- `Library/StudioBuildSize/` guarda las últimas 30 builds de la máquina local (no se versiona). **Delete** quita la seleccionada; la build en sí no se toca.
+- Una copia, `studio-build-size.json`, queda dentro de la carpeta de cada build para poder guardarla con ella.
+- Al terminar una build, la consola dice cuánto ha crecido o bajado respecto a la anterior del mismo perfil y plataforma.
+
+### Límites
+
+- La lista guarda los 2000 assets más grandes; el resto se suma en los totales y se avisa en la ventana. En una comparación, un asset pequeño puede salir como nuevo o desaparecido por eso.
+- Solo se miden builds hechas desde el Build Manager. Las que se lanzan desde **File > Build Settings** no dejan informe de tamaño.
+- Las builds fallidas o detenidas por las comprobaciones previas no guardan tamaños.
+
 ## Estructura del paquete
 
 ```
 Editor/        Modelo (perfiles, planificador, ejecución, informe, historial), ajustes y ventana UI Toolkit
-Tests/Editor/  Tests de versiones, planificador, ejecución, informes, historial, perfiles y argumentos
+Editor/Size/   Build Size: análisis, comparación, almacén de informes y ventana
+Tests/Editor/  Tests de versiones, planificador, ejecución, informes, historial, perfiles, argumentos y tamaños
 ```

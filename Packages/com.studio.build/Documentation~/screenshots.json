@@ -5,6 +5,12 @@
       "menu": "Studio/Build and Deploy/Build Manager",
       "width": 900,
       "height": 720
+    },
+    {
+      "image": "Documentation~/images/build-size.png",
+      "menu": "Studio/Build and Deploy/Build Size",
+      "width": 900,
+      "height": 640
     }
   ]
 }
