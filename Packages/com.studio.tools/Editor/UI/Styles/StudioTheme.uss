@@ -176,3 +176,132 @@
     -unity-font-style: bold;
     -unity-text-align: middle-center;
 }
+
+/* ---- Toolbar: the actions of a window, outside the scrolling content ---- */
+
+.studio-toolbar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    align-items: center;
+    padding: 4px 8px;
+    border-bottom-width: 1px;
+    border-color: var(--unity-colors-default-border);
+}
+
+.studio-toolbar > * {
+    margin-right: 4px;
+}
+
+.studio-toolbar__search {
+    flex-grow: 1;
+    min-width: 140px;
+}
+
+.studio-toolbar__spacer {
+    flex-grow: 1;
+}
+
+/* ---- States: loading, empty and error ---- */
+
+.studio-state {
+    align-items: center;
+    padding: 16px;
+    margin: 8px 0;
+    border-width: 1px;
+    border-radius: 4px;
+    border-color: var(--unity-colors-default-border);
+}
+
+.studio-state__title {
+    -unity-font-style: bold;
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.studio-state__message {
+    opacity: 0.8;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    margin-top: 2px;
+}
+
+.studio-state__progress {
+    align-self: stretch;
+    margin-top: 8px;
+}
+
+.studio-state__buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+.studio-state--error {
+    border-color: rgb(200, 70, 60);
+}
+
+.studio-state--error .studio-state__title {
+    color: rgb(220, 90, 80);
+}
+
+/* ---- Keys, as shown in the Shortcuts window ---- */
+
+.studio-keys {
+    -unity-font-style: bold;
+    padding: 1px 6px;
+    margin-right: 6px;
+    border-width: 1px;
+    border-radius: 3px;
+    border-color: var(--unity-colors-default-border);
+    white-space: normal;
+}
+
+/* ---- Compact density: the user's choice in Project Settings > Studio ---- */
+
+.studio-density-compact .studio-root {
+    padding: 6px;
+}
+
+.studio-density-compact .studio-subtitle {
+    margin-bottom: 4px;
+}
+
+.studio-density-compact .studio-section-title {
+    margin-top: 6px;
+    margin-bottom: 2px;
+}
+
+.studio-density-compact .studio-card {
+    padding: 4px;
+    margin-bottom: 2px;
+}
+
+.studio-density-compact .studio-toolbar {
+    padding: 2px 6px;
+}
+
+.studio-density-compact .studio-state {
+    padding: 8px;
+    margin: 4px 0;
+}
+
+.studio-density-compact .unity-base-field {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.studio-density-compact .unity-button {
+    margin-top: 1px;
+    margin-bottom: 1px;
+}
+
+.studio-density-compact .unity-foldout__content {
+    margin-bottom: 2px;
+}
+
+.studio-density-compact .unity-help-box {
+    margin-top: 2px;
+    margin-bottom: 2px;
+}

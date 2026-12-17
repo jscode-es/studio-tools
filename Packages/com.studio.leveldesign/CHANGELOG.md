@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [Unreleased]
 
 ### Added
+- The Prefab Painter lists its Scene view controls in `Studio > Help > Shortcuts` (`IStudioShortcutSource`).
 - Prefab Painter: **slope and height limits** in the palette (Min slope, Max slope, Limit by height, Lowest height, Highest height). The brush and the path placement leave out the spots where the ground is too flat, too steep, too low or too high. Along a path the slope only counts with Drop onto surface on, and the result says how many prefabs were left out.
 - `PlacementMask`: the rule behind the limits, plain C# with tests.
 - Prefab Painter: **Along a path**. Places the palette's prefabs at a fixed distance along a path, with side offset, random side shift, follow-the-path rotation, extra turn, drop onto surface and an optional closed loop. One Undo step.

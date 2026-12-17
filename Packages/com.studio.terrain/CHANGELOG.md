@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [Unreleased]
 
 ### Added
+- **Saved reliefs**: the noise settings of the Shape section can be saved by name, loaded and deleted. They are stored for each person in `UserSettings`, not in the project.
 - **Water erosion** (`HydraulicErosion`): droplets roll downhill, pick up soil where they are fast and drop it where they slow down, cutting valleys and building fans of sediment. Droplets, seed, inertia and carrying capacity are configurable; the same seed gives the same result. Cancel leaves the terrain unchanged.
 - **Vegetation**: a rules asset (`TerrainVegetationRules`) places trees and bushes on the terrain's own tree system by height and slope bands with soft edges, density per 1000 m2, clumps and clearings, a minimum distance and a random scale. Rules earlier in the list get their instances first, and an instance limit protects the frame rate. One Undo step; a Remove all trees button.
 - `VegetationScatter`: the placement maths, plain C# with tests.
