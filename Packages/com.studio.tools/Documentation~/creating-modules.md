@@ -75,3 +75,7 @@ El módulo aparece automáticamente en el Dashboard. No se necesita ningún regi
 ## Responsive windows
 
 A module window must adapt to its size: rows wrap, text wraps and there is no horizontal scroll. The core does the scroll handling and marks narrow windows with classes. See [responsive-windows.md](responsive-windows.md) for the rules and the shared classes.
+
+## Documentación
+
+Un módulo no está terminado hasta que está documentado: `README.md` con una captura de cada ventana y, si hace falta, páginas en `Documentation~`. Se ven en **Studio > Help > Documentation** y desde el botón **?** de cada ventana. Ver [writing-documentation.md](writing-documentation.md).

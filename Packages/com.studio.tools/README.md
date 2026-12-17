@@ -6,6 +6,8 @@ Ecosistema de herramientas propias del estudio para el editor de Unity. Un núcl
 - Unity: 6000.0 o superior
 - Menú: **Studio** en la barra superior del editor
 
+![Dashboard: los módulos instalados, agrupados por categoría](Documentation~/images/dashboard.png)
+
 ## Instalación
 
 Studio es el único paquete que se añade a mano. Los demás módulos se instalan desde el editor.
@@ -40,6 +42,8 @@ La ruta es relativa a la carpeta `Packages` del proyecto Unity. Con el proyecto 
 
 Abre **Studio > Settings > Module Manager**. Lista el catálogo (`catalog/modules.json` del repositorio), indica la versión instalada y permite instalar, actualizar y quitar módulos en el proyecto actual. Ver [arquitectura](Documentation~/architecture.md) (ADR-003).
 
+![Module Manager: instalar, actualizar y quitar módulos](Documentation~/images/module-manager.png)
+
 ## Estructura
 
 ```
@@ -57,9 +61,13 @@ Documentation~/
 
 `Dashboard` muestra los módulos instalados. `Settings > Module Manager` instala los disponibles. `Settings > Studio Settings` abre **Project Settings > Studio**, donde cada módulo añade sus ajustes. Las categorías (`Project`, `Assets`, `World Building`, `Level Design`, `Characters`, `Animation`, `Gameplay`, `AI`, `Physics`, `UI and UX`, `Audio`, `Lighting and Rendering`, `Localization`, `Optimization`, `QA and Debug`, `Build and Deploy`, `Settings`, `Help`) aparecen en el menú solo cuando un módulo declara un elemento en ellas, así no hay categorías vacías.
 
+`Help > Documentation` abre esta documentación dentro del editor, con las capturas de cada herramienta. Cada ventana de Studio tiene además un botón **?** en la esquina que abre la documentación de su paquete.
+
 ## Documentación
 
 - [Arquitectura y decisiones](Documentation~/architecture.md)
 - [Cómo crear un módulo](Documentation~/creating-modules.md)
 - [Publicar módulos](Documentation~/publishing-modules.md)
+- [Documentar un módulo](Documentation~/writing-documentation.md)
+- [Ventanas adaptables](Documentation~/responsive-windows.md)
 - [Changelog](CHANGELOG.md)

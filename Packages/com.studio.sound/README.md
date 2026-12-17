@@ -7,6 +7,8 @@ Módulo de Studio para audio. Incluye el **Audio Manager**.
 - Ajustes: **Project Settings > Studio > Audio Manager**
 - Es **independiente**: no depende de ningún otro paquete. Su código de juego vive en el ensamblado `Studio.Runtime.Sound` y se incluye en las builds.
 
+![Ventana Audio Manager](Documentation~/images/audio-manager.png)
+
 ## Qué resuelve
 
 Todos los proyectos reproducen el sonido igual, sin reinventar el sistema cada vez: un asset por sonido, un único punto de entrada y buses de mezcla estándar.

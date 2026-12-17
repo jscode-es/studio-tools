@@ -7,6 +7,8 @@ Módulo de Studio para Gameplay. Da a todos los juegos la misma forma de guardar
 - Ajustes: **Project Settings > Studio > Save System**
 - Es **independiente**: su código de juego vive en el ensamblado `Studio.Runtime.Save` y se incluye en las builds. La ventana y las herramientas de editor no.
 
+![Ventana Save System](Documentation~/images/save-system.png)
+
 ## Qué trae
 
 - **Ranuras de guardado** (`slot`): cada una es un archivo. El nombre solo admite letras, dígitos, `_` y `-`, así que un nombre escrito por un jugador o un comando de consola no puede salirse de la carpeta.

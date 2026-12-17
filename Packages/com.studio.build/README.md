@@ -6,6 +6,8 @@ Módulo de Studio para builds. Incluye el **Build Manager**.
 - Menú: **Studio > Build and Deploy > Build Manager**
 - Ajustes: **Project Settings > Studio > Build Manager**
 
+![Ventana Build Manager](Documentation~/images/build-manager.png)
+
 ## Build Manager
 
 Hace las builds igual para todo el equipo, sin depender de quién las lance. Defines **perfiles** (plataforma, escenas, defines y opciones) y lanzas cualquiera con un clic.

@@ -6,6 +6,8 @@ Módulo de Studio para Characters. Importar y configurar un personaje deja de ll
 - Menú: **Studio > Characters > Character Setup**
 - Es solo de **editor**, salvo un componente opcional (`PlayerAnimatorDriver`, ver abajo).
 
+![Ventana Character Setup](Documentation~/images/character-setup.png)
+
 ## Flujo
 
 Una ventana con cinco secciones, de arriba abajo:

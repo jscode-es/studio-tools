@@ -6,6 +6,8 @@ Módulo de Studio para World Building. Crea la base de los escenarios exteriores
 - Menú: **Studio > World Building > Terrain Toolkit**
 - Es solo de **editor**: no añade nada a las builds. El terreno resultante es un `Terrain` normal de Unity.
 
+![Ventana Terrain Toolkit](Documentation~/images/terrain-toolkit.png)
+
 ## Qué hace
 
 Una ventana con cuatro secciones, de arriba abajo:

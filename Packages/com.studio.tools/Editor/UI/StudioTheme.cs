@@ -20,6 +20,9 @@ namespace Studio.Editor.UI
 
             root.styleSheets.Add(styleSheet);
             StudioResponsive.Install(root);
+
+            // The window adds its own content after this call, so the "?" button is added once that is done.
+            root.schedule.Execute(() => StudioHelpButton.AttachToOwner(root)).ExecuteLater(0);
         }
     }
 }

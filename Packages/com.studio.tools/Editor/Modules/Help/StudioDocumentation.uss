@@ -1,0 +1,250 @@
+/* Documentation viewer: a list of sections on the left and the page on the right. */
+
+.doc-root {
+    flex-direction: row;
+    flex-grow: 1;
+}
+
+.doc-aside {
+    width: 270px;
+    min-width: 200px;
+    flex-shrink: 0;
+    padding: 8px;
+    border-right-width: 1px;
+    border-color: var(--unity-colors-default-border);
+}
+
+.doc-aside__search {
+    margin-bottom: 6px;
+}
+
+.doc-aside__list {
+    flex-grow: 1;
+}
+
+.doc-aside__footer {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top-width: 1px;
+    border-color: var(--unity-colors-default-border);
+}
+
+.doc-aside__status {
+    opacity: 0.7;
+    white-space: normal;
+    margin-top: 4px;
+}
+
+.doc-aside__footer > Button {
+    margin: 0 0 4px 0;
+}
+
+.doc-category {
+    -unity-font-style: bold;
+    opacity: 0.6;
+    font-size: 10px;
+    margin-top: 10px;
+    margin-bottom: 2px;
+    padding-left: 4px;
+}
+
+.doc-item {
+    padding: 3px 6px;
+    margin: 1px 0;
+    border-radius: 3px;
+    white-space: normal;
+}
+
+.doc-item:hover {
+    background-color: rgba(128, 128, 128, 0.2);
+}
+
+.doc-item--sub {
+    margin-left: 14px;
+    opacity: 0.85;
+}
+
+.doc-item--selected {
+    background-color: rgba(50, 120, 215, 0.45);
+    -unity-font-style: bold;
+}
+
+.doc-item__hint {
+    opacity: 0.6;
+    font-size: 10px;
+}
+
+.doc-main {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+.doc-content {
+    padding: 16px 24px 32px 24px;
+    max-width: 860px;
+}
+
+.doc-empty {
+    padding: 24px;
+    white-space: normal;
+    opacity: 0.75;
+}
+
+/* Page content */
+
+.doc-h1 {
+    font-size: 24px;
+    -unity-font-style: bold;
+    white-space: normal;
+    margin-bottom: 8px;
+}
+
+.doc-h2 {
+    font-size: 18px;
+    -unity-font-style: bold;
+    white-space: normal;
+    margin-top: 18px;
+    margin-bottom: 6px;
+    padding-bottom: 3px;
+    border-bottom-width: 1px;
+    border-color: var(--unity-colors-default-border);
+}
+
+.doc-h3 {
+    font-size: 14px;
+    -unity-font-style: bold;
+    white-space: normal;
+    margin-top: 12px;
+    margin-bottom: 4px;
+}
+
+.doc-p {
+    white-space: normal;
+    margin-bottom: 8px;
+}
+
+.doc-li {
+    flex-direction: row;
+    margin-bottom: 3px;
+}
+
+.doc-li__marker {
+    width: 20px;
+    flex-shrink: 0;
+    opacity: 0.7;
+}
+
+.doc-li__text {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    min-width: 0;
+    white-space: normal;
+}
+
+.doc-link {
+    align-self: flex-start;
+    margin: 2px 0 6px 0;
+}
+
+.doc-code {
+    margin: 4px 0 10px 0;
+    padding: 8px 10px;
+    border-radius: 4px;
+    background-color: rgba(0, 0, 0, 0.22);
+}
+
+.doc-code__line {
+    white-space: nowrap;
+    min-height: 14px;
+    opacity: 0.95;
+}
+
+.doc-quote {
+    margin: 4px 0 10px 0;
+    padding: 6px 10px;
+    border-left-width: 3px;
+    border-color: rgb(50, 120, 215);
+    background-color: rgba(50, 120, 215, 0.12);
+    border-radius: 3px;
+    white-space: normal;
+}
+
+.doc-table {
+    margin: 4px 0 10px 0;
+    border-width: 1px;
+    border-color: var(--unity-colors-default-border);
+    border-radius: 3px;
+}
+
+.doc-table__row {
+    flex-direction: row;
+    border-bottom-width: 1px;
+    border-color: var(--unity-colors-default-border);
+}
+
+.doc-table__row--header {
+    background-color: rgba(128, 128, 128, 0.2);
+    -unity-font-style: bold;
+}
+
+.doc-table__cell {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    min-width: 60px;
+    padding: 3px 6px;
+    white-space: normal;
+}
+
+.doc-rule {
+    height: 1px;
+    margin: 12px 0;
+    background-color: var(--unity-colors-default-border);
+}
+
+.doc-image {
+    margin: 6px 0 2px 0;
+    align-self: flex-start;
+    border-width: 1px;
+    border-color: var(--unity-colors-default-border);
+}
+
+.doc-image__caption {
+    opacity: 0.65;
+    font-size: 11px;
+    -unity-font-style: italic;
+    white-space: normal;
+    margin-bottom: 10px;
+}
+
+.doc-image-missing {
+    margin: 6px 0 10px 0;
+    padding: 18px 12px;
+    border-width: 1px;
+    border-radius: 4px;
+    border-color: rgba(128, 128, 128, 0.6);
+    background-color: rgba(128, 128, 128, 0.08);
+    white-space: normal;
+    opacity: 0.8;
+}
+
+/* Narrow window: the list goes above the page. */
+
+.studio-narrow .doc-root {
+    flex-direction: column;
+}
+
+.studio-narrow .doc-aside {
+    width: auto;
+    min-width: 0;
+    max-height: 210px;
+    flex-shrink: 0;
+    border-right-width: 0;
+    border-bottom-width: 1px;
+}
+
+.studio-narrow .doc-content {
+    padding: 10px 12px 24px 12px;
+}

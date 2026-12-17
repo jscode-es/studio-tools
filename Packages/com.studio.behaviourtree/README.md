@@ -6,6 +6,8 @@ Módulo de Studio para IA. Define el comportamiento de los NPC (patrullar, perse
 - Menú: **Studio > AI > Behaviour Tree**
 - Es **independiente**: su código de juego vive en el ensamblado `Studio.Runtime.AI.BehaviourTree` y se incluye en las builds. El editor visual no.
 
+![Ventana Behaviour Tree: el lienzo con los nodos y el panel del nodo seleccionado](Documentation~/images/behaviour-tree.png)
+
 ## Cómo funciona
 
 Un **árbol de comportamiento** es un conjunto de nodos conectados. En cada tick se recorre desde la raíz, y cada nodo devuelve **Success**, **Failure** o **Running** (todavía está trabajando). Los nodos pueden ser:

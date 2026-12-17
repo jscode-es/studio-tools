@@ -162,3 +162,17 @@
 .studio-narrow .studio-empty-state {
     padding: 12px;
 }
+
+/* The "?" button in the corner of a window. It opens the documentation of the tool. */
+.studio-help-button {
+    position: absolute;
+    right: 6px;
+    top: 6px;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    padding: 0;
+    border-radius: 11px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}

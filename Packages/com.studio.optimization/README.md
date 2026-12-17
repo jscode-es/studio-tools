@@ -6,6 +6,8 @@ Módulo de Studio para optimización. Incluye el **Scene Auditor**.
 - Menú: **Studio > Optimization > Scene Auditor**
 - Ajustes: **Project Settings > Studio > Scene Auditor**
 
+![Ventana Scene Auditor](Documentation~/images/scene-auditor.png)
+
 ## Scene Auditor
 
 Muestra de un vistazo qué hace pesada una escena, sin abrir el Profiler. **Solo lee: no modifica nada** de la escena ni de los assets.

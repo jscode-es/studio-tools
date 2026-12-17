@@ -1,0 +1,16 @@
+{
+  "shots": [
+    {
+      "image": "Documentation~/images/dashboard.png",
+      "menu": "Studio/Dashboard",
+      "width": 860,
+      "height": 600
+    },
+    {
+      "image": "Documentation~/images/module-manager.png",
+      "menu": "Studio/Settings/Module Manager",
+      "width": 860,
+      "height": 640
+    }
+  ]
+}

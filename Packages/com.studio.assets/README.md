@@ -6,6 +6,8 @@ Módulo de Studio para assets. Incluye el **Asset Validator**.
 - Menú: **Studio > Assets > Asset Validator**
 - Ajustes: **Project Settings > Studio > Asset Validator**
 
+![Ventana Asset Validator](Documentation~/images/asset-validator.png)
+
 ## Asset Validator
 
 Revisa los assets del proyecto y detecta problemas antes de que lleguen a una build. Se puede validar **todo el proyecto** o **la carpeta seleccionada** en la ventana Project. Los problemas salen ordenados por gravedad (Error, Warning, Info), se pueden filtrar y buscar, y al hacer clic en uno se selecciona el asset.
