@@ -16,12 +16,14 @@ namespace Studio.Editor.Modules.PlayerControl
         private PlayerKind _kind = PlayerKind.ThirdPerson;
         private ControllerProfile _profile;
         private GameObject _visual;
+        private bool _useCinemachine;
 
         private EnumField _kindField;
         private ObjectField _profileField;
         private Label _kindInfo;
         private Button _createButton;
         private VisualElement _noticeArea;
+        private Toggle _cinemachineToggle;
 
         [MenuItem(StudioMenuPaths.Gameplay + "Character Controller", false, StudioMenuPriority.Gameplay)]
         public static void Open()
@@ -101,6 +103,10 @@ namespace Studio.Editor.Modules.PlayerControl
             visualField.RegisterValueChangedCallback(evt => _visual = evt.newValue as GameObject);
             page.Add(visualField);
 
+            _cinemachineToggle = new Toggle("Use Cinemachine") { value = _useCinemachine };
+            _cinemachineToggle.RegisterValueChangedCallback(evt => _useCinemachine = evt.newValue);
+            page.Add(_cinemachineToggle);
+
             _noticeArea = new VisualElement();
             page.Add(_noticeArea);
 
@@ -123,6 +129,20 @@ namespace Studio.Editor.Modules.PlayerControl
             }
 
             _kindInfo.text = Describe(_kind);
+            if (_cinemachineToggle != null)
+            {
+                var available = CinemachineBridge.IsAvailable;
+                _cinemachineToggle.SetEnabled(available);
+                _cinemachineToggle.tooltip = available
+                    ? "Cinemachine places the camera instead of Studio's own camera."
+                    : "Install Cinemachine 3.1 or newer from the Package Manager to use it. Studio's own camera is used until then.";
+                if (!available)
+                {
+                    _useCinemachine = false;
+                    _cinemachineToggle.SetValueWithoutNotify(false);
+                }
+            }
+
             if (_createButton != null)
             {
                 _createButton.SetEnabled(!Application.isPlaying);
@@ -195,14 +215,21 @@ namespace Studio.Editor.Modules.PlayerControl
             }
 
             var position = SceneView.lastActiveSceneView != null ? SceneView.lastActiveSceneView.pivot : Vector3.zero;
-            var controller = PlayerFactory.Create(profile, _visual, position, out var error);
+            var controller = PlayerFactory.Create(profile, _visual, position, _useCinemachine, out var error);
             if (controller == null)
             {
                 SetNotice(error, HelpBoxMessageType.Error);
                 return;
             }
 
-            SetNotice($"Created a {profile.Kind} player at the centre of the Scene view. Press Play to try it.", HelpBoxMessageType.Info);
+            var message = $"Created a {profile.Kind} player at the centre of the Scene view. Press Play to try it.";
+            if (!string.IsNullOrEmpty(PlayerFactory.LastWarning))
+            {
+                SetNotice(message + "\n" + PlayerFactory.LastWarning, HelpBoxMessageType.Warning);
+                return;
+            }
+
+            SetNotice(message, HelpBoxMessageType.Info);
         }
 
         private static Label MakeLabel(string text, string cssClass)

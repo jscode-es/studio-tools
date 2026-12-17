@@ -13,10 +13,23 @@ namespace Studio.Editor.Modules.PlayerControl
     {
         public const string PlayerName = "Player";
 
-        /// <summary>Creates the player. Returns null and fills <paramref name="error"/> when it cannot.</summary>
+        /// <summary>A problem with an optional part of the last player created (for example Cinemachine). Null when all went well.</summary>
+        public static string LastWarning { get; private set; }
+
+        /// <summary>Creates the player with the camera of Studio. Returns null and fills <paramref name="error"/> when it cannot.</summary>
         public static PlayerController Create(ControllerProfile profile, GameObject visualPrefab, Vector3 position, out string error)
         {
+            return Create(profile, visualPrefab, position, false, out error);
+        }
+
+        /// <summary>
+        /// Creates the player. With <paramref name="useCinemachine"/> the camera is placed by Cinemachine when it is
+        /// installed; otherwise the player keeps the camera of Studio and <see cref="LastWarning"/> says why.
+        /// </summary>
+        public static PlayerController Create(ControllerProfile profile, GameObject visualPrefab, Vector3 position, bool useCinemachine, out string error)
+        {
             error = null;
+            LastWarning = null;
             if (profile == null)
             {
                 error = "Choose a profile first.";
@@ -59,6 +72,11 @@ namespace Studio.Editor.Modules.PlayerControl
             Undo.RecordObject(playerCamera, "Configure player camera");
             playerCamera.Configure(controller, profile);
             EditorUtility.SetDirty(playerCamera);
+
+            if (useCinemachine && !CinemachineBridge.TryBuild(controller, playerCamera, profile, out var cinemachineError))
+            {
+                LastWarning = cinemachineError;
+            }
 
             Selection.activeGameObject = root;
             Undo.CollapseUndoOperations(group);

@@ -3,7 +3,14 @@
 All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.2.0]
+
+### Added
+- Optional Cinemachine bridge. With `com.unity.cinemachine` 3.1 or newer installed, the window offers **Use Cinemachine**: a pivot follows the player, a Cinemachine Camera follows the pivot (Hard Lock To Target in first person, Third Person Follow for the other kinds, with an orthographic lens for isometric) and a Cinemachine Brain goes on the camera. `PlayerCamera` then only reads the look input.
+- `PlayerCamera.SetDrivesCamera` and `PlayerCamera.LookRotation` so another system can place the camera.
+- Without Cinemachine nothing changes: the bridge assembly only compiles when the package is installed, and the window disables the option.
+
+## [0.1.0]
 
 ### Added
 - Character Controller window (`Studio/Gameplay/Character Controller`) that creates a complete player in the open scene as one Undo step: body, input, controller and camera. An existing main camera is reused.
@@ -16,5 +23,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Editor tests for the motor, the movement and camera maths, the profiles and the player factory.
 
 ### Notes
-- Cinemachine is not used: the camera is Studio's own `PlayerCamera`. An optional bridge is a future improvement.
 - Requires `com.unity.inputsystem`, and Active Input Handling set to Input System Package (New) or Both.

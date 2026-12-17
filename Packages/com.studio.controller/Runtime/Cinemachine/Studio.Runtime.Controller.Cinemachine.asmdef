@@ -1,0 +1,25 @@
+{
+    "name": "Studio.Runtime.Controller.Cinemachine",
+    "rootNamespace": "Studio.Runtime.Controller",
+    "references": [
+        "Studio.Runtime.Controller",
+        "Unity.Cinemachine"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "STUDIO_CINEMACHINE"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.cinemachine",
+            "expression": "3.1.0",
+            "define": "STUDIO_CINEMACHINE"
+        }
+    ],
+    "noEngineReferences": false
+}

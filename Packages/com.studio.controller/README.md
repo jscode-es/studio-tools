@@ -63,17 +63,28 @@ Para otra fuente de entrada (una IA, un replay), implementa `IPlayerInput` y pá
 
 ## Qué no incluye
 
-- **Cinemachine**: no está instalado en los proyectos de Studio ni se usa. La cámara es propia (`PlayerCamera`). Un puente opcional con Cinemachine queda como mejora futura.
+- Un sistema de cámaras propio más allá de los cinco tipos: para cinemáticas o mezclas de cámaras usa Cinemachine (ver abajo).
 - Escaleras de mano, nadar, agarrarse a bordes, ni disparar o interactuar: son otras herramientas.
 - La conexión de las animaciones de locomoción con el controlador llega con Character Setup.
+
+## Cinemachine (opcional)
+
+Por defecto la cámara es la propia de Studio (`PlayerCamera`), sin dependencias. Si el proyecto tiene **Cinemachine 3.1 o superior** (`com.unity.cinemachine`), la ventana activa la casilla **Use Cinemachine**:
+
+- Un pivote sigue al jugador a la altura del perfil y gira con la mirada que `PlayerCamera` lee de la entrada.
+- Una **Cinemachine Camera** sigue ese pivote: *Hard Lock To Target* en primera persona y *Third Person Follow* en los demás tipos (sin colisión con techos y paredes en top-down, isométrico y 2.5D; con lente ortográfica en isométrico).
+- La cámara real lleva un **Cinemachine Brain** y `PlayerCamera` solo lee la entrada.
+
+Cinemachine 3 trae como dependencia propia el paquete `com.unity.splines`, que Unity instala solo. Así puedes añadir mezclas, amortiguación y extensiones de Cinemachine. Sin Cinemachine el ensamblado del puente ni se compila y la casilla aparece desactivada.
 
 ## Código
 
 - `Runtime/` (`Studio.Runtime.Controller`): perfiles, `MotorSimulator`, `PlayerController`, `PlayerCamera`, matemáticas puras (`PlayerMath`, `CameraMath`).
 - `Runtime/Input/`: `StudioPlayerInput`, el único ensamblado que depende del Input System.
+- `Runtime/Cinemachine/`: `PlayerCinemachineRig`, solo si existe `com.unity.cinemachine` (`versionDefines`).
 - `Editor/` (`Studio.Editor.Modules.PlayerControl`): módulo, ventana, fábrica del jugador e inspector de perfiles.
 - `Tests/Editor/`: movimiento, matemáticas, perfiles y fábrica.
 
 ## Verificación pendiente
 
-El código se escribió sin compilador a mano: se comprueba en Unity. Los puntos a vigilar son `InspectorElement.FillDefaultInspector` y `TrackSerializedObjectValue` en el inspector del perfil, el `SphereCast` del suelo y de la cámara contra el propio jugador, y que `Active Input Handling` incluya el Input System.
+El código se escribió sin compilador a mano: se comprueba en Unity. Los puntos a vigilar son `InspectorElement.FillDefaultInspector` y `TrackSerializedObjectValue` en el inspector del perfil, el `SphereCast` del suelo y de la cámara contra el propio jugador, los nombres de las clases de Cinemachine 3 usadas por el puente (`CinemachineThirdPersonFollow`, `CinemachineRotateWithFollowTarget`, `LensSettings.OverrideModes`) y que `Active Input Handling` incluya el Input System.

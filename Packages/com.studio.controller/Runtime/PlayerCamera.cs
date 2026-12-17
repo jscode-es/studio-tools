@@ -28,6 +28,10 @@ namespace Studio.Runtime.Controller
         [Tooltip("Hides the cursor and keeps it in the window while playing (first and third person).")]
         private bool _lockCursor = true;
 
+        [SerializeField]
+        [Tooltip("Off when Cinemachine places the camera: this component then only handles the look input and keeps the angles.")]
+        private bool _drivesCamera = true;
+
         private Camera _camera;
         private float _yaw;
         private float _pitch;
@@ -39,6 +43,12 @@ namespace Studio.Runtime.Controller
 
         public float Pitch => _pitch;
 
+        /// <summary>The rotation the camera looks with, from the current yaw and pitch.</summary>
+        public Quaternion LookRotation => Quaternion.Euler(_pitch, _yaw, 0f);
+
+        /// <summary>Whether this component places the camera. False when Cinemachine does.</summary>
+        public bool DrivesCamera => _drivesCamera;
+
         private CameraSettings Settings => ActiveProfile().Camera;
 
         private PlayerKind Kind => ActiveProfile().Kind;
@@ -48,6 +58,16 @@ namespace Studio.Runtime.Controller
         {
             _player = player;
             _profile = profile;
+        }
+
+        /// <summary>Hands the placing of the camera to another system (Cinemachine) or takes it back.</summary>
+        public void SetDrivesCamera(bool drives)
+        {
+            _drivesCamera = drives;
+            if (drives && _started)
+            {
+                ApplyLens(Settings);
+            }
         }
 
         /// <summary>Turns the camera around the player. Used when the player stands on something that rotates.</summary>
@@ -96,7 +116,7 @@ namespace Studio.Runtime.Controller
         private void LateUpdate()
         {
             EnsureStarted();
-            if (_player == null)
+            if (_player == null || !_drivesCamera)
             {
                 return;
             }
@@ -159,6 +179,14 @@ namespace Studio.Runtime.Controller
             _pitch = settings.Pitch;
             _yaw = IsFreeLook(kind) && _player != null ? _player.transform.eulerAngles.y : settings.Yaw;
 
+            if (_drivesCamera)
+            {
+                ApplyLens(settings);
+            }
+        }
+
+        private void ApplyLens(CameraSettings settings)
+        {
             if (_camera == null)
             {
                 _camera = GetComponent<Camera>();
