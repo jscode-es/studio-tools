@@ -5,8 +5,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-12-17
-
 ### Added
 - Options menu connected to `StudioOptions`: audio volumes, resolution, quality, full screen, vertical sync, language, subtitles, look sensitivity and Y inversion, saved in `PlayerPrefs` and applied on every start.
 - `StudioOptionsScreen` component that binds an options screen by element name; every control is optional.

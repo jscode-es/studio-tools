@@ -63,7 +63,7 @@
             "displayName": "UI Kit",
             "description": "A shared UI Toolkit theme, ready-made components and screen templates (main menu, pause, options, loading) with keyboard and gamepad navigation. The options menu saves and applies audio, display, language and control choices.",
             "category": "UIUX",
-            "version": "0.2.0",
+            "version": "0.1.2",
             "minCoreVersion": "0.4.0"
         },
         {
