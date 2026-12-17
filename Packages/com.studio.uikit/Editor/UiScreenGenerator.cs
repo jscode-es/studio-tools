@@ -102,6 +102,11 @@ namespace Studio.Editor.Modules.UiKit
             serialized.FindProperty("_pauseTimeWhileVisible").boolValue = template.PauseTime;
             serialized.ApplyModifiedPropertiesWithoutUndo();
 
+            if (template.BindsOptions)
+            {
+                gameObject.AddComponent<StudioOptionsScreen>();
+            }
+
             EditorSceneManager.MarkSceneDirty(gameObject.scene);
             Selection.activeGameObject = gameObject;
         }

@@ -1,0 +1,25 @@
+{
+    "name": "Studio.Runtime.UIKit.Sound",
+    "rootNamespace": "Studio.Runtime.UIKit.Bridges",
+    "references": [
+        "Studio.Runtime.UIKit",
+        "Studio.Runtime.Sound"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "STUDIO_SOUND"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.studio.sound",
+            "expression": "0.1.0",
+            "define": "STUDIO_SOUND"
+        }
+    ],
+    "noEngineReferences": false
+}
