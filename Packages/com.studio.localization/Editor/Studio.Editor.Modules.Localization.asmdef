@@ -1,0 +1,22 @@
+{
+    "name": "Studio.Editor.Modules.Localization",
+    "rootNamespace": "Studio.Editor.Modules.Localization",
+    "references": [
+        "Studio.Editor.Core",
+        "Studio.Editor.UI",
+        "Studio.Runtime.Localization",
+        "Unity.Localization",
+        "Unity.Localization.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,25 @@
+{
+    "name": "Studio.Runtime.Localization.Save",
+    "rootNamespace": "Studio.Runtime.Localization",
+    "references": [
+        "Studio.Runtime.Localization",
+        "Studio.Runtime.Save"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "STUDIO_SAVE"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.studio.save",
+            "expression": "0.1.0",
+            "define": "STUDIO_SAVE"
+        }
+    ],
+    "noEngineReferences": false
+}
