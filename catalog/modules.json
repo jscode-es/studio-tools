@@ -65,6 +65,14 @@
             "category": "UIUX",
             "version": "0.1.0",
             "minCoreVersion": "0.3.0"
+        },
+        {
+            "packageName": "com.studio.behaviourtree",
+            "displayName": "Behaviour Tree",
+            "description": "Visual behaviour trees for NPCs with a blackboard, ready-made NavMesh and sight actions, and live debugging in Play Mode.",
+            "category": "AI",
+            "version": "0.1.0",
+            "minCoreVersion": "0.3.0"
         }
     ]
 }

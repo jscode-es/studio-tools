@@ -1,0 +1,28 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <Style src="BehaviourTree.uss" />
+    <ui:VisualElement class="studio-root bt-root">
+        <ui:VisualElement class="bt-toolbar">
+            <uie:ObjectField name="tree-field" label="Tree" allow-scene-objects="false" class="bt-tree-field" />
+            <ui:Button name="new-button" text="New" />
+            <ui:Button name="add-button" text="Add node" class="bt-primary" />
+            <ui:Button name="layout-button" text="Auto layout" tooltip="Arranges the connected nodes top to bottom." />
+            <ui:Button name="frame-button" text="Frame all" tooltip="Shows the whole tree (F)." />
+            <ui:Button name="save-button" text="Save" />
+        </ui:VisualElement>
+        <ui:VisualElement name="notice-area" />
+        <ui:VisualElement name="editor-area" class="bt-area">
+            <ui:VisualElement name="canvas-host" class="bt-canvas-host" />
+            <ui:ScrollView name="side-panel" class="bt-side">
+                <ui:Label text="Node" class="bt-section" />
+                <ui:VisualElement name="node-inspector" />
+                <ui:Label text="Blackboard" class="bt-section" />
+                <ui:VisualElement name="blackboard-area" />
+                <ui:Label name="debug-title" text="Live values" class="bt-section" />
+                <ui:Label name="debug-values" class="bt-debug-values" />
+                <ui:Label name="issues-title" text="Problems" class="bt-section" />
+                <ui:VisualElement name="issues-area" />
+            </ui:ScrollView>
+        </ui:VisualElement>
+        <ui:VisualElement name="empty-area" />
+    </ui:VisualElement>
+</ui:UXML>

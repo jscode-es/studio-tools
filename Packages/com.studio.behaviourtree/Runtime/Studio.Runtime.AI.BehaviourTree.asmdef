@@ -1,0 +1,14 @@
+{
+    "name": "Studio.Runtime.AI.BehaviourTree",
+    "rootNamespace": "Studio.Runtime.AI.BehaviourTree",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
