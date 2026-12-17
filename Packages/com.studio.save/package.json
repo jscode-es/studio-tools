@@ -1,6 +1,6 @@
 {
   "name": "com.studio.save",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "Studio Save System",
   "description": "Studio module for Gameplay: save slots, autosave, versioned JSON saves with migrations and optional encryption, a Saveable component, and an editor window to inspect, edit, duplicate and delete saves.",
   "unity": "6000.0",

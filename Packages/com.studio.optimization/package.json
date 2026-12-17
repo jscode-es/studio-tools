@@ -1,6 +1,6 @@
 {
   "name": "com.studio.optimization",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "Studio Optimization",
   "description": "Studio module for optimization: the Scene Auditor shows what makes a scene heavy and compares it with per-platform budgets, without opening the Profiler.",
   "unity": "6000.0",

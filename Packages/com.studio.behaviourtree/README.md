@@ -2,7 +2,7 @@
 
 Módulo de Studio para IA. Define el comportamiento de los NPC (patrullar, perseguir, huir, atacar) de forma visual y reutilizable entre juegos, en lugar de programar cada IA a mano.
 
-- Paquete UPM: `com.studio.behaviourtree` (requiere el núcleo `com.studio.tools` 0.3.0 o superior)
+- Paquete UPM: `com.studio.behaviourtree` (requiere el núcleo `com.studio.tools` 0.4.0 o superior)
 - Menú: **Studio > AI > Behaviour Tree**
 - Es **independiente**: su código de juego vive en el ensamblado `Studio.Runtime.AI.BehaviourTree` y se incluye en las builds. El editor visual no.
 

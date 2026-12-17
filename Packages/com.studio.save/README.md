@@ -2,7 +2,7 @@
 
 Módulo de Studio para Gameplay. Da a todos los juegos la misma forma de guardar y cargar partidas, en lugar de reescribirla en cada proyecto.
 
-- Paquete UPM: `com.studio.save` (requiere el núcleo `com.studio.tools` 0.3.0 o superior)
+- Paquete UPM: `com.studio.save` (requiere el núcleo `com.studio.tools` 0.4.0 o superior)
 - Menú: **Studio > Gameplay > Save System**
 - Ajustes: **Project Settings > Studio > Save System**
 - Es **independiente**: su código de juego vive en el ensamblado `Studio.Runtime.Save` y se incluye en las builds. La ventana y las herramientas de editor no.

@@ -2,7 +2,7 @@
 
 Módulo de Studio para builds. Incluye el **Build Manager**.
 
-- Paquete UPM: `com.studio.build` (requiere el núcleo `com.studio.tools` 0.3.0 o superior)
+- Paquete UPM: `com.studio.build` (requiere el núcleo `com.studio.tools` 0.4.0 o superior)
 - Menú: **Studio > Build and Deploy > Build Manager**
 - Ajustes: **Project Settings > Studio > Build Manager**
 

@@ -2,7 +2,7 @@
 
 Módulo de Studio para Characters. Importar y configurar un personaje deja de llevar una tarde: desde el archivo del modelo hasta un prefab listo para jugar, siempre igual.
 
-- Paquete UPM: `com.studio.characters` (requiere el núcleo `com.studio.tools` 0.3.0 o superior)
+- Paquete UPM: `com.studio.characters` (requiere el núcleo `com.studio.tools` 0.4.0 o superior)
 - Menú: **Studio > Characters > Character Setup**
 - Es solo de **editor**, salvo un componente opcional (`PlayerAnimatorDriver`, ver abajo).
 
