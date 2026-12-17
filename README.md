@@ -40,14 +40,14 @@ Añade solo el núcleo a `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.studio.tools": "https://github.com/jscode-es/studio-tools.git?path=/Packages/com.studio.tools#com.studio.tools-v0.6.0"
+    "com.studio.tools": "https://github.com/jscode-es/studio-tools.git?path=/Packages/com.studio.tools#com.studio.tools-v0.7.0"
   }
 }
 ```
 
 El repositorio es privado: cada miembro del equipo necesita Git instalado y acceso a `jscode-es/studio-tools` con sus credenciales. Después, el resto de módulos se instalan desde **Studio > Settings > Module Manager**.
 
-Mientras no exista el tag `com.studio.tools-v0.6.0`, usa `#main` para seguir la rama principal.
+Mientras no exista el tag `com.studio.tools-v0.7.0`, usa `#main` para seguir la rama principal.
 
 ## Desarrollo local
 

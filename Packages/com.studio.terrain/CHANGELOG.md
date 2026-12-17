@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
 ### Added
 - **Saved reliefs**: the noise settings of the Shape section can be saved by name, loaded and deleted. They are stored for each person in `UserSettings`, not in the project.
 - **Water erosion** (`HydraulicErosion`): droplets roll downhill, pick up soil where they are fast and drop it where they slow down, cutting valleys and building fans of sediment. Droplets, seed, inertia and carrying capacity are configurable; the same seed gives the same result. Cancel leaves the terrain unchanged.

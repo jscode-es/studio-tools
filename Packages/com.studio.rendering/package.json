@@ -1,6 +1,6 @@
 {
   "name": "com.studio.rendering",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "Studio Lighting and Rendering",
   "description": "Studio module for Lighting and Rendering: lighting presets as assets (skybox, ambient, fog, main light and an optional post-processing volume) that can be applied to a scene or blended at runtime, a background bake manager for several scenes, and a render validator that finds broken or built-in shaders, empty material slots, extra realtime lights and static objects without lightmap UVs. It uses the native RenderSettings and Lightmapping APIs.",
   "unity": "6000.0",

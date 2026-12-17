@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-## [0.1.0]
+## [0.1.0] - 2026-12-17
 
 ### Fixed
 - Warning CS0618 for `FindFirstObjectByType` in the Dialogue setup and the Dialogue Trigger Inspector: they only check that an object exists, so they use `FindAnyObjectByType`, which does not depend on instance ID ordering.

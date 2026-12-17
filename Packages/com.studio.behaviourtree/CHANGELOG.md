@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
 ### Added
 - The **Behaviour Tree Runner** Inspector shows what is wrong with the component above its fields, using `StudioInspector` from the core. Needs `com.studio.tools` 0.7.0.
 - Sensors: **Hear Noise** (with `NoiseEmitter`, `NoiseBus` and a bounded `NoiseLog`; each noise is heard once, hearing and wall muffling are adjustable), **Can See Target** and **Remember Target** (last known position that is forgotten after a while).

@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-17
+
 ### Added
 - **Import templates** for the Asset Validator: import settings every texture, model or audio asset under a folder must have (for example sprites without mip maps, or models without generated colliders). Edited in `Project Settings > Studio > Asset Validator > Import templates`; the most specific folder wins. A difference is a warning with a **Fix** button, and all the settings of one asset are applied with a single reimport. Texture type, mip maps, sRGB, Read/Write, max size, compression and filter mode; model Read/Write, mesh compression, colliders, cameras and lights; audio force to mono, load type and compression format.
 - A setting a template requires replaces the general rule for the same setting (max size, compression and Read/Write), so a template can allow what the general rule forbids.
