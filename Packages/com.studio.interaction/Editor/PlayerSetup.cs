@@ -125,6 +125,7 @@ namespace Studio.Editor.Modules.InteractionSystem
             viewObject.FindProperty("_interactor").objectReferenceValue = interactor;
             viewObject.FindProperty("_panelSettings").objectReferenceValue = settings;
             viewObject.FindProperty("_themeSheet").objectReferenceValue = InteractionAssets.LoadUiKitSheet();
+            viewObject.FindProperty("_placement").enumValueIndex = (int)PromptPlacement.World;
             viewObject.ApplyModifiedProperties();
 
             return "Added the prompt on screen" + (InteractionAssets.LoadUiKitSheet() != null ? " with the UI Kit look. " : ". ");
