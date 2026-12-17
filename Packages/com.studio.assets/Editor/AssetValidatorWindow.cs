@@ -109,7 +109,7 @@ namespace Studio.Editor.Modules.AssetValidator
             _validateProjectButton.clicked += () =>
             {
                 _notice = null;
-                Start(null);
+                BeginRun(null);
             };
             _validateFolderButton.clicked += () =>
             {
@@ -117,7 +117,7 @@ namespace Studio.Editor.Modules.AssetValidator
                 if (folder != null)
                 {
                     _notice = null;
-                    Start(folder);
+                    BeginRun(folder);
                 }
             };
             _cancelButton.clicked += Cancel;
@@ -151,7 +151,7 @@ namespace Studio.Editor.Modules.AssetValidator
 
         // ---- Running a validation ----
 
-        private void Start(string scopeFolder)
+        private void BeginRun(string scopeFolder)
         {
             if (_run != null)
             {
@@ -528,7 +528,7 @@ namespace Studio.Editor.Modules.AssetValidator
             StudioLog.Info("Asset Validator. " + _notice);
 
             // Validate the same scope again so the list reflects the new state of the project.
-            Start(_lastScope);
+            BeginRun(_lastScope);
         }
     }
 }

@@ -12,7 +12,7 @@ namespace Studio.Editor.Modules.LevelDesign
         /// <summary>Every active piece in the loaded scenes.</summary>
         public static List<BlockoutPiece> FindAll()
         {
-            return Object.FindObjectsByType<BlockoutPiece>(FindObjectsInactive.Exclude, FindObjectsSortMode.None).ToList();
+            return Object.FindObjectsByType<BlockoutPiece>(FindObjectsInactive.Exclude).ToList();
         }
 
         public static int SelectAll()

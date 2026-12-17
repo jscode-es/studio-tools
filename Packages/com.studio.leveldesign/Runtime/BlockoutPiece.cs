@@ -234,7 +234,7 @@ namespace Studio.Runtime.LevelDesign
                 meshCollider.sharedMesh = null;
             }
 
-            DestroyObject(_mesh);
+            DestroyUnityObject(_mesh);
             _mesh = null;
         }
 
@@ -338,13 +338,13 @@ namespace Studio.Runtime.LevelDesign
         {
             if (_collider != null)
             {
-                DestroyObject(_collider);
+                DestroyUnityObject(_collider);
             }
 
             _collider = null;
         }
 
-        private static void DestroyObject(Object target)
+        private static void DestroyUnityObject(Object target)
         {
             if (target == null)
             {
