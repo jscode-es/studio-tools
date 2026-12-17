@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to this package are documented in this file.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+- Runtime (`Studio.Runtime.Save`, ships with the game): `StudioSave` facade and the `SaveService` engine with save slots, versioned JSON saves, migrations, read-back verification before writing, a `.bak` copy of the previous file and a fallback to it when the main file is damaged.
+- Optional encryption (AES-256-CBC with HMAC-SHA256, PBKDF2 keys) that detects damaged or altered files.
+- Autosave with rotation between several slots, counted in real time.
+- `Saveable` component with a unique id, `SaveableState<T>` base class for a game's own data, `SaveableTransform`, and `ISaveSection` for data that does not belong to a scene object.
+- Slot names are restricted to letters, digits, `_` and `-` so they cannot reach other folders.
+- `SaveSettings` asset (`Assets/_Project/Resources/StudioSaveSettings.asset`) with data version, folder, pretty print, encryption and autosave.
+- Debug Console commands `save`, `load`, `wipe` and `slots` in an optional assembly that only compiles when `com.studio.debug` 0.1.0 or later is installed.
+- Editor (`Studio/Gameplay/Save System`): a window to list, duplicate, delete and edit saves without entering the game (raw JSON edits are validated, read back and keep a backup), and a Scene tab that lists the Saveable objects of the open scenes and fixes missing or duplicated ids with Undo.
+- Inspector for `Saveable` that shows the components that will be saved and warns about missing or shared ids.
+- Settings page in Project Settings > Studio, and a pre-build check for the Build Manager (encryption without a passphrase, settings outside Resources, missing or duplicated Saveable ids).
+- Editor tests for slot names, the cipher, the serializer, migrations, the save service, autosave rotation, id validation, formatting, saveable objects and the id repair tools.
+
+### Notes
+- Only objects that exist in the scene are saved and restored. Objects created while playing belong in an `ISaveSection`.

@@ -73,6 +73,14 @@
             "category": "AI",
             "version": "0.1.0",
             "minCoreVersion": "0.3.0"
+        },
+        {
+            "packageName": "com.studio.save",
+            "displayName": "Save System",
+            "description": "Save slots, autosave, versioned JSON saves with migrations and optional encryption, a Saveable component, and a window to inspect, edit, duplicate and delete saves.",
+            "category": "Gameplay",
+            "version": "0.1.0",
+            "minCoreVersion": "0.3.0"
         }
     ]
 }

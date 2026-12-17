@@ -1,0 +1,53 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <Style src="SaveSystemWindow.uss" />
+    <ui:VisualElement class="studio-root">
+        <ui:Label text="Save System" class="studio-title" />
+        <ui:Label text="Inspect, edit, duplicate and delete saves without entering the game, and keep the saveable objects of your scenes in order." class="studio-subtitle" />
+        <ui:VisualElement class="save-tabs">
+            <ui:Button name="tab-saves" text="Saves" class="save-tab" />
+            <ui:Button name="tab-scene" text="Scene" class="save-tab" />
+            <ui:VisualElement style="flex-grow: 1;" />
+            <ui:Button name="settings-button" text="Settings" />
+        </ui:VisualElement>
+        <ui:VisualElement name="notice-area" />
+
+        <ui:VisualElement name="saves-panel" style="flex-grow: 1;">
+            <ui:VisualElement class="save-toolbar">
+                <ui:Button name="refresh-saves-button" text="Refresh" />
+                <ui:Button name="open-folder-button" text="Open folder" />
+                <ui:Label name="folder-label" class="save-folder" />
+            </ui:VisualElement>
+            <ui:VisualElement name="saves-empty" />
+            <ui:ListView name="slot-list" class="save-list" />
+            <ui:VisualElement name="slot-details" class="save-details">
+                <ui:Label name="details-title" class="save-details__title" />
+                <ui:Label name="details-status" class="save-details__status" />
+                <ui:VisualElement class="save-details__row">
+                    <ui:TextField name="duplicate-field" label="Copy as" style="flex-grow: 1;" />
+                    <ui:Button name="duplicate-button" text="Duplicate" />
+                    <ui:Button name="delete-button" text="Delete" class="save-danger" />
+                </ui:VisualElement>
+                <ui:Foldout name="json-foldout" text="Edit raw JSON" value="false">
+                    <ui:Label name="json-message" class="save-details__status" />
+                    <ui:ScrollView name="json-scroll" class="save-json">
+                        <ui:TextField name="json-field" multiline="true" />
+                    </ui:ScrollView>
+                    <ui:VisualElement class="save-details__row">
+                        <ui:Button name="json-apply-button" text="Apply" class="save-primary" />
+                        <ui:Button name="json-revert-button" text="Revert" />
+                    </ui:VisualElement>
+                </ui:Foldout>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="scene-panel" style="flex-grow: 1;">
+            <ui:VisualElement class="save-toolbar">
+                <ui:Button name="refresh-scene-button" text="Refresh" />
+                <ui:Button name="fix-ids-button" text="Fix ids" class="save-primary" />
+                <ui:Label name="scene-summary" class="save-folder" />
+            </ui:VisualElement>
+            <ui:VisualElement name="scene-empty" />
+            <ui:ListView name="saveable-list" class="save-list" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
