@@ -45,6 +45,10 @@ StudioScenes.Reload();
 - Antes de cargar se comprueba que las escenas estén en las Build Settings; si falta alguna, la carga no empieza y se avisa.
 - Sin escribir código: el componente **Scene Load Trigger** (Add Component > Studio > Scenes) tiene los métodos `LoadGroup()` (el grupo que le pongas), `Load(string)` y `Reload()`, que puedes conectar al On Click de un botón.
 
+### Escenas que otros módulos cargan por su cuenta
+
+Si un módulo carga escenas aditivas por su cuenta (las celdas de World Streaming, por ejemplo), debe llamar a `StudioScenes.KeepLoaded(rutaDeLaEscena)` al cargarla y a `StudioScenes.ReleaseKept(ruta)` al descargarla: mientras tanto, un cambio de grupo no la descarga, igual que a una escena persistente.
+
 ### Eventos
 
 Para que otros módulos reaccionen (guardar, cambiar la música...):

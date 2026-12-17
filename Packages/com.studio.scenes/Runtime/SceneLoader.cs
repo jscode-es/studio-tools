@@ -24,6 +24,7 @@ namespace Studio.Runtime.SceneLoading
 
             var settings = StudioScenes.Settings;
             var persistent = settings == null ? new List<string>() : settings.AllPersistentScenes();
+            persistent.AddRange(StudioScenes.KeptScenes);
             var loaded = LoadedPaths();
             var plan = SceneLoadPlan.Build(loaded, main, additive, persistent, reload);
 
