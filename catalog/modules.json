@@ -39,7 +39,7 @@
             "displayName": "Level Design",
             "description": "Blockout Kit (greybox levels at real scale) and Prefab Painter (paint or place prefabs with shared palettes, or along a path or spline).",
             "category": "LevelDesign",
-            "version": "0.3.0",
+            "version": "0.2.2",
             "minCoreVersion": "0.4.0"
         },
         {
