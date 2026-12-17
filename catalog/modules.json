@@ -89,6 +89,14 @@
             "category": "WorldBuilding",
             "version": "0.1.0",
             "minCoreVersion": "0.3.0"
+        },
+        {
+            "packageName": "com.studio.controller",
+            "displayName": "Character Controller",
+            "description": "Ready-to-use players (first person, third person, top-down, isometric and side-scroller) with their cameras and movement profiles.",
+            "category": "Gameplay",
+            "version": "0.1.0",
+            "minCoreVersion": "0.3.0"
         }
     ]
 }

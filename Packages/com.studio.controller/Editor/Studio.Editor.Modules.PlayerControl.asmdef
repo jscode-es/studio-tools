@@ -1,0 +1,21 @@
+{
+    "name": "Studio.Editor.Modules.PlayerControl",
+    "rootNamespace": "Studio.Editor.Modules.PlayerControl",
+    "references": [
+        "Studio.Editor.Core",
+        "Studio.Editor.UI",
+        "Studio.Runtime.Controller",
+        "Studio.Runtime.Controller.Input"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
