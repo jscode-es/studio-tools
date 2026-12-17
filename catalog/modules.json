@@ -57,6 +57,14 @@
             "category": "Audio",
             "version": "0.1.0",
             "minCoreVersion": "0.3.0"
+        },
+        {
+            "packageName": "com.studio.uikit",
+            "displayName": "UI Kit",
+            "description": "A shared UI Toolkit theme, ready-made components and screen templates (main menu, pause, options, loading) with keyboard and gamepad navigation.",
+            "category": "UIUX",
+            "version": "0.1.0",
+            "minCoreVersion": "0.3.0"
         }
     ]
 }

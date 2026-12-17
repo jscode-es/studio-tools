@@ -12,6 +12,7 @@ Monorepo de las herramientas de Unity del estudio. Cada paquete vive en `Package
 | [`com.studio.leveldesign`](Packages/com.studio.leveldesign/README.md) | Level Design: Blockout Kit (blockout a escala real con rejilla infinita, color y medidas del jugador) y Prefab Painter (pintar o colocar prefabs con paletas compartidas). Se instala desde el Module Manager. |
 | [`com.studio.optimization`](Packages/com.studio.optimization/README.md) | Scene Auditor: qué hace pesada una escena (triángulos, draw calls, memoria, luces) frente a presupuestos por plataforma. Se instala desde el Module Manager. |
 | [`com.studio.sound`](Packages/com.studio.sound/README.md) | Audio Manager: Sound Events con variaciones aleatorias y buses de mezcla, música con crossfade y ventana para escuchar y validar. Su código de juego se incluye en las builds. Se instala desde el Module Manager. |
+| [`com.studio.uikit`](Packages/com.studio.uikit/README.md) | UI Kit: tema de UI Toolkit con variables, componentes (botón, slider, toggle, diálogo, tooltip, barra de vida), plantillas de pantalla (menú, pausa, opciones, carga) y navegación con teclado y mando. Su código de juego se incluye en las builds. Se instala desde el Module Manager. |
 | `com.studio.<módulo>` | Otros módulos (iluminación, localización...). Se instalan desde el Module Manager. |
 
 `catalog/modules.json` es el catálogo de módulos disponibles, que lee el Module Manager.

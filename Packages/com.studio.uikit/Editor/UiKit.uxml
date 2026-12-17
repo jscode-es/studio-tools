@@ -1,0 +1,28 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <Style src="UiKit.uss" />
+    <ui:VisualElement class="studio-root">
+        <ui:Label text="UI Kit" class="studio-title" />
+        <ui:Label text="One theme and one set of components for every game. Create a screen from a template, then restyle the whole project from the Theme tab without touching the package." class="studio-subtitle" />
+        <ui:VisualElement class="uikit-tabs">
+            <ui:Button name="screens-tab" text="Screens" class="uikit-tab" />
+            <ui:Button name="theme-tab" text="Theme" class="uikit-tab" />
+        </ui:VisualElement>
+        <ui:VisualElement name="notice-area" />
+        <ui:ScrollView name="screens-panel" style="flex-grow: 1;">
+            <ui:TextField name="screen-name" label="Screen name" value="MainMenu" />
+            <ui:TextField name="screen-title" label="Title shown" value="" tooltip="Leave empty to use the template's name." />
+            <ui:Toggle name="add-to-scene" label="Add to the open scene" value="true" tooltip="Adds a UI Document with a Screen Controller already pointing at the new UXML." />
+            <ui:Label name="scene-hint" class="uikit-hint" text="Keyboard and gamepad navigation needs an Event System with an input module in the scene." />
+            <ui:VisualElement name="template-list" class="uikit-templates" />
+        </ui:ScrollView>
+        <ui:VisualElement name="theme-panel" style="flex-grow: 1;">
+            <ui:VisualElement class="uikit-theme-actions">
+                <ui:Button name="apply-button" text="Apply" class="uikit-primary" />
+                <ui:Button name="revert-button" text="Revert changes" />
+                <ui:Button name="reset-button" text="Reset to defaults" />
+                <ui:Button name="open-file-button" text="Select overrides file" />
+            </ui:VisualElement>
+            <ui:ScrollView name="token-list" style="flex-grow: 1;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

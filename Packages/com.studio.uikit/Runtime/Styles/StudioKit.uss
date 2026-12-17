@@ -1,0 +1,454 @@
+/* Studio UI Kit. Colors, spacing and type sizes are variables: override them in your project's
+   StudioThemeOverrides.uss (Studio > UI and UX > UI Kit > Theme) instead of editing this file. */
+
+:root {
+    --sk-color-primary: #3B82F6;
+    --sk-color-primary-hover: #60A5FA;
+    --sk-color-primary-active: #2563EB;
+    --sk-color-secondary: #475569;
+    --sk-color-secondary-hover: #64748B;
+    --sk-color-danger: #DC2626;
+    --sk-color-danger-hover: #EF4444;
+    --sk-color-success: #16A34A;
+    --sk-color-warning: #F59E0B;
+    --sk-color-background: #0F172A;
+    --sk-color-surface: #1E293B;
+    --sk-color-surface-hover: #334155;
+    --sk-color-scrim: #000000A0;
+    --sk-color-text: #F8FAFC;
+    --sk-color-text-muted: #94A3B8;
+    --sk-color-border: #475569;
+    --sk-color-focus: #FACC15;
+    --sk-space-xs: 4px;
+    --sk-space-sm: 8px;
+    --sk-space-md: 16px;
+    --sk-space-lg: 24px;
+    --sk-space-xl: 40px;
+    --sk-radius-sm: 4px;
+    --sk-radius-md: 8px;
+    --sk-button-height: 48px;
+    --sk-font-size-sm: 14px;
+    --sk-font-size-md: 18px;
+    --sk-font-size-lg: 24px;
+    --sk-font-size-xl: 48px;
+}
+
+.sk-screen {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--sk-color-background);
+    color: var(--sk-color-text);
+    font-size: var(--sk-font-size-md);
+}
+
+.sk-screen--transparent {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.sk-screen--scrim {
+    background-color: var(--sk-color-scrim);
+}
+
+.sk-panel {
+    background-color: var(--sk-color-surface);
+    min-width: 360px;
+    max-width: 90%;
+    padding-top: var(--sk-space-lg);
+    padding-bottom: var(--sk-space-lg);
+    padding-left: var(--sk-space-lg);
+    padding-right: var(--sk-space-lg);
+    border-top-left-radius: var(--sk-radius-md);
+    border-top-right-radius: var(--sk-radius-md);
+    border-bottom-left-radius: var(--sk-radius-md);
+    border-bottom-right-radius: var(--sk-radius-md);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-top-color: var(--sk-color-border);
+    border-right-color: var(--sk-color-border);
+    border-bottom-color: var(--sk-color-border);
+    border-left-color: var(--sk-color-border);
+}
+
+.sk-panel--menu {
+    width: 420px;
+    align-items: stretch;
+}
+
+.sk-panel--wide {
+    width: 640px;
+    align-items: stretch;
+}
+
+.sk-title {
+    font-size: var(--sk-font-size-xl);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    color: var(--sk-color-text);
+    margin-bottom: var(--sk-space-lg);
+}
+
+.sk-heading {
+    font-size: var(--sk-font-size-lg);
+    -unity-font-style: bold;
+    color: var(--sk-color-text);
+    margin-bottom: var(--sk-space-md);
+}
+
+.sk-label {
+    font-size: var(--sk-font-size-md);
+    color: var(--sk-color-text);
+    white-space: normal;
+}
+
+.sk-label--muted {
+    font-size: var(--sk-font-size-sm);
+    color: var(--sk-color-text-muted);
+}
+
+.sk-label--center {
+    -unity-text-align: middle-center;
+}
+
+.sk-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--sk-space-md);
+}
+
+.sk-row > .sk-label {
+    width: 38%;
+    flex-shrink: 0;
+}
+
+.sk-row > .unity-base-slider,
+.sk-row > .sk-slider {
+    flex-grow: 1;
+}
+
+.sk-spacer {
+    flex-grow: 1;
+}
+
+/* ---- Button ---- */
+
+.sk-button {
+    height: var(--sk-button-height);
+    margin-top: 0;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: var(--sk-space-sm);
+    background-color: var(--sk-color-secondary);
+    color: var(--sk-color-text);
+    font-size: var(--sk-font-size-md);
+    -unity-font-style: bold;
+    transition-property: background-color;
+    transition-duration: 0.12s;
+    padding-top: var(--sk-space-xs);
+    padding-bottom: var(--sk-space-xs);
+    padding-left: var(--sk-space-md);
+    padding-right: var(--sk-space-md);
+    border-top-left-radius: var(--sk-radius-md);
+    border-top-right-radius: var(--sk-radius-md);
+    border-bottom-left-radius: var(--sk-radius-md);
+    border-bottom-right-radius: var(--sk-radius-md);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-top-color: rgba(0, 0, 0, 0);
+    border-right-color: rgba(0, 0, 0, 0);
+    border-bottom-color: rgba(0, 0, 0, 0);
+    border-left-color: rgba(0, 0, 0, 0);
+}
+
+.sk-button:hover {
+    background-color: var(--sk-color-secondary-hover);
+}
+
+.sk-button:focus {
+    border-top-color: var(--sk-color-focus);
+    border-right-color: var(--sk-color-focus);
+    border-bottom-color: var(--sk-color-focus);
+    border-left-color: var(--sk-color-focus);
+}
+
+.sk-button:active {
+    background-color: var(--sk-color-surface-hover);
+}
+
+.sk-button:disabled {
+    opacity: 0.5;
+}
+
+.sk-button--primary {
+    background-color: var(--sk-color-primary);
+}
+
+.sk-button--primary:hover {
+    background-color: var(--sk-color-primary-hover);
+}
+
+.sk-button--primary:active {
+    background-color: var(--sk-color-primary-active);
+}
+
+.sk-button--danger {
+    background-color: var(--sk-color-danger);
+}
+
+.sk-button--danger:hover {
+    background-color: var(--sk-color-danger-hover);
+}
+
+.sk-button--small {
+    height: 32px;
+    font-size: var(--sk-font-size-sm);
+}
+
+/* ---- Slider ---- */
+
+.sk-slider {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.sk-slider .unity-base-slider__tracker {
+    background-color: var(--sk-color-surface-hover);
+    height: 6px;
+    border-top-left-radius: var(--sk-radius-sm);
+    border-top-right-radius: var(--sk-radius-sm);
+    border-bottom-left-radius: var(--sk-radius-sm);
+    border-bottom-right-radius: var(--sk-radius-sm);
+}
+
+.sk-slider .unity-base-slider__dragger {
+    width: 20px;
+    height: 20px;
+    background-color: var(--sk-color-primary);
+    border-top-left-radius: var(--sk-radius-md);
+    border-top-right-radius: var(--sk-radius-md);
+    border-bottom-left-radius: var(--sk-radius-md);
+    border-bottom-right-radius: var(--sk-radius-md);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-top-color: var(--sk-color-text);
+    border-right-color: var(--sk-color-text);
+    border-bottom-color: var(--sk-color-text);
+    border-left-color: var(--sk-color-text);
+}
+
+.sk-slider:focus .unity-base-slider__dragger {
+    border-top-color: var(--sk-color-focus);
+    border-right-color: var(--sk-color-focus);
+    border-bottom-color: var(--sk-color-focus);
+    border-left-color: var(--sk-color-focus);
+}
+
+.sk-slider .unity-base-slider__input {
+    color: var(--sk-color-text);
+}
+
+/* ---- Toggle ---- */
+
+.sk-toggle {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.sk-toggle .unity-toggle__input {
+    flex-grow: 1;
+}
+
+.sk-toggle .unity-toggle__checkmark {
+    width: 24px;
+    height: 24px;
+    background-color: var(--sk-color-surface-hover);
+    border-top-left-radius: var(--sk-radius-sm);
+    border-top-right-radius: var(--sk-radius-sm);
+    border-bottom-left-radius: var(--sk-radius-sm);
+    border-bottom-right-radius: var(--sk-radius-sm);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-top-color: var(--sk-color-border);
+    border-right-color: var(--sk-color-border);
+    border-bottom-color: var(--sk-color-border);
+    border-left-color: var(--sk-color-border);
+}
+
+.sk-toggle:checked .unity-toggle__checkmark {
+    background-color: var(--sk-color-primary);
+}
+
+.sk-toggle:focus .unity-toggle__checkmark {
+    border-top-color: var(--sk-color-focus);
+    border-right-color: var(--sk-color-focus);
+    border-bottom-color: var(--sk-color-focus);
+    border-left-color: var(--sk-color-focus);
+}
+
+/* ---- Progress bar ---- */
+
+.sk-progress {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.sk-progress .unity-progress-bar__background {
+    height: 16px;
+    background-color: var(--sk-color-surface-hover);
+    border-width: 0;
+    border-top-left-radius: var(--sk-radius-sm);
+    border-top-right-radius: var(--sk-radius-sm);
+    border-bottom-left-radius: var(--sk-radius-sm);
+    border-bottom-right-radius: var(--sk-radius-sm);
+}
+
+.sk-progress .unity-progress-bar__progress {
+    background-color: var(--sk-color-primary);
+    border-top-left-radius: var(--sk-radius-sm);
+    border-top-right-radius: var(--sk-radius-sm);
+    border-bottom-left-radius: var(--sk-radius-sm);
+    border-bottom-right-radius: var(--sk-radius-sm);
+}
+
+/* ---- Health bar ---- */
+
+.sk-healthbar {
+    height: 20px;
+    background-color: var(--sk-color-surface-hover);
+    overflow: hidden;
+    justify-content: center;
+    border-top-left-radius: var(--sk-radius-sm);
+    border-top-right-radius: var(--sk-radius-sm);
+    border-bottom-left-radius: var(--sk-radius-sm);
+    border-bottom-right-radius: var(--sk-radius-sm);
+}
+
+.sk-healthbar__fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background-color: var(--sk-color-success);
+    transition-property: width, background-color;
+    transition-duration: 0.2s;
+}
+
+.sk-healthbar--low .sk-healthbar__fill {
+    background-color: var(--sk-color-warning);
+}
+
+.sk-healthbar--critical .sk-healthbar__fill {
+    background-color: var(--sk-color-danger);
+}
+
+.sk-healthbar__label {
+    -unity-text-align: middle-center;
+    font-size: var(--sk-font-size-sm);
+    color: var(--sk-color-text);
+}
+
+/* ---- Dialog ---- */
+
+.sk-dialog {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--sk-color-scrim);
+    display: none;
+}
+
+.sk-dialog--open {
+    display: flex;
+}
+
+.sk-dialog__panel {
+    width: 460px;
+    max-width: 90%;
+    background-color: var(--sk-color-surface);
+    padding-top: var(--sk-space-lg);
+    padding-bottom: var(--sk-space-lg);
+    padding-left: var(--sk-space-lg);
+    padding-right: var(--sk-space-lg);
+    border-top-left-radius: var(--sk-radius-md);
+    border-top-right-radius: var(--sk-radius-md);
+    border-bottom-left-radius: var(--sk-radius-md);
+    border-bottom-right-radius: var(--sk-radius-md);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-top-color: var(--sk-color-border);
+    border-right-color: var(--sk-color-border);
+    border-bottom-color: var(--sk-color-border);
+    border-left-color: var(--sk-color-border);
+}
+
+.sk-dialog__title {
+    font-size: var(--sk-font-size-lg);
+    -unity-font-style: bold;
+    color: var(--sk-color-text);
+    margin-bottom: var(--sk-space-sm);
+    white-space: normal;
+}
+
+.sk-dialog__message {
+    font-size: var(--sk-font-size-md);
+    color: var(--sk-color-text-muted);
+    margin-bottom: var(--sk-space-lg);
+    white-space: normal;
+}
+
+.sk-dialog__buttons {
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+.sk-dialog__buttons > .sk-button {
+    min-width: 120px;
+    margin-left: var(--sk-space-sm);
+    margin-bottom: 0;
+}
+
+/* ---- Tooltip ---- */
+
+.sk-tooltip {
+    position: absolute;
+    background-color: var(--sk-color-surface-hover);
+    color: var(--sk-color-text);
+    font-size: var(--sk-font-size-sm);
+    max-width: 320px;
+    white-space: normal;
+    padding-top: var(--sk-space-xs);
+    padding-bottom: var(--sk-space-xs);
+    padding-left: var(--sk-space-sm);
+    padding-right: var(--sk-space-sm);
+    border-top-left-radius: var(--sk-radius-sm);
+    border-top-right-radius: var(--sk-radius-sm);
+    border-bottom-left-radius: var(--sk-radius-sm);
+    border-bottom-right-radius: var(--sk-radius-sm);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-top-color: var(--sk-color-border);
+    border-right-color: var(--sk-color-border);
+    border-bottom-color: var(--sk-color-border);
+    border-left-color: var(--sk-color-border);
+}
