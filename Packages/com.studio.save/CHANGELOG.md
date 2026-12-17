@@ -3,7 +3,7 @@
 All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.1.0] - 2026-12-17
 
 ### Added
 - Runtime (`Studio.Runtime.Save`, ships with the game): `StudioSave` facade and the `SaveService` engine with save slots, versioned JSON saves, migrations, read-back verification before writing, a `.bak` copy of the previous file and a fallback to it when the main file is damaged.

@@ -3,7 +3,7 @@
 All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.1.0] - 2026-12-17
 
 ### Added
 - `Interactable` component: a kind (custom, door, pickup, lever, talk), a prompt text, a hold duration, a priority, a reach, required keys (optionally consumed), a locked message, one-shot use, a highlight and four events (interacted, denied, state changed, focus changed). It can be driven from code (`TryInteract`, `SetActive`, `RestoreState`).

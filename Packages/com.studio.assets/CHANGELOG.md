@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-17
+
 ### Fixed
 - The Asset Validator window no longer logs "Start() can not take parameters": its `Start` method clashed with a Unity message name and is now `BeginRun`.
 

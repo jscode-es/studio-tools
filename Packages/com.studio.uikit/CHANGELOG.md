@@ -3,7 +3,7 @@
 All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.1.0] - 2026-12-17
 
 ### Added
 - Theme `StudioKit.uss`: colours, spacing, corner radius, button height and font sizes as `--sk-*` variables, plus classes for panels, titles, labels, rows, buttons (primary, danger, small), sliders, toggles, progress bars, health bars, dialogs and tooltips. Light and dark editor themes do not apply: it is a runtime theme.

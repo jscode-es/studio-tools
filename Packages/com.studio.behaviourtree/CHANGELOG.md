@@ -3,7 +3,7 @@
 All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.1.0] - 2026-12-17
 
 ### Added
 - Runtime (`Studio.Runtime.AI.BehaviourTree`, ships with the game): `BehaviourTreeAsset` (nodes stored by reference plus the starting blackboard), `BehaviourTreeRunner` component (works on its own copy of the asset, optional tick interval, `Triggered` event and `OnTrigger` UnityEvent) and `Blackboard` (bool, int, float, Vector3 and object values; positions from Vector3, Transform, Component or GameObject).

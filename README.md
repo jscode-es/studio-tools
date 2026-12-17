@@ -2,6 +2,8 @@
 
 Monorepo de las herramientas de Unity del estudio. Cada paquete vive en `Packages/` y es un paquete UPM independiente.
 
+Para instalar Studio en un proyecto, lee [`INSTALL.md`](INSTALL.md). Los cambios del conjunto están en [`CHANGELOG.md`](CHANGELOG.md).
+
 | Paquete | Descripción |
 | --- | --- |
 | [`com.studio.tools`](Packages/com.studio.tools/README.md) | Núcleo de Studio: menú, Dashboard, Module Manager y servicios comunes. Es el único paquete que hay que instalar a mano. |

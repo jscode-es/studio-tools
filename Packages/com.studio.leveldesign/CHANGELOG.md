@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
 ### Added
 - Prefab Painter (`Studio/Level Design/Prefab Painter`): paints or places prefabs on any surface.
 - `PrefabPalette` asset (`Studio > Prefab Palette`): a shared list of weighted prefabs plus the brush rules that suit them (radius, density, minimum distance, uniform scale range, random turn, maximum tilt, alignment to the surface, vertical offset, grid snap) and the scene container for what is painted.

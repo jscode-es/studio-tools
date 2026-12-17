@@ -15,7 +15,7 @@
             "displayName": "Asset Validator",
             "description": "Finds naming, import-setting and reference problems before they reach a build.",
             "category": "Assets",
-            "version": "0.2.0",
+            "version": "0.2.1",
             "minCoreVersion": "0.3.0"
         },
         {
@@ -39,7 +39,7 @@
             "displayName": "Level Design",
             "description": "Blockout Kit (greybox levels at real scale) and Prefab Painter (paint or place prefabs with shared palettes).",
             "category": "LevelDesign",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "minCoreVersion": "0.3.0"
         },
         {
