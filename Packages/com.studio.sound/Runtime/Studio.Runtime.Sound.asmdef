@@ -1,0 +1,14 @@
+{
+    "name": "Studio.Runtime.Sound",
+    "rootNamespace": "Studio.Runtime.Sound",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

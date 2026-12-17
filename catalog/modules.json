@@ -49,6 +49,14 @@
             "category": "Optimization",
             "version": "0.1.0",
             "minCoreVersion": "0.3.0"
+        },
+        {
+            "packageName": "com.studio.sound",
+            "displayName": "Audio Manager",
+            "description": "Sound Events with random variations and mixing buses, music crossfades, and a window to audition and validate them.",
+            "category": "Audio",
+            "version": "0.1.0",
+            "minCoreVersion": "0.3.0"
         }
     ]
 }

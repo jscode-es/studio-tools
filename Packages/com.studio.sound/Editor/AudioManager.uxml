@@ -1,0 +1,44 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <Style src="AudioManager.uss" />
+    <ui:VisualElement class="studio-root">
+        <ui:Label text="Audio Manager" class="studio-title" />
+        <ui:Label text="Sound Events with random variations and mixing buses. Audition and tweak them here without entering Play Mode." class="studio-subtitle" />
+        <ui:VisualElement class="audio-actions">
+            <ui:Button name="events-tab" text="Sound Events" class="audio-tab" />
+            <ui:Button name="problems-tab" text="Problems" class="audio-tab" />
+            <ui:VisualElement style="flex-grow: 1;" />
+            <ui:Button name="create-button" text="New from selected clips" class="audio-primary" />
+            <ui:Button name="settings-button" text="Settings" />
+        </ui:VisualElement>
+        <ui:VisualElement name="notice-area" />
+        <ui:VisualElement name="events-panel" style="flex-grow: 1;">
+            <ui:VisualElement class="audio-split">
+                <ui:VisualElement class="audio-left">
+                    <uie:ToolbarSearchField name="search-field" />
+                    <ui:DropdownField name="bus-filter" label="Bus" class="audio-bus-filter" />
+                    <ui:ListView name="event-list" style="flex-grow: 1;" />
+                </ui:VisualElement>
+                <ui:VisualElement class="audio-right">
+                    <ui:Label name="selected-label" class="audio-selected" />
+                    <ui:VisualElement name="preview-row" class="audio-preview">
+                        <ui:Button name="play-button" text="Play" />
+                        <ui:Button name="play-five-button" text="Play x5" tooltip="Plays it five times in a row to hear whether the variations repeat." />
+                        <ui:Button name="stop-button" text="Stop" />
+                    </ui:VisualElement>
+                    <ui:ScrollView name="inspector-area" style="flex-grow: 1;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Foldout name="mixer-foldout" text="Live mixer (Play Mode)" value="false">
+                <ui:VisualElement name="mixer-area" />
+            </ui:Foldout>
+        </ui:VisualElement>
+        <ui:VisualElement name="problems-panel" style="flex-grow: 1;">
+            <ui:VisualElement class="audio-actions">
+                <ui:Button name="validate-button" text="Check again" />
+                <ui:Button name="fix-all-button" />
+            </ui:VisualElement>
+            <ui:VisualElement name="problems-empty" style="flex-grow: 1;" />
+            <ui:ListView name="problem-list" style="flex-grow: 1;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
