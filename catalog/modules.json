@@ -7,15 +7,15 @@
             "displayName": "Project Setup",
             "description": "Creates and validates the studio's standard folder structure, and adds a Workspace to jump between scenes and mark the Hierarchy.",
             "category": "Project",
-            "version": "0.1.2",
-            "minCoreVersion": "0.4.0"
+            "version": "0.2.0",
+            "minCoreVersion": "0.6.0"
         },
         {
             "packageName": "com.studio.assets",
             "displayName": "Asset Validator",
             "description": "Finds naming, import-setting and reference problems before they reach a build, and shows where assets are used, which are unused and which are duplicated.",
             "category": "Assets",
-            "version": "0.2.3",
+            "version": "0.3.0",
             "minCoreVersion": "0.4.0"
         },
         {
@@ -23,7 +23,7 @@
             "displayName": "Build Manager",
             "description": "Builds the game from named profiles, numbers every build, leaves a report and shows what makes a build big.",
             "category": "BuildDeploy",
-            "version": "0.1.2",
+            "version": "0.2.0",
             "minCoreVersion": "0.4.0"
         },
         {
@@ -39,8 +39,8 @@
             "displayName": "Level Design",
             "description": "Blockout Kit (greybox levels at real scale) and Prefab Painter (paint or place prefabs with shared palettes, or along a path or spline).",
             "category": "LevelDesign",
-            "version": "0.2.2",
-            "minCoreVersion": "0.4.0"
+            "version": "0.4.0",
+            "minCoreVersion": "0.7.0"
         },
         {
             "packageName": "com.studio.optimization",
@@ -55,15 +55,15 @@
             "displayName": "Audio Manager",
             "description": "Sound Events with random variations and mixing buses, music crossfades, and a window to audition and validate them.",
             "category": "Audio",
-            "version": "0.1.2",
-            "minCoreVersion": "0.4.0"
+            "version": "0.1.3",
+            "minCoreVersion": "0.7.0"
         },
         {
             "packageName": "com.studio.uikit",
             "displayName": "UI Kit",
             "description": "A shared UI Toolkit theme, ready-made components and screen templates (main menu, pause, options, loading) with keyboard and gamepad navigation. The options menu saves and applies audio, display, language and control choices.",
             "category": "UIUX",
-            "version": "0.1.2",
+            "version": "0.2.0",
             "minCoreVersion": "0.4.0"
         },
         {
@@ -71,15 +71,15 @@
             "displayName": "Behaviour Tree",
             "description": "Visual behaviour trees for NPCs with a blackboard, ready-made NavMesh, sight and hearing nodes, utility nodes, and live debugging in Play Mode.",
             "category": "AI",
-            "version": "0.1.2",
-            "minCoreVersion": "0.4.0"
+            "version": "0.2.0",
+            "minCoreVersion": "0.7.0"
         },
         {
             "packageName": "com.studio.save",
             "displayName": "Save System",
             "description": "Save slots, autosave, versioned JSON saves with migrations and optional encryption, a Saveable component, and a window to inspect, edit, duplicate and delete saves.",
             "category": "Gameplay",
-            "version": "0.1.2",
+            "version": "0.1.3",
             "minCoreVersion": "0.4.0"
         },
         {
@@ -87,8 +87,8 @@
             "displayName": "Terrain Toolkit",
             "description": "Creates terrains with a standard size, shapes them with seeded noise or a heightmap, sculpts with rules (flatten, smooth, erosion, paths) and paints the layers automatically by height and slope.",
             "category": "WorldBuilding",
-            "version": "0.1.2",
-            "minCoreVersion": "0.4.0"
+            "version": "0.2.0",
+            "minCoreVersion": "0.7.0"
         },
         {
             "packageName": "com.studio.controller",
@@ -111,8 +111,16 @@
             "displayName": "Interaction System",
             "description": "One way to use doors, pickups, levers and conversations in every game, with keys, hold-to-use, highlight and a prompt on screen or over the object. Interaction points give each object a height and a side. Audio and Save integrations are optional.",
             "category": "Gameplay",
-            "version": "0.1.2",
+            "version": "0.2.0",
             "minCoreVersion": "0.4.0"
+        },
+        {
+            "packageName": "com.studio.dialogue",
+            "displayName": "Dialogue and Quests",
+            "description": "Branching conversations and a quest log for every game, as assets with conditions and actions. Runner, on-screen view and tracker work without code, plus a validator. Inventory, Localization, Save System, Interaction System and Debug Console integrations are optional.",
+            "category": "Gameplay",
+            "version": "0.1.0",
+            "minCoreVersion": "0.7.0"
         },
         {
             "packageName": "com.studio.inventory",
@@ -143,8 +151,8 @@
             "displayName": "Lighting & Rendering",
             "description": "Lighting and render tools on the native RenderSettings and Lightmapping APIs: lighting presets as assets (skybox, ambient light, fog, main light and an optional post-processing volume) that apply to a scene with Undo for the lights or blend at runtime, a background bake manager for several scenes, and a render validator for broken or Built-in shaders, empty material slots, extra realtime lights and static meshes without lightmap UVs. Pre-build check and optional Debug Console commands.",
             "category": "LightingRendering",
-            "version": "0.1.0",
-            "minCoreVersion": "0.4.0"
+            "version": "0.1.1",
+            "minCoreVersion": "0.7.0"
         },
         {
             "packageName": "com.studio.physics",
@@ -159,16 +167,16 @@
             "displayName": "Scenes",
             "description": "Scene loading on the native SceneManager: asynchronous loads with progress events and a fade or a UI Kit loading screen, scene groups as assets (a main scene plus additive scenes loaded and unloaded together), a Bootstrap scene that always starts first, a scenes window with Build Settings sync, and a validator for scenes missing from the project or the build. Pre-build check and optional Debug Console commands (scene, load).",
             "category": "Project",
-            "version": "0.1.2",
-            "minCoreVersion": "0.6.0"
+            "version": "0.1.3",
+            "minCoreVersion": "0.7.0"
         },
         {
             "packageName": "com.studio.streaming",
             "displayName": "World Streaming",
             "description": "World streaming for big maps on the native SceneManager: the world is a grid of cells, each one an additive scene, loaded around the player and unloaded further out (with hysteresis), nearest and in the direction of travel first, with a limit of simultaneous loads, layers per cell with their own distances and an optional floating origin. Splits a scene or a terrain into cells with a preview, shows a cell map and validates the cells. Connects with Scene Loader, Save System and the Debug Console.",
             "category": "WorldBuilding",
-            "version": "0.1.1",
-            "minCoreVersion": "0.6.0"
+            "version": "0.1.2",
+            "minCoreVersion": "0.7.0"
         }
     ]
 }

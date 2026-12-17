@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
 ### Added
 - Build Size window (`Studio/Build and Deploy/Build Size`): what makes a build big, by category, folder, asset and output file, with a bar per row and a search box. Pick another build to compare with and see what grew, shrank, appeared or disappeared, by category and by asset. Export to CSV.
 - Every successful build made with the Build Manager now saves its sizes in `Library/StudioBuildSize/` (last 30 builds) and a copy next to the build (`studio-build-size.json`).

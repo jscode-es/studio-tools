@@ -1,6 +1,6 @@
 {
   "name": "com.studio.tools",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "displayName": "Studio",
   "description": "Studio is the studio's own ecosystem of Unity editor tools: a common core, independent modules and a consistent UI Toolkit interface, reusable across every game.",
   "unity": "6000.0",

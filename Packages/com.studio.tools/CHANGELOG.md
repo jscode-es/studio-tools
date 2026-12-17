@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-17
+
 ### Added
 - **Interface density** (`StudioInterfacePreferences`, `StudioDensity`): Comfortable or Compact spacing for every Studio window, chosen in Project Settings > Studio > Interface. It is a personal preference (saved in the editor preferences, not in the project) and applies to open windows at once through `StudioTheme.Apply`.
 - **`StudioStateView`**: one element for the loading, empty and error states, with an optional action button, an optional Cancel button and an optional progress bar. The Dashboard uses it for "No modules installed" with an "Open Module Manager" button.

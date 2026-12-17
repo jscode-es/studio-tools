@@ -1,6 +1,6 @@
 {
   "name": "com.studio.uikit",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "displayName": "Studio UI Kit",
   "description": "Studio module for UI/UX: a UI Toolkit theme driven by variables, ready-to-use components (button, slider, toggle, dialog, tooltip, health bar) and screen templates (main menu, pause, options, loading) with keyboard and gamepad navigation. The options menu saves and applies audio, display, language and control choices, with optional Audio Manager and Localization bridges.",
   "unity": "6000.0",

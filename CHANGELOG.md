@@ -2,6 +2,30 @@
 
 Cambios del monorepo. Cada paquete lleva además su propio `CHANGELOG.md` con el detalle.
 
+## 2026-12-17: núcleo 0.7.0 y mejoras de módulos
+
+Núcleo 0.7.0: avisos en el Inspector (`StudioInspector`), densidad de interfaz, estados de carga/vacío/error, barra de herramientas, filtro de secciones, recientes y presets por herramienta, y `Studio > Help > Shortcuts`. Módulo nuevo `com.studio.dialogue` 0.1.0 (Dialogue and Quests). Mejoras: Build Size (build), Workspace (project), Project Explorer y plantillas de importación (assets), puntos de interacción (interaction), menú de opciones (uikit), sensores y utilidad (behaviourtree), caminos, splines y límites de pendiente en el Prefab Painter (leveldesign), erosión por agua y vegetación (terrain), avisos en el Inspector (rendering, scenes, sound, streaming), correcciones CS0618 (dialogue, rendering) y nota sobre el cifrado (save). Todos los paquetes llevan sus `.meta`.
+
+| Paquete | Versión | Tag |
+| --- | --- | --- |
+| `com.studio.tools` | 0.7.0 | `com.studio.tools-v0.7.0` |
+| `com.studio.rendering` | 0.1.1 | `com.studio.rendering-v0.1.1` |
+| `com.studio.scenes` | 0.1.3 | `com.studio.scenes-v0.1.3` |
+| `com.studio.sound` | 0.1.3 | `com.studio.sound-v0.1.3` |
+| `com.studio.streaming` | 0.1.2 | `com.studio.streaming-v0.1.2` |
+| `com.studio.terrain` | 0.2.0 | `com.studio.terrain-v0.2.0` |
+| `com.studio.leveldesign` | 0.4.0 | `com.studio.leveldesign-v0.4.0` |
+| `com.studio.behaviourtree` | 0.2.0 | `com.studio.behaviourtree-v0.2.0` |
+| `com.studio.dialogue` | 0.1.0 | `com.studio.dialogue-v0.1.0` |
+| `com.studio.assets` | 0.3.0 | `com.studio.assets-v0.3.0` |
+| `com.studio.build` | 0.2.0 | `com.studio.build-v0.2.0` |
+| `com.studio.project` | 0.2.0 | `com.studio.project-v0.2.0` |
+| `com.studio.interaction` | 0.2.0 | `com.studio.interaction-v0.2.0` |
+| `com.studio.uikit` | 0.2.0 | `com.studio.uikit-v0.2.0` |
+| `com.studio.save` | 0.1.3 | `com.studio.save-v0.1.3` |
+
+- Rendering, Scenes, Sound, Streaming, Terrain, Level Design, Behaviour Tree y Dialogue exigen el núcleo 0.7.0 o superior (`minCoreVersion`); Project exige 0.6.0 o superior. Assets, Build, UI Kit e Interaction mantienen 0.4.0.
+
 ## 2026-12-17: panel de salud y búsqueda global
 
 Núcleo 0.6.0: panel **Health** (`Studio > QA and Debug > Health`), con las comprobaciones previas de todos los módulos y reparaciones seguras (`IStudioPreflightFix`), y búsqueda global (proveedor `studio:` de la ventana Search de Unity). `com.studio.scenes` 0.1.2 y `com.studio.streaming` 0.1.1 ofrecen reparaciones en ese panel.
