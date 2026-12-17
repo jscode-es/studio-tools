@@ -26,6 +26,8 @@ namespace Studio.Editor.Modules.AssetValidator.Tests
             public string ReadText(string assetPath) => Texts.TryGetValue(assetPath, out var text) ? text : null;
 
             public bool GuidExists(string guid) => false;
+
+            public bool IsUnityPackageAsset(string guid) => false;
         }
 
         private static ValidatorAsset Texture(string path, string name)

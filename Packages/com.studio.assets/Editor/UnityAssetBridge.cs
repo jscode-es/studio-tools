@@ -59,6 +59,11 @@ namespace Studio.Editor.Modules.AssetValidator
         {
             return !string.IsNullOrEmpty(AssetDatabase.GUIDToAssetPath(guid));
         }
+
+        public bool IsUnityPackageAsset(string guid)
+        {
+            return AssetDatabase.GUIDToAssetPath(guid).StartsWith("Packages/com.unity.", System.StringComparison.Ordinal);
+        }
     }
 
     /// <summary>Applies fixes through the AssetDatabase and the asset importers.</summary>

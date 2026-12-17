@@ -25,6 +25,13 @@ El análisis se hace por fases pequeñas, con barra de progreso y botón Cancel,
 
 Las referencias rotas se detectan leyendo la serialización de texto de prefabs, escenas, materiales y ScriptableObjects, sin cargar los assets. Los assets guardados en binario se omiten.
 
+Para no dar falsos positivos en un proyecto recién creado, se ignoran a propósito dos casos que las plantillas y paquetes de Unity dejan con datos obsoletos pero inofensivos:
+
+- **Objetos ocultos** (`m_ObjectHideFlags` distinto de 0), como los componentes de test que la plantilla URP guarda dentro del Volume Profile, y los stubs *stripped* de instancias de prefab.
+- **ScriptableObjects cuyo script es de un paquete de Unity** (por ejemplo el Renderer Data de URP): el propio paquete refresca los recursos que referencian.
+
+Los componentes de un GameObject, y los objetos con scripts del proyecto, se comprueban siempre.
+
 ### Correcciones
 
 - El botón **Fix** de una fila aplica esa corrección. Su efecto exacto está en el tooltip.

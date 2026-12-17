@@ -12,4 +12,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Rules: naming prefixes and safe characters, texture Max Size and compression, Read/Write on textures and models, assets in the Assets root, broken references and missing scripts.
 - Automatic fixes (rename, texture Max Size, texture compression) per row or for all visible issues, with confirmation for the bulk action.
 - Settings section in `Project Settings > Studio`, stored in `ProjectSettings/StudioAssetValidator.asset`.
+- Reference check reads one YAML document at a time and skips hidden objects, stripped stubs and ScriptableObjects whose script belongs to a Unity package, so a clean URP template reports no errors.
 - Editor tests for the rules, the reference scanner, the validation run and the fixer.

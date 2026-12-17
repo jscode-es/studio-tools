@@ -14,6 +14,9 @@ namespace Studio.Editor.Modules.AssetValidator
         string ReadText(string assetPath);
 
         bool GuidExists(string guid);
+
+        /// <summary>True when the GUID is an asset of a Unity package (<c>Packages/com.unity.*</c>).</summary>
+        bool IsUnityPackageAsset(string guid);
     }
 
     /// <summary>
@@ -112,7 +115,7 @@ namespace Studio.Editor.Modules.AssetValidator
                     var text = _source.ReadText(path);
                     if (text != null)
                     {
-                        AssetRuleSet.AddReferenceIssues(path, ReferenceScanner.Scan(text, _source.GuidExists), _issues);
+                        AssetRuleSet.AddReferenceIssues(path, ReferenceScanner.Scan(text, _source.GuidExists, _source.IsUnityPackageAsset), _issues);
                     }
                 }
             }
