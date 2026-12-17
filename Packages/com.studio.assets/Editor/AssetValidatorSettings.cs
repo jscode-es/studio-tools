@@ -56,6 +56,28 @@ namespace Studio.Editor.Modules.AssetValidator
         private List<string> _ignoredFolders = new List<string> { "Assets/ThirdParty" };
 
         /// <summary>Immutable copy of the current settings for the validator.</summary>
+        [Tooltip("Import settings that every asset of one kind under a folder must have, for example sprites without mip maps. The most specific folder wins, and a setting a template requires replaces the general rule for it.")]
+        [SerializeField]
+        private List<ImportTemplate> _importTemplates = new List<ImportTemplate>();
+
+        public IReadOnlyList<ImportTemplate> ImportTemplates => _importTemplates;
+
+        /// <summary>Adds the example templates that are not there yet (same name). Returns how many were added.</summary>
+        public int AddExampleTemplates()
+        {
+            var added = 0;
+            foreach (var example in ImportTemplateRules.Examples())
+            {
+                if (!_importTemplates.Exists(template => template != null && template.Name == example.Name))
+                {
+                    _importTemplates.Add(example);
+                    added++;
+                }
+            }
+
+            return added;
+        }
+
         public AssetValidatorRules ToRules()
         {
             var prefixes = new List<KeyValuePair<AssetKind, string>>();
@@ -71,7 +93,8 @@ namespace Studio.Editor.Modules.AssetValidator
                 _flagUncompressedTextures,
                 _flagReadWriteEnabled,
                 _allowedRootFolders,
-                _ignoredFolders);
+                _ignoredFolders,
+                _importTemplates);
         }
 
         public void SaveSettings()

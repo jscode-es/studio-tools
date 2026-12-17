@@ -12,6 +12,7 @@ namespace Studio.Editor.Modules.AssetValidator
         private readonly Dictionary<AssetKind, string> _prefixes;
         private readonly HashSet<string> _allowedRoots;
         private readonly List<string> _ignoredFolders;
+        private readonly List<ImportTemplate> _importTemplates;
 
         public AssetValidatorRules(
             IEnumerable<KeyValuePair<AssetKind, string>> namingPrefixes,
@@ -20,7 +21,8 @@ namespace Studio.Editor.Modules.AssetValidator
             bool flagUncompressedTextures,
             bool flagReadWriteEnabled,
             IEnumerable<string> allowedRootFolders,
-            IEnumerable<string> ignoredFolders)
+            IEnumerable<string> ignoredFolders,
+            IEnumerable<ImportTemplate> importTemplates = null)
         {
             _prefixes = new Dictionary<AssetKind, string>();
             foreach (var pair in namingPrefixes ?? new KeyValuePair<AssetKind, string>[0])
@@ -43,6 +45,15 @@ namespace Studio.Editor.Modules.AssetValidator
                 if (name.Length > 0)
                 {
                     _allowedRoots.Add(name.StartsWith("Assets/", StringComparison.OrdinalIgnoreCase) ? name.Substring(7) : name);
+                }
+            }
+
+            _importTemplates = new List<ImportTemplate>();
+            foreach (var template in importTemplates ?? new ImportTemplate[0])
+            {
+                if (template != null)
+                {
+                    _importTemplates.Add(template);
                 }
             }
 
@@ -82,6 +93,11 @@ namespace Studio.Editor.Modules.AssetValidator
             true,
             new[] { "_Project", "ThirdParty", "Plugins", "StreamingAssets", "Editor Default Resources", "Gizmos" },
             new[] { "Assets/ThirdParty" });
+
+        public IReadOnlyList<ImportTemplate> ImportTemplates => _importTemplates;
+
+        /// <summary>The import template that covers the asset (the most specific folder), or null.</summary>
+        public ImportTemplate FindTemplate(string assetPath, AssetKind kind) => ImportTemplateRules.Find(_importTemplates, assetPath, kind);
 
         public bool TryGetPrefix(AssetKind kind, out string prefix) => _prefixes.TryGetValue(kind, out prefix);
 

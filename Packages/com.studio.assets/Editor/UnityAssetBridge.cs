@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 
@@ -38,6 +39,11 @@ namespace Studio.Editor.Modules.AssetValidator
                 {
                     asset.Model = new ModelData(importer.isReadable);
                 }
+            }
+
+            if (kind == AssetKind.Texture || kind == AssetKind.Model || kind == AssetKind.Audio)
+            {
+                asset.Import = UnityImportSettings.Read(assetPath, kind);
             }
 
             return asset;
@@ -85,6 +91,11 @@ namespace Studio.Editor.Modules.AssetValidator
             importer.maxTextureSize = size;
             importer.SaveAndReimport();
             return true;
+        }
+
+        public bool SetImportSettings(string assetPath, IReadOnlyList<KeyValuePair<ImportSetting, int>> settings)
+        {
+            return UnityImportSettings.Apply(assetPath, settings);
         }
 
         public bool SetTextureCompressed(string assetPath)

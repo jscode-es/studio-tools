@@ -34,12 +34,39 @@ Para no dar falsos positivos en un proyecto recién creado, se ignoran a propós
 
 Los componentes de un GameObject, y los objetos con scripts del proyecto, se comprueban siempre.
 
+### Reglas de importación por plantilla
+
+Las reglas anteriores son generales. Una **plantilla de importación** dice qué ajustes de importación deben tener los assets de un tipo dentro de una carpeta: por ejemplo, que todo lo que está en `_Project/UI/Sprites` sea un Sprite sin mip maps, o que los modelos no generen colliders ni importen cámaras y luces. Cada asset que no cumple la plantilla sale como un aviso con su botón **Fix**.
+
+Se configuran en **Project Settings > Studio > Asset Validator > Import templates**. Cada plantilla tiene:
+
+- **Name**: el nombre que sale en los mensajes.
+- **Folder**: la carpeta a la que se aplica, con sus subcarpetas (por ejemplo `Assets/_Project/UI/Sprites`). Si dos plantillas cubren un asset, gana la de la carpeta más específica.
+- **Kind**: `Texture`, `Model` o `Audio`. Los demás valores no hacen nada.
+- **Expectations**: la lista de ajustes que se exigen. Cada fila es un ajuste y su valor (un interruptor, una lista de nombres o un tamaño). Un ajuste que no es del tipo de la plantilla se ignora, y si repites un ajuste cuenta el último.
+
+El botón **Add example import templates** añade tres plantillas de partida (sprites de UI, modelos y efectos de sonido) con las carpetas de la estructura estándar de Project Setup. Ajústalas a tu proyecto.
+
+| Tipo | Ajustes que se pueden exigir |
+| --- | --- |
+| Texture | Texture type (Default, Normal map, Sprite, Single channel), Generate mip maps, sRGB, Read/Write, Max size (32 a 16384, potencias de dos), Compression (None, Low, Normal, High quality), Filter mode (Point, Bilinear, Trilinear) |
+| Model | Read/Write, Mesh compression (Off, Low, Medium, High), Generate colliders, Import cameras, Import lights |
+| Audio | Force to mono, Load type (Decompress on load, Compressed in memory, Streaming), Compression format (PCM, Vorbis, ADPCM) |
+
+Detalles que conviene saber:
+
+- **Una plantilla sustituye a la regla general del mismo ajuste.** Si una plantilla exige `Max size` 8192 para los héroes, la regla general de 4096 no avisa en esa carpeta; si exige `Read/Write` activado, tampoco avisa el aviso general de Read/Write. Lo que la plantilla no menciona sigue con las reglas generales.
+- **Un Fix aplica todos los ajustes de un asset de una sola vez** y lo reimporta una vez, aunque haya varias diferencias.
+- Se ignoran las carpetas de **Ignored folders**, igual que en las demás reglas de importación.
+- Los valores de Unity que la plantilla no sabe nombrar (por ejemplo un tipo de textura `Cursor`) no se comparan: la regla no dice nada en vez de adivinar.
+- No hay reglas generales de audio: el audio solo se comprueba cuando una plantilla de audio lo cubre.
+
 ### Correcciones
 
 - El botón **Fix** de una fila aplica esa corrección. Su efecto exacto está en el tooltip.
 - **Fix all** aplica todas las correcciones de la lista visible, tras mostrar un resumen y pedir confirmación.
 - Después de corregir se vuelve a validar el mismo alcance.
-- Las correcciones no se pueden deshacer con Undo. Nada se modifica si no pulsas esos botones.
+- Las correcciones de importación (tamaño, compresión y plantillas) reimportan el asset y las de nombre lo renombran; ninguna se puede deshacer con Undo. Nada se modifica si no pulsas esos botones.
 
 ### Ajustes
 

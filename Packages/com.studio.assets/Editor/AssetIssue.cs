@@ -16,7 +16,10 @@ namespace Studio.Editor.Modules.AssetValidator
         SetTextureMaxSize,
 
         /// <summary>Turns texture compression on (Normal Quality).</summary>
-        SetTextureCompressed
+        SetTextureCompressed,
+
+        /// <summary>Sets one import setting required by an import template. See <see cref="AssetFix.Setting"/>.</summary>
+        SetImportSetting
     }
 
     /// <summary>An automatic correction attached to an issue.</summary>
@@ -41,6 +44,9 @@ namespace Studio.Editor.Modules.AssetValidator
         /// <summary>What the fix does, in one short sentence.</summary>
         public string Description { get; }
 
+        /// <summary>The setting a <see cref="AssetFixKind.SetImportSetting"/> fix changes; <see cref="Value"/> is the number to set.</summary>
+        public ImportSetting Setting { get; private set; }
+
         public static AssetFix Rename(string newName)
         {
             return new AssetFix(AssetFixKind.Rename, newName, 0, $"Rename to '{newName}'");
@@ -49,6 +55,18 @@ namespace Studio.Editor.Modules.AssetValidator
         public static AssetFix TextureMaxSize(int size)
         {
             return new AssetFix(AssetFixKind.SetTextureMaxSize, null, size, $"Set Max Size to {size}");
+        }
+
+        public static AssetFix SetImportSetting(ImportSetting setting, int value)
+        {
+            return new AssetFix(
+                AssetFixKind.SetImportSetting,
+                null,
+                value,
+                $"Set {ImportSettingInfo.FullLabel(setting)} to {ImportSettingInfo.FormatValue(setting, value)}")
+            {
+                Setting = setting,
+            };
         }
 
         public static AssetFix TextureCompressed()
