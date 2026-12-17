@@ -1,0 +1,25 @@
+{
+    "name": "Studio.Runtime.Items.Interaction",
+    "rootNamespace": "Studio.Runtime.Items",
+    "references": [
+        "Studio.Runtime.Items",
+        "Studio.Runtime.Interaction"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "STUDIO_INTERACTION"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.studio.interaction",
+            "expression": "0.1.0",
+            "define": "STUDIO_INTERACTION"
+        }
+    ],
+    "noEngineReferences": false
+}

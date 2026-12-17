@@ -1,0 +1,171 @@
+.siv-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(2, 6, 23, 0.55);
+}
+
+.siv-panel {
+    padding: 16px;
+    background-color: rgb(30, 41, 59);
+    border-width: 1px;
+    border-color: rgb(71, 85, 105);
+    border-radius: 8px;
+}
+
+.siv-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.siv-title {
+    color: rgb(248, 250, 252);
+    font-size: 24px;
+    -unity-font-style: bold;
+}
+
+.siv-weight {
+    color: rgb(148, 163, 184);
+    font-size: 16px;
+}
+
+.siv-body {
+    flex-direction: row;
+}
+
+.siv-left {
+    margin-right: 16px;
+}
+
+.siv-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.siv-slot {
+    width: 60px;
+    height: 60px;
+    margin: 2px;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(15, 23, 42);
+    border-width: 2px;
+    border-color: rgb(71, 85, 105);
+    border-radius: 6px;
+}
+
+.siv-slot:hover {
+    background-color: rgb(30, 58, 95);
+}
+
+.siv-slot--selected {
+    border-color: rgb(250, 204, 21);
+}
+
+.siv-icon {
+    width: 44px;
+    height: 44px;
+}
+
+.siv-initials {
+    position: absolute;
+    color: rgb(148, 163, 184);
+    font-size: 22px;
+    -unity-font-style: bold;
+}
+
+.siv-count {
+    position: absolute;
+    right: 4px;
+    bottom: 2px;
+    color: rgb(248, 250, 252);
+    font-size: 14px;
+    -unity-font-style: bold;
+}
+
+.siv-rarity--uncommon { border-color: rgb(34, 197, 94); }
+.siv-rarity--rare { border-color: rgb(59, 130, 246); }
+.siv-rarity--epic { border-color: rgb(168, 85, 247); }
+.siv-rarity--legendary { border-color: rgb(245, 158, 11); }
+.siv-slot--selected.siv-rarity--uncommon,
+.siv-slot--selected.siv-rarity--rare,
+.siv-slot--selected.siv-rarity--epic,
+.siv-slot--selected.siv-rarity--legendary { border-color: rgb(250, 204, 21); }
+
+.siv-right {
+    width: 260px;
+}
+
+.siv-equipment {
+    margin-bottom: 12px;
+}
+
+.siv-equip-row {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 4px 8px;
+    margin-bottom: 2px;
+    background-color: rgb(15, 23, 42);
+    border-width: 1px;
+    border-color: rgb(71, 85, 105);
+    border-radius: 4px;
+}
+
+.siv-equip-row--selected {
+    border-color: rgb(250, 204, 21);
+}
+
+.siv-equip-slot {
+    color: rgb(148, 163, 184);
+    font-size: 14px;
+}
+
+.siv-equip-item {
+    color: rgb(248, 250, 252);
+    font-size: 14px;
+}
+
+.siv-equip-item--empty {
+    color: rgb(100, 116, 139);
+}
+
+.siv-name {
+    color: rgb(248, 250, 252);
+    font-size: 20px;
+    -unity-font-style: bold;
+}
+
+.siv-meta {
+    color: rgb(148, 163, 184);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.siv-description {
+    color: rgb(226, 232, 240);
+    font-size: 14px;
+    white-space: normal;
+    margin-bottom: 10px;
+}
+
+.siv-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.siv-actions > Button {
+    margin-right: 6px;
+    margin-bottom: 4px;
+}
+
+.siv-message {
+    color: rgb(245, 158, 11);
+    font-size: 13px;
+    white-space: normal;
+}

@@ -1,0 +1,23 @@
+{
+  "name": "com.studio.inventory",
+  "version": "0.1.0",
+  "displayName": "Studio Inventory",
+  "description": "Studio module for Gameplay: one inventory for every game. Items defined as assets (icon, weight, stack size, rarity, category), a bag limited by slots and/or weight, stacking, equipment slots and an on-screen view. Interaction System, Save System and Debug Console integrations are optional.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.unity.inputsystem": "1.11.0"
+  },
+  "documentationUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.inventory/README.md",
+  "changelogUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.inventory/CHANGELOG.md",
+  "keywords": [
+    "studio",
+    "inventory",
+    "items",
+    "equipment",
+    "gameplay"
+  ],
+  "author": {
+    "name": "JSCode",
+    "url": "https://github.com/jscode-es"
+  }
+}

@@ -1,0 +1,47 @@
+/* Only loaded when the Studio UI Kit style sheet is assigned, so the --sk-* variables exist. */
+.siv-panel {
+    background-color: var(--sk-color-surface);
+    border-color: var(--sk-color-border);
+}
+
+.siv-title,
+.siv-name {
+    color: var(--sk-color-text);
+}
+
+.siv-weight,
+.siv-meta,
+.siv-equip-slot {
+    color: var(--sk-color-text-muted);
+}
+
+.siv-description,
+.siv-equip-item,
+.siv-count {
+    color: var(--sk-color-text);
+}
+
+.siv-slot,
+.siv-equip-row {
+    background-color: var(--sk-color-background);
+    border-color: var(--sk-color-border);
+}
+
+.siv-slot--selected,
+.siv-equip-row--selected {
+    border-color: var(--sk-color-focus);
+}
+
+.siv-message {
+    color: var(--sk-color-warning);
+}
+
+/* The rarity colours come after the slot rule so the themed border does not hide them. */
+.siv-rarity--uncommon { border-color: rgb(34, 197, 94); }
+.siv-rarity--rare { border-color: rgb(59, 130, 246); }
+.siv-rarity--epic { border-color: rgb(168, 85, 247); }
+.siv-rarity--legendary { border-color: rgb(245, 158, 11); }
+.siv-slot--selected.siv-rarity--uncommon,
+.siv-slot--selected.siv-rarity--rare,
+.siv-slot--selected.siv-rarity--epic,
+.siv-slot--selected.siv-rarity--legendary { border-color: var(--sk-color-focus); }
