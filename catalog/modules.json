@@ -137,6 +137,14 @@
             "category": "Animation",
             "version": "0.1.1",
             "minCoreVersion": "0.4.0"
+        },
+        {
+            "packageName": "com.studio.rendering",
+            "displayName": "Lighting & Rendering",
+            "description": "Lighting and render tools on the native RenderSettings and Lightmapping APIs: lighting presets as assets (skybox, ambient light, fog, main light and an optional post-processing volume) that apply to a scene with Undo for the lights or blend at runtime, a background bake manager for several scenes, and a render validator for broken or Built-in shaders, empty material slots, extra realtime lights and static meshes without lightmap UVs. Pre-build check and optional Debug Console commands.",
+            "category": "LightingRendering",
+            "version": "0.1.0",
+            "minCoreVersion": "0.4.0"
         }
     ]
 }

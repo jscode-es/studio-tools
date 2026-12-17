@@ -1,0 +1,97 @@
+.srend-tabs {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.srend-tabs > Button {
+    margin-right: 4px;
+    margin-bottom: 2px;
+}
+
+.srend-tab--active {
+    background-color: rgba(70, 130, 220, 0.45);
+}
+
+.srend-row {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+}
+
+.srend-row > * {
+    margin-right: 6px;
+    margin-bottom: 2px;
+}
+
+.srend-grow {
+    flex-grow: 1;
+}
+
+.srend-notice {
+    white-space: normal;
+    margin-bottom: 8px;
+    opacity: 0.85;
+}
+
+.srend-message {
+    white-space: normal;
+    margin-top: 4px;
+    margin-bottom: 6px;
+}
+
+.srend-section-title {
+    -unity-font-style: bold;
+    margin-top: 8px;
+    margin-bottom: 4px;
+}
+
+.srend-item {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 3px 6px;
+    margin-bottom: 2px;
+    border-radius: 4px;
+    background-color: rgba(128, 128, 128, 0.12);
+}
+
+.srend-item:hover {
+    background-color: rgba(128, 128, 128, 0.28);
+}
+
+.srend-item__main {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    white-space: normal;
+}
+
+.srend-item__side {
+    flex-shrink: 1;
+    min-width: 0;
+    margin-left: 8px;
+    opacity: 0.7;
+    white-space: normal;
+}
+
+.srend-item > Button {
+    margin-left: 4px;
+}
+
+.srend-error {
+    color: rgb(235, 90, 80);
+}
+
+.srend-warning {
+    color: rgb(230, 160, 60);
+}
+
+.srend-info {
+    opacity: 0.7;
+}
+
+.srend-done {
+    color: rgb(90, 190, 110);
+}

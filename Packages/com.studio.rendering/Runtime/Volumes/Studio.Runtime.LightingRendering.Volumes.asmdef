@@ -1,0 +1,25 @@
+{
+    "name": "Studio.Runtime.LightingRendering.Volumes",
+    "rootNamespace": "Studio.Runtime.LightingRendering",
+    "references": [
+        "Studio.Runtime.LightingRendering",
+        "Unity.RenderPipelines.Core.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "STUDIO_RENDER_VOLUMES"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.render-pipelines.core",
+            "expression": "14.0.0",
+            "define": "STUDIO_RENDER_VOLUMES"
+        }
+    ],
+    "noEngineReferences": false
+}
