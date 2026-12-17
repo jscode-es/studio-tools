@@ -1,56 +1,40 @@
-# Studio
+# Studio Tools
 
-Ecosistema de herramientas propias del estudio para el editor de Unity. Un núcleo común, módulos independientes y una interfaz coherente basada en UI Toolkit, reutilizable en todos los videojuegos.
+Monorepo de las herramientas de Unity del estudio. Cada paquete vive en `Packages/` y es un paquete UPM independiente.
 
-- Paquete UPM: `com.studio.tools`
-- Unity: 6000.0 o superior
-- Menú: **Studio** en la barra superior del editor
+| Paquete | Descripción |
+| --- | --- |
+| [`com.studio.tools`](Packages/com.studio.tools/README.md) | Núcleo de Studio: menú, Dashboard, Module Manager y servicios comunes. Es el único paquete que hay que instalar a mano. |
+| `com.studio.<módulo>` | Módulos opcionales (assets, level design, build...). Se instalan desde el Module Manager. |
 
-## Instalación
+`catalog/modules.json` es el catálogo de módulos disponibles, que lee el Module Manager.
 
-### Desarrollo local (carpeta en disco)
+## Usar Studio en un proyecto
 
-En `Packages/manifest.json` del proyecto Unity añade la ruta al clon del repositorio. La ruta es relativa a la carpeta `Packages` del proyecto:
-
-```json
-{
-  "dependencies": {
-    "com.studio.tools": "file:../../studio"
-  }
-}
-```
-
-Con el proyecto en `F:\game\studio-tools` y este repositorio en `F:\game\studio`, `../../studio` apunta correctamente.
-
-### Desde Git
+Añade solo el núcleo a `Packages/manifest.json`:
 
 ```json
 {
   "dependencies": {
-    "com.studio.tools": "https://github.com/jscode-es/studio-tools.git"
+    "com.studio.tools": "https://github.com/jscode-es/studio-tools.git?path=/Packages/com.studio.tools#com.studio.tools-v0.1.0"
   }
 }
 ```
 
-## Estructura
+El repositorio es privado: cada miembro del equipo necesita Git instalado y acceso a `jscode-es/studio-tools` con sus credenciales. Después, el resto de módulos se instalan desde **Studio > Settings > Module Manager**.
 
+Mientras no exista el tag `com.studio.tools-v0.1.0`, usa `#main` para seguir la rama principal.
+
+## Desarrollo local
+
+Con este repositorio clonado en `F:\game\studio`, enlaza el paquete desde el `manifest.json` del proyecto de pruebas (la ruta es relativa a su carpeta `Packages`):
+
+```json
+"com.studio.tools": "file:../../studio/Packages/com.studio.tools"
 ```
-Editor/
-  Core/       Servicios comunes: registro de módulos, categorías, log, rutas
-  UI/         Tema USS y componentes visuales compartidos
-  Modules/    Un módulo por carpeta, cada uno con su propio .asmdef
-  Resources/  (se crea cuando haga falta)
-Runtime/      (solo cuando una funcionalidad lo requiera)
-Tests/Editor  Tests del núcleo
-Documentation~/
-```
 
-## Menú Studio
+Para probar un catálogo local sin publicar, en el editor ejecuta `EditorPrefs.SetString("Studio.CatalogLocalPath", @"F:\game\studio\catalog\modules.json")`.
 
-`Dashboard` abre el catálogo de módulos. Las categorías (`Project`, `Assets`, `World Building`, `Level Design`, `Characters`, `Animation`, `Gameplay`, `AI`, `Physics`, `UI and UX`, `Audio`, `Lighting and Rendering`, `Localization`, `Optimization`, `QA and Debug`, `Build and Deploy`, `Settings`, `Help`) aparecen en el menú solo cuando un módulo declara un elemento en ellas, así no hay categorías vacías.
+## Versionado y publicación
 
-## Documentación
-
-- [Arquitectura y decisiones](Documentation~/architecture.md)
-- [Cómo crear un módulo](Documentation~/creating-modules.md)
-- [Changelog](CHANGELOG.md)
+Cada paquete se versiona de forma independiente con SemVer. La versión publicada se marca con un tag `<paquete>-v<versión>` (por ejemplo `com.studio.tools-v0.1.0`). Detalles en [Publicar módulos](Packages/com.studio.tools/Documentation~/publishing-modules.md).

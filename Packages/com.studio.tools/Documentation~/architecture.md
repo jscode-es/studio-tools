@@ -21,6 +21,17 @@ Los módulos implementan `IStudioModule` y se encuentran con `TypeCache.GetTypes
 
 Como el descubrimiento recorre todos los assemblies cargados, un módulo puede vivir en este paquete o en cualquier otro paquete que referencie `Studio.Editor.Core`.
 
-### ADR-003 (propuesta): paquete único que instala el resto
+### ADR-003: paquete único, módulos como paquetes UPM en el mismo repositorio
 
-Studio será el único paquete que hay que añadir al proyecto. Los demás módulos serán paquetes UPM independientes que se instalan desde Studio (por ejemplo desde `Studio/Settings`) con `UnityEditor.PackageManager.Client.Add`. Un `package.json` no puede declarar dependencias por URL de Git, por eso la instalación se hace desde el editor con un catálogo de módulos disponibles. Pendiente de definir: dónde vive el catálogo, si cada módulo tiene su repositorio y cómo se resuelven versiones compatibles con el núcleo.
+**Decisión.** Un solo repositorio (`studio-tools`) con un paquete UPM por carpeta en `Packages/`. `com.studio.tools` (este paquete) es lo único que un proyecto añade a su `manifest.json`; el resto de módulos (`com.studio.<módulo>`) se instalan desde **Studio > Settings > Module Manager**.
+
+**Por qué.**
+- Un paquete UPM no puede declarar dependencias por URL de Git, así que no se pueden encadenar con `dependencies`. La instalación se hace desde el editor con `Client.Add`, la API del Package Manager.
+- Cada módulo se instala por URL con `?path=/Packages/<paquete>` y queda fijado a un tag `<paquete>-v<versión>`, de modo que cada proyecto controla qué versión usa y las versiones son reproducibles.
+- Un único repositorio facilita cambios coordinados entre núcleo y módulos, y una sola configuración de acceso para el equipo.
+
+**Catálogo.** `catalog/modules.json` lista los módulos publicados (nombre de paquete, categoría, última versión, `minCoreVersion`). El Module Manager mantiene un clon superficial en `Library/StudioCatalog` con las credenciales Git del usuario, así funciona con el repositorio privado igual que el Package Manager, y lo lee en segundo plano sin bloquear el editor. Para pruebas, `EditorPrefs` `Studio.CatalogLocalPath` permite apuntar a un archivo local.
+
+**Compatibilidad.** Los módulos no declaran dependencia del núcleo en su `package.json` (no se podría resolver). Referencian el assembly `Studio.Editor.Core` y declaran `minCoreVersion` en el catálogo; el Module Manager bloquea la instalación si el núcleo del proyecto es anterior.
+
+**Consecuencias.** Hay que publicar tags por paquete (ver [Publicar módulos](publishing-modules.md)). Quitar o actualizar un módulo provoca una recarga de dominio, como cualquier cambio de paquetes.

@@ -13,6 +13,8 @@ namespace Studio.Editor.Modules.Dashboard
     {
         private const string UxmlPath = StudioPaths.PackageRoot + "/Editor/Modules/Dashboard/StudioDashboard.uxml";
 
+        private const string ModuleManagerMenuPath = StudioMenuPaths.Settings + "Module Manager";
+
         private ScrollView _list;
         private string _query = string.Empty;
 
@@ -46,6 +48,9 @@ namespace Studio.Editor.Modules.Dashboard
                 Rebuild();
             });
 
+            // Loose coupling: the Module Manager is optional, so the menu item is invoked by path.
+            root.Q<Button>("manage-button").clicked += () => EditorApplication.ExecuteMenuItem(ModuleManagerMenuPath);
+
             Rebuild();
         }
 
@@ -63,7 +68,7 @@ namespace Studio.Editor.Modules.Dashboard
             {
                 _list.Add(new StudioEmptyState(
                     "No modules installed",
-                    "Studio modules will appear here as soon as they are added to the project."));
+                    "Install modules from Studio > Settings > Module Manager. They appear here as soon as they are added to the project."));
                 return;
             }
 

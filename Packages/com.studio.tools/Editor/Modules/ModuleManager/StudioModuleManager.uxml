@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <ui:VisualElement class="studio-root">
+        <ui:Label text="Module Manager" class="studio-title" />
+        <ui:Label name="source-label" class="studio-subtitle" />
+        <ui:VisualElement style="flex-direction: row; align-items: center; margin-bottom: 4px;">
+            <uie:ToolbarSearchField name="search-field" style="flex-grow: 1;" />
+            <ui:Button name="refresh-button" text="Refresh" />
+        </ui:VisualElement>
+        <ui:ScrollView name="module-list" style="flex-grow: 1;" />
+    </ui:VisualElement>
+</ui:UXML>

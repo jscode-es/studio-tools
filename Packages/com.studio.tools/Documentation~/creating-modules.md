@@ -1,5 +1,9 @@
 # Crear un módulo
 
+Un módulo puede ser parte del propio núcleo (`Editor/Modules/<Nombre>/` de este paquete, solo para herramientas básicas de Studio) o, lo habitual, un **paquete UPM propio** en `Packages/com.studio.<nombre>/` del repositorio, que se publica en el catálogo y se instala desde el Module Manager. Ver [Publicar módulos](publishing-modules.md).
+
+Los pasos siguientes valen para ambos casos.
+
 1. Crea la carpeta `Editor/Modules/<Nombre>/` con su propio assembly. Referencia solo `Studio.Editor.Core` y, si usas UI compartida, `Studio.Editor.UI`:
 
    ```json

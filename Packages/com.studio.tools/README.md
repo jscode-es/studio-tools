@@ -1,0 +1,65 @@
+# Studio
+
+Ecosistema de herramientas propias del estudio para el editor de Unity. Un núcleo común, módulos independientes y una interfaz coherente basada en UI Toolkit, reutilizable en todos los videojuegos.
+
+- Paquete UPM: `com.studio.tools`
+- Unity: 6000.0 o superior
+- Menú: **Studio** en la barra superior del editor
+
+## Instalación
+
+Studio es el único paquete que se añade a mano. Los demás módulos se instalan desde el editor.
+
+### Desde Git (equipos y proyectos)
+
+El repositorio es privado: hace falta Git y acceso a `jscode-es/studio-tools`.
+
+```json
+{
+  "dependencies": {
+    "com.studio.tools": "https://github.com/jscode-es/studio-tools.git?path=/Packages/com.studio.tools#com.studio.tools-v0.1.0"
+  }
+}
+```
+
+Usa `#main` mientras no exista el tag de la versión.
+
+### Desarrollo local (carpeta en disco)
+
+La ruta es relativa a la carpeta `Packages` del proyecto Unity. Con el proyecto en `F:\game\studio-tools` y el repositorio en `F:\game\studio`:
+
+```json
+{
+  "dependencies": {
+    "com.studio.tools": "file:../../studio/Packages/com.studio.tools"
+  }
+}
+```
+
+### Instalar módulos
+
+Abre **Studio > Settings > Module Manager**. Lista el catálogo (`catalog/modules.json` del repositorio), indica la versión instalada y permite instalar, actualizar y quitar módulos en el proyecto actual. Ver [arquitectura](Documentation~/architecture.md) (ADR-003).
+
+## Estructura
+
+```
+Editor/
+  Core/       Servicios comunes: registro de módulos, categorías, log, rutas
+  UI/         Tema USS y componentes visuales compartidos
+  Modules/    Módulos incluidos (Dashboard, Help, ModuleManager), cada uno con su .asmdef
+  Resources/  (se crea cuando haga falta)
+Runtime/      (solo cuando una funcionalidad lo requiera)
+Tests/Editor  Tests del núcleo
+Documentation~/
+```
+
+## Menú Studio
+
+`Dashboard` muestra los módulos instalados. `Settings > Module Manager` instala los disponibles. Las categorías (`Project`, `Assets`, `World Building`, `Level Design`, `Characters`, `Animation`, `Gameplay`, `AI`, `Physics`, `UI and UX`, `Audio`, `Lighting and Rendering`, `Localization`, `Optimization`, `QA and Debug`, `Build and Deploy`, `Settings`, `Help`) aparecen en el menú solo cuando un módulo declara un elemento en ellas, así no hay categorías vacías.
+
+## Documentación
+
+- [Arquitectura y decisiones](Documentation~/architecture.md)
+- [Cómo crear un módulo](Documentation~/creating-modules.md)
+- [Publicar módulos](Documentation~/publishing-modules.md)
+- [Changelog](CHANGELOG.md)

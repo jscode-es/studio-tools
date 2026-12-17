@@ -14,4 +14,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Dashboard window (UI Toolkit) with search, grouped module list, empty and error states.
 - Help module with the About Studio window.
 - Shared USS theme compatible with the light and dark editor themes.
-- Editor tests for the registry and the category catalogue.
+- Module Manager (`Studio/Settings/Module Manager`) that installs, updates and removes module packages from the shared catalog, without blocking the editor.
+- Module catalog (`catalog/modules.json`), `StudioCatalog` parser with validation, and `StudioVersion` (SemVer).
+- Editor tests for the registry, the category catalogue, SemVer and the catalog.
