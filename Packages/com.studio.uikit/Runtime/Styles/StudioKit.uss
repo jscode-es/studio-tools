@@ -258,6 +258,42 @@
     color: var(--sk-color-text);
 }
 
+/* ---- Dropdown ---- */
+
+.sk-dropdown {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.sk-dropdown .unity-base-popup-field__input {
+    min-height: 32px;
+    background-color: var(--sk-color-surface-hover);
+    color: var(--sk-color-text);
+    border-top-left-radius: var(--sk-radius-sm);
+    border-top-right-radius: var(--sk-radius-sm);
+    border-bottom-left-radius: var(--sk-radius-sm);
+    border-bottom-right-radius: var(--sk-radius-sm);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-top-color: var(--sk-color-border);
+    border-right-color: var(--sk-color-border);
+    border-bottom-color: var(--sk-color-border);
+    border-left-color: var(--sk-color-border);
+}
+
+.sk-dropdown:focus .unity-base-popup-field__input {
+    border-top-color: var(--sk-color-focus);
+    border-right-color: var(--sk-color-focus);
+    border-bottom-color: var(--sk-color-focus);
+    border-left-color: var(--sk-color-focus);
+}
+
+.sk-dropdown .unity-base-popup-field__text {
+    color: var(--sk-color-text);
+}
+
 /* ---- Toggle ---- */
 
 .sk-toggle {

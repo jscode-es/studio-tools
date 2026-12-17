@@ -3,6 +3,18 @@
 All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+## [0.2.0] - 2026-12-17
+
+### Added
+- Options menu connected to `StudioOptions`: audio volumes, resolution, quality, full screen, vertical sync, language, subtitles, look sensitivity and Y inversion, saved in `PlayerPrefs` and applied on every start.
+- `StudioOptionsScreen` component that binds an options screen by element name; every control is optional.
+- `IOptionsBridge`, `IOptionsStore` and `IOptionsLanguageSource` to connect other systems or store the options elsewhere.
+- Optional bridges: Audio Manager (volumes) and Localization (language), enabled with version defines.
+- `sk-dropdown` style for `DropdownField`.
+- The Options template has the new controls and a Reset button, and the generator adds the Options Screen component to it.
+
 ## [0.1.2] - 2026-12-17
 
 ### Added
