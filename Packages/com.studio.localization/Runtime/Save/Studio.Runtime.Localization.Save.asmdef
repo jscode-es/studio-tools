@@ -3,7 +3,9 @@
     "rootNamespace": "Studio.Runtime.Localization",
     "references": [
         "Studio.Runtime.Localization",
-        "Studio.Runtime.Save"
+        "Studio.Runtime.Save",
+        "Unity.Localization",
+        "Unity.ResourceManager"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

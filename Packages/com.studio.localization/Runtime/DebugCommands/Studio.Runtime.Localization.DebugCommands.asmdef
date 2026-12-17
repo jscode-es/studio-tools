@@ -3,7 +3,9 @@
     "rootNamespace": "Studio.Runtime.Localization.DebugCommands",
     "references": [
         "Studio.Runtime.Localization",
-        "Studio.Runtime.Diagnostics.Attributes"
+        "Studio.Runtime.Diagnostics.Attributes",
+        "Unity.Localization",
+        "Unity.ResourceManager"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

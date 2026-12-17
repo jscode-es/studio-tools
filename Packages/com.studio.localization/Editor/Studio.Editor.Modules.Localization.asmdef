@@ -6,7 +6,8 @@
         "Studio.Editor.UI",
         "Studio.Runtime.Localization",
         "Unity.Localization",
-        "Unity.Localization.Editor"
+        "Unity.Localization.Editor",
+        "Unity.ResourceManager"
     ],
     "includePlatforms": [
         "Editor"

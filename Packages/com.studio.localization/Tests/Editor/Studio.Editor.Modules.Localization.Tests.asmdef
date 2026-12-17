@@ -5,7 +5,10 @@
         "Studio.Editor.Modules.Localization",
         "Studio.Runtime.Localization",
         "UnityEngine.TestRunner",
-        "UnityEditor.TestRunner"
+        "UnityEditor.TestRunner",
+        "Unity.Localization",
+        "Unity.Localization.Editor",
+        "Unity.ResourceManager"
     ],
     "includePlatforms": [
         "Editor"
