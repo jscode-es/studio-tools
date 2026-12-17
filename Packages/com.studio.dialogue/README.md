@@ -98,6 +98,10 @@ La pestaña **Problems** y el inspector de cada diálogo comprueban:
 
 La comprobación previa de la build (activable en **Studio > Settings**) falla si hay errores y avisa del resto. También aparece en **Studio > QA and Debug > Health**.
 
+## Avisos en el Inspector
+
+**Dialogue Trigger** avisa cuando no tiene nada que reproducir (ni Dialogue ni id), cuando busca por id en la base de datos y cuando no hay Dialogue Runner en la escena. Se actualiza solo. Necesita el núcleo 0.7.0 (`StudioInspector`).
+
 ## Limitaciones
 
 - No hay editor de grafos visual: los nodos se editan en el Inspector, con un resumen del diálogo para seguir el hilo.

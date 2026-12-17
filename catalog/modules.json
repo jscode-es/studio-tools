@@ -72,7 +72,7 @@
             "description": "Visual behaviour trees for NPCs with a blackboard, ready-made NavMesh, sight and hearing nodes, utility nodes, and live debugging in Play Mode.",
             "category": "AI",
             "version": "0.1.2",
-            "minCoreVersion": "0.4.0"
+            "minCoreVersion": "0.7.0"
         },
         {
             "packageName": "com.studio.save",
