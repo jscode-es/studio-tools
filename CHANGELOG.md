@@ -2,6 +2,16 @@
 
 Cambios del monorepo. Cada paquete lleva además su propio `CHANGELOG.md` con el detalle.
 
+## 2026-12-17: Physics
+
+Módulo nuevo `com.studio.physics` 0.1.0 (herramientas sobre PhysX 3D nativo), con los `.meta` incluidos.
+
+| Paquete | Versión | Tag |
+| --- | --- | --- |
+| `com.studio.physics` | 0.1.0 | `com.studio.physics-v0.1.0` |
+
+- Exige el núcleo 0.4.0 o superior (`minCoreVersion`). No cambia ningún otro paquete.
+
 ## 2026-12-17: Lighting & Rendering
 
 Módulo nuevo `com.studio.rendering` 0.1.0 (presets de iluminación, validador de render, bakes por escena, comprobación previa de la build y comandos de consola), con los `.meta` incluidos.
