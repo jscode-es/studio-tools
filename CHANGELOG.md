@@ -2,6 +2,16 @@
 
 Cambios del monorepo. Cada paquete lleva además su propio `CHANGELOG.md` con el detalle.
 
+## 2026-12-17: Lighting & Rendering
+
+Módulo nuevo `com.studio.rendering` 0.1.0 (presets de iluminación, validador de render, bakes por escena, comprobación previa de la build y comandos de consola), con los `.meta` incluidos.
+
+| Paquete | Versión | Tag |
+| --- | --- | --- |
+| `com.studio.rendering` | 0.1.0 | `com.studio.rendering-v0.1.0` |
+
+- Exige el núcleo 0.4.0 o superior (`minCoreVersion`). No cambia ningún otro paquete.
+
 ## 2026-12-17: documentación, arreglos y dos módulos nuevos
 
 Núcleo 0.5.0: visor `Studio > Help > Documentation` y botón **?** en cada ventana. Los módulos incorporan su documentación y capturas, y se corrigen los avisos y errores de compilación (`PackageInfo` ambiguo, símbolo `DEVELOPMENT_BUILD` obsoleto y APIs obsoletas del Debug Console). Módulos nuevos: Localization y Animation.
