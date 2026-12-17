@@ -2,6 +2,18 @@
 
 Cambios del monorepo. Cada paquete lleva además su propio `CHANGELOG.md` con el detalle.
 
+## 2026-12-17: panel de salud y búsqueda global
+
+Núcleo 0.6.0: panel **Health** (`Studio > QA and Debug > Health`), con las comprobaciones previas de todos los módulos y reparaciones seguras (`IStudioPreflightFix`), y búsqueda global (proveedor `studio:` de la ventana Search de Unity). `com.studio.scenes` 0.1.2 y `com.studio.streaming` 0.1.1 ofrecen reparaciones en ese panel.
+
+| Paquete | Versión | Tag |
+| --- | --- | --- |
+| `com.studio.tools` | 0.6.0 | `com.studio.tools-v0.6.0` |
+| `com.studio.scenes` | 0.1.2 | `com.studio.scenes-v0.1.2` |
+| `com.studio.streaming` | 0.1.1 | `com.studio.streaming-v0.1.1` |
+
+- Scenes y Streaming exigen el núcleo 0.6.0 o superior (`minCoreVersion`). No cambia ningún otro paquete.
+
 ## 2026-12-17: World Streaming
 
 Módulo nuevo `com.studio.streaming` 0.1.0 (World Streaming, con los `.meta` incluidos) y `com.studio.scenes` 0.1.1, que añade `StudioScenes.KeepLoaded` y `ReleaseKept` para el streaming.

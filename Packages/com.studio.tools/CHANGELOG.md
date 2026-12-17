@@ -3,7 +3,7 @@
 All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.6.0] - 2026-12-17
 
 ### Added
 - **Health** (`Studio > QA and Debug > Health`): runs the pre-build checks of every module in one window, one check per editor tick, with Run all, Cancel, per-check Run, an Open button for the module that owns each check, a filter and a problems-only toggle. A check that throws is reported as crashed and does not stop the others. The runner (`StudioHealthRunner`) is plain C# with tests.
