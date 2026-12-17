@@ -1,0 +1,62 @@
+.sip-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 140px;
+}
+
+.sip-card {
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 16px;
+    background-color: rgba(15, 23, 42, 0.85);
+    border-width: 1px;
+    border-color: rgb(71, 85, 105);
+    border-radius: 8px;
+}
+
+.sip-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.sip-key {
+    min-width: 28px;
+    height: 28px;
+    margin-right: 10px;
+    padding: 0 6px;
+    background-color: rgb(59, 130, 246);
+    color: rgb(255, 255, 255);
+    border-radius: 6px;
+    font-size: 16px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.sip-text {
+    color: rgb(248, 250, 252);
+    font-size: 18px;
+}
+
+.sip-card--locked .sip-text {
+    color: rgb(245, 158, 11);
+}
+
+.sip-bar {
+    width: 160px;
+    height: 4px;
+    margin-top: 6px;
+    background-color: rgba(148, 163, 184, 0.35);
+    border-radius: 2px;
+}
+
+.sip-bar__fill {
+    width: 0;
+    height: 100%;
+    background-color: rgb(250, 204, 21);
+    border-radius: 2px;
+}

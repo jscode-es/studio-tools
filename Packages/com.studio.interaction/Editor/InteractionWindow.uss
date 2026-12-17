@@ -1,0 +1,81 @@
+.si-section {
+    margin-bottom: 12px;
+}
+
+.si-section__title {
+    -unity-font-style: bold;
+    margin-bottom: 4px;
+}
+
+.si-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.si-row > * {
+    margin-right: 6px;
+}
+
+.si-grow {
+    flex-grow: 1;
+}
+
+.si-notice {
+    white-space: normal;
+    margin-bottom: 8px;
+    opacity: 0.85;
+}
+
+.si-item {
+    flex-direction: row;
+    align-items: center;
+    padding: 4px 6px;
+    margin-bottom: 2px;
+    border-radius: 4px;
+    background-color: rgba(128, 128, 128, 0.12);
+}
+
+.si-item:hover {
+    background-color: rgba(128, 128, 128, 0.28);
+}
+
+.si-item__name {
+    flex-grow: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.si-item__kind {
+    opacity: 0.7;
+    margin-left: 8px;
+}
+
+.si-item__badge {
+    min-width: 18px;
+    margin-left: 8px;
+    padding: 0 5px;
+    border-radius: 9px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.si-item__badge--warning {
+    background-color: rgb(245, 158, 11);
+    color: rgb(20, 20, 20);
+}
+
+.si-item__badge--error {
+    background-color: rgb(220, 38, 38);
+    color: rgb(255, 255, 255);
+}
+
+.si-item__badge--info {
+    background-color: rgba(128, 128, 128, 0.5);
+}
+
+.si-problems {
+    margin: 0 0 4px 12px;
+    white-space: normal;
+    opacity: 0.85;
+}

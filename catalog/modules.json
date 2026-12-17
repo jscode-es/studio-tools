@@ -105,6 +105,14 @@
             "category": "Characters",
             "version": "0.1.0",
             "minCoreVersion": "0.3.0"
+        },
+        {
+            "packageName": "com.studio.interaction",
+            "displayName": "Interaction System",
+            "description": "One way to use doors, pickups, levers and conversations in every game, with keys, hold-to-use, highlight and an on-screen prompt. Audio and Save integrations are optional.",
+            "category": "Gameplay",
+            "version": "0.1.0",
+            "minCoreVersion": "0.3.0"
         }
     ]
 }

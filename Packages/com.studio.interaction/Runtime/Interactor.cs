@@ -1,0 +1,311 @@
+using System;
+using UnityEngine;
+
+namespace Studio.Runtime.Interaction
+{
+    /// <summary>How the player finds what to use.</summary>
+    public enum InteractionMode
+    {
+        /// <summary>Whatever the origin (usually the camera) is looking at. For first person.</summary>
+        Look = 0,
+
+        /// <summary>The best candidate around the player, preferring what they face. For third person, top-down and isometric.</summary>
+        Proximity = 1
+    }
+
+    /// <summary>
+    /// Put this on the player. It looks for an <see cref="Interactable"/>, keeps it as the current target, and uses it
+    /// when the button is pressed (or held long enough). It also carries the keys the player has picked up.
+    /// </summary>
+    [DisallowMultipleComponent]
+    [AddComponentMenu("Studio/Interaction/Interactor")]
+    public class Interactor : MonoBehaviour
+    {
+        private const int HitBufferSize = 16;
+        private const int ColliderBufferSize = 32;
+
+        [SerializeField] private InteractionMode _mode = InteractionMode.Look;
+        [SerializeField] private Transform _origin;
+        [SerializeField, Min(0.1f)] private float _range = 3f;
+        [SerializeField, Min(0f)] private float _aimRadius = 0.1f;
+        [SerializeField, Range(10f, 180f)] private float _maxAngle = 100f;
+        [SerializeField] private LayerMask _mask = ~0;
+        [SerializeField] private QueryTriggerInteraction _triggers = QueryTriggerInteraction.Collide;
+        [SerializeField, Min(0.01f)] private float _detectionInterval = 0.05f;
+        [SerializeField] private string[] _startingKeys = new string[0];
+
+        private readonly HoldTracker _hold = new HoldTracker();
+        private readonly RaycastHit[] _hits = new RaycastHit[HitBufferSize];
+        private readonly Collider[] _colliders = new Collider[ColliderBufferSize];
+        private IInteractionInput _input;
+        private Interactable _current;
+        private float _timer;
+
+        /// <summary>The keys the player carries.</summary>
+        public KeySet Keys { get; } = new KeySet();
+
+        /// <summary>What the player is aiming at, or null.</summary>
+        public Interactable Current => _current;
+
+        /// <summary>How far through a held interaction the player is, from 0 to 1.</summary>
+        public float HoldProgress => _hold.Progress;
+
+        public InteractionMode Mode
+        {
+            get => _mode;
+            set => _mode = value;
+        }
+
+        /// <summary>The label of the button for the prompt, like "E".</summary>
+        public string PromptLabel => _input != null ? _input.PromptLabel : "E";
+
+        public event Action<Interactable> Focused;
+
+        public event Action<Interactable> Unfocused;
+
+        public event Action<Interactable> Interacted;
+
+        public event Action<Interactable, string> Denied;
+
+        private Transform Origin => _origin != null ? _origin : transform;
+
+        private bool IsPressed => _input != null && _input.InteractPressed;
+
+        private void Awake()
+        {
+            FindInput();
+            for (var i = 0; i < _startingKeys.Length; i++)
+            {
+                Keys.Add(_startingKeys[i]);
+            }
+        }
+
+        private void OnDisable()
+        {
+            SetCurrent(null);
+        }
+
+        private void Update()
+        {
+            var deltaTime = Time.deltaTime;
+            _timer -= deltaTime;
+
+            if (_current != null && !_current.IsAvailable)
+            {
+                SetCurrent(null);
+                _timer = 0f;
+            }
+
+            if (_timer <= 0f)
+            {
+                _timer = _detectionInterval;
+                SetCurrent(Detect());
+            }
+
+            if (_current == null)
+            {
+                _hold.Reset();
+                return;
+            }
+
+            if (_hold.Update(IsPressed, deltaTime))
+            {
+                Use(_current);
+            }
+        }
+
+        /// <summary>Replaces the source of the button. Used when the input does not live on the same object.</summary>
+        public void SetInput(IInteractionInput input)
+        {
+            _input = input;
+        }
+
+        /// <summary>Uses a specific interactable now, as if the player had pressed the button on it.</summary>
+        public bool Use(Interactable interactable)
+        {
+            if (interactable == null)
+            {
+                return false;
+            }
+
+            var used = interactable.TryInteract(this, out var reason);
+            if (used)
+            {
+                var handler = Interacted;
+                if (handler != null)
+                {
+                    handler(interactable);
+                }
+            }
+            else
+            {
+                var handler = Denied;
+                if (handler != null)
+                {
+                    handler(interactable, reason);
+                }
+            }
+
+            _timer = 0f;
+            return used;
+        }
+
+        private void FindInput()
+        {
+            if (_input != null)
+            {
+                return;
+            }
+
+            _input = GetComponentInChildren<IInteractionInput>();
+            if (_input == null)
+            {
+                _input = GetComponentInParent<IInteractionInput>();
+            }
+        }
+
+        private void SetCurrent(Interactable next)
+        {
+            if (_current == next)
+            {
+                return;
+            }
+
+            var previous = _current;
+            _current = next;
+
+            if (previous != null)
+            {
+                previous.SetFocused(false);
+                var unfocused = Unfocused;
+                if (unfocused != null)
+                {
+                    unfocused(previous);
+                }
+            }
+
+            _hold.Configure(next != null ? next.HoldDuration : 0f);
+
+            if (next != null)
+            {
+                if (IsPressed)
+                {
+                    _hold.BlockUntilReleased();
+                }
+
+                next.SetFocused(true);
+                var focused = Focused;
+                if (focused != null)
+                {
+                    focused(next);
+                }
+            }
+        }
+
+        private Interactable Detect()
+        {
+            return _mode == InteractionMode.Look ? DetectLook() : DetectProximity();
+        }
+
+        private Interactable DetectLook()
+        {
+            var origin = Origin;
+            var ray = new Ray(origin.position, origin.forward);
+            var count = _aimRadius > 0f
+                ? Physics.SphereCastNonAlloc(ray, _aimRadius, _hits, _range, _mask, _triggers)
+                : Physics.RaycastNonAlloc(ray, _hits, _range, _mask, _triggers);
+
+            var nearest = -1;
+            var nearestDistance = float.MaxValue;
+            for (var i = 0; i < count; i++)
+            {
+                var hit = _hits[i];
+                if (hit.collider.transform.IsChildOf(transform))
+                {
+                    continue;
+                }
+
+                if (hit.distance < nearestDistance)
+                {
+                    nearest = i;
+                    nearestDistance = hit.distance;
+                }
+            }
+
+            if (nearest < 0)
+            {
+                return null;
+            }
+
+            var candidate = _hits[nearest].collider.GetComponentInParent<Interactable>();
+            if (candidate == null || !candidate.IsAvailable || nearestDistance > candidate.MaxDistance)
+            {
+                return null;
+            }
+
+            return candidate;
+        }
+
+        private Interactable DetectProximity()
+        {
+            var origin = Origin;
+            var position = origin.position;
+            var forward = Vector3.ProjectOnPlane(origin.forward, Vector3.up);
+            if (forward.sqrMagnitude < 0.0001f)
+            {
+                forward = origin.forward;
+            }
+
+            var count = Physics.OverlapSphereNonAlloc(position, _range, _colliders, _mask, _triggers);
+            Interactable best = null;
+            var bestScore = float.NegativeInfinity;
+
+            for (var i = 0; i < count; i++)
+            {
+                var collider = _colliders[i];
+                if (collider.transform.IsChildOf(transform))
+                {
+                    continue;
+                }
+
+                var candidate = collider.GetComponentInParent<Interactable>();
+                if (candidate == null || !candidate.IsAvailable)
+                {
+                    continue;
+                }
+
+                var bounds = collider.bounds;
+                var distance = Vector3.Distance(position, bounds.ClosestPoint(position));
+                var toTarget = Vector3.ProjectOnPlane(bounds.center - position, Vector3.up);
+                var angle = toTarget.sqrMagnitude < 0.0001f ? 0f : Vector3.Angle(forward, toTarget);
+
+                if (!InteractionScoring.TryScore(distance, Mathf.Min(_range, candidate.MaxDistance), angle, _maxAngle, candidate.Priority, out var score))
+                {
+                    continue;
+                }
+
+                if (score > bestScore)
+                {
+                    bestScore = score;
+                    best = candidate;
+                }
+            }
+
+            return best;
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            var origin = Origin;
+            Gizmos.color = new Color(1f, 0.85f, 0.3f, 0.8f);
+            if (_mode == InteractionMode.Look)
+            {
+                Gizmos.DrawLine(origin.position, origin.position + origin.forward * _range);
+            }
+            else
+            {
+                Gizmos.DrawWireSphere(origin.position, _range);
+            }
+        }
+    }
+}

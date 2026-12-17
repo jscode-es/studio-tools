@@ -1,0 +1,21 @@
+{
+    "name": "Studio.Editor.Modules.InteractionSystem",
+    "rootNamespace": "Studio.Editor.Modules.InteractionSystem",
+    "references": [
+        "Studio.Editor.Core",
+        "Studio.Editor.UI",
+        "Studio.Runtime.Interaction",
+        "Studio.Runtime.Interaction.Input"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

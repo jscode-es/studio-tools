@@ -1,0 +1,14 @@
+{
+    "name": "Studio.Runtime.Interaction",
+    "rootNamespace": "Studio.Runtime.Interaction",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
