@@ -1,0 +1,20 @@
+{
+  "name": "com.studio.optimization",
+  "version": "0.1.0",
+  "displayName": "Studio Optimization",
+  "description": "Studio module for optimization: the Scene Auditor shows what makes a scene heavy and compares it with per-platform budgets, without opening the Profiler.",
+  "unity": "6000.0",
+  "documentationUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.optimization/README.md",
+  "changelogUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.optimization/CHANGELOG.md",
+  "keywords": [
+    "studio",
+    "optimization",
+    "performance",
+    "scene",
+    "budget"
+  ],
+  "author": {
+    "name": "JSCode",
+    "url": "https://github.com/jscode-es"
+  }
+}

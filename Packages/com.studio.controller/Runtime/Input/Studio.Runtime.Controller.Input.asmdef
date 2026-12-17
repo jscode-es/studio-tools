@@ -1,0 +1,17 @@
+{
+    "name": "Studio.Runtime.Controller.Input",
+    "rootNamespace": "Studio.Runtime.Controller",
+    "references": [
+        "Studio.Runtime.Controller",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,19 @@
+{
+  "name": "com.studio.build",
+  "version": "0.1.0",
+  "displayName": "Studio Build",
+  "description": "Studio module for builds: the Build Manager runs the same named build profiles for the whole team, numbers each build and leaves a report.",
+  "unity": "6000.0",
+  "documentationUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.build/README.md",
+  "changelogUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.build/CHANGELOG.md",
+  "keywords": [
+    "studio",
+    "build",
+    "deploy",
+    "profiles"
+  ],
+  "author": {
+    "name": "JSCode",
+    "url": "https://github.com/jscode-es"
+  }
+}

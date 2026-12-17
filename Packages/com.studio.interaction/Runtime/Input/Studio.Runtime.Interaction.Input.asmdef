@@ -1,0 +1,17 @@
+{
+    "name": "Studio.Runtime.Interaction.Input",
+    "rootNamespace": "Studio.Runtime.Interaction",
+    "references": [
+        "Studio.Runtime.Interaction",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

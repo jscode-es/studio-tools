@@ -1,0 +1,83 @@
+.asset-validator-actions {
+    flex-direction: row;
+    margin-bottom: 8px;
+}
+
+.asset-validator-actions > Button {
+    margin-left: 0;
+    margin-right: 4px;
+}
+
+.asset-validator-primary {
+    height: 26px;
+    border-radius: 4px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    background-color: rgb(35, 100, 190);
+}
+
+.asset-validator-primary:hover {
+    background-color: rgb(50, 120, 215);
+}
+
+.asset-validator-progress {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.asset-validator-filters {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.asset-validator-filters > Toggle {
+    margin-right: 8px;
+}
+
+.asset-validator-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 2px 6px;
+    border-bottom-width: 1px;
+    border-color: var(--unity-colors-default-border);
+}
+
+.asset-validator-row__severity {
+    width: 64px;
+    -unity-font-style: bold;
+}
+
+.asset-validator-row__severity--error {
+    color: rgb(205, 80, 60);
+}
+
+.asset-validator-row__severity--warning {
+    color: rgb(210, 150, 40);
+}
+
+.asset-validator-row__severity--info {
+    opacity: 0.7;
+}
+
+.asset-validator-row__text {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin-right: 6px;
+    overflow: hidden;
+}
+
+.asset-validator-row__path {
+    -unity-font-style: bold;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.asset-validator-row__message {
+    opacity: 0.75;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}

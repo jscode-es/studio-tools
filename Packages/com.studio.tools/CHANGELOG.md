@@ -1,0 +1,34 @@
+# Changelog
+
+All notable changes to this package are documented in this file.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.3.0] - 2026-12-17
+
+### Added
+- `IStudioPreflightCheck` and `StudioPreflightResult`: checks that run before a build and can stop it. Modules contribute them without referencing the Build Manager; `StudioPreflightChecks.Discover()` finds them with `TypeCache`.
+- Editor tests for the pre-build check ordering and result.
+
+## [0.2.0] - 2026-12-17
+
+### Added
+- Studio page in Project Settings (`Project/Studio`, also `Studio/Settings/Studio Settings`). Modules contribute their own block by implementing `IStudioSettingsSection`; sections are discovered automatically and ordered by `Order`.
+- `StudioSettingsSections` to discover and order the sections.
+
+### Changed
+- Module and settings-section discovery share one `TypeCache`-based helper.
+
+## [0.1.0] - 2026-12-17
+
+### Added
+- UPM package `com.studio.tools` with Editor-only assemblies (`Studio.Editor.Core`, `Studio.Editor.UI`).
+- Studio menu layout (`StudioMenuPaths`, `StudioMenuPriority`) and category catalogue.
+- Module contract `IStudioModule` with automatic discovery through `TypeCache` and `StudioModuleRegistry`.
+- Dashboard window (UI Toolkit) with search, grouped module list, empty and error states.
+- Help module with the About Studio window.
+- Shared USS theme compatible with the light and dark editor themes.
+- Module Manager (`Studio/Settings/Module Manager`) that installs, updates and removes module packages from the shared catalog, without blocking the editor.
+- Module catalog (`catalog/modules.json`), `StudioCatalog` parser with validation, and `StudioVersion` (SemVer).
+- Editor tests for the registry, the category catalogue, SemVer and the catalog.

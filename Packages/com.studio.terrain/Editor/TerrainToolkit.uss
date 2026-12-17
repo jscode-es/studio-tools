@@ -1,0 +1,49 @@
+.terrain-section {
+    margin-bottom: 6px;
+    padding: 4px 6px;
+    border-width: 1px;
+    border-color: var(--unity-colors-default-border);
+    border-radius: 4px;
+}
+
+.terrain-section > Toggle > VisualElement > Label {
+    -unity-font-style: bold;
+}
+
+.terrain-hint {
+    opacity: 0.7;
+    white-space: normal;
+    margin-bottom: 4px;
+}
+
+.terrain-info {
+    opacity: 0.8;
+    white-space: normal;
+    margin: 2px 0 6px 0;
+}
+
+.terrain-row {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 4px;
+}
+
+.terrain-row > Button {
+    margin-left: 0;
+    margin-right: 4px;
+}
+
+.terrain-primary {
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    background-color: rgb(35, 100, 190);
+}
+
+.terrain-primary:hover {
+    background-color: rgb(50, 120, 215);
+}
+
+.terrain-subtitle {
+    -unity-font-style: bold;
+    margin-top: 8px;
+}

@@ -1,0 +1,28 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <Style src="AssetValidator.uss" />
+    <ui:VisualElement class="studio-root">
+        <ui:Label text="Asset Validator" class="studio-title" />
+        <ui:Label text="Finds naming, import-setting and reference problems before they reach a build." class="studio-subtitle" />
+        <ui:VisualElement class="asset-validator-actions">
+            <ui:Button name="validate-project-button" text="Validate project" class="asset-validator-primary" />
+            <ui:Button name="validate-folder-button" text="Validate selected folder" />
+            <ui:Button name="settings-button" text="Settings" />
+        </ui:VisualElement>
+        <ui:VisualElement name="progress-area" class="asset-validator-progress">
+            <ui:ProgressBar name="progress-bar" style="flex-grow: 1;" />
+            <ui:Button name="cancel-button" text="Cancel" />
+        </ui:VisualElement>
+        <ui:VisualElement name="empty-area" style="flex-grow: 1;" />
+        <ui:VisualElement name="results-area" style="flex-grow: 1;">
+            <ui:VisualElement name="notice-area" />
+            <ui:VisualElement class="asset-validator-filters">
+                <ui:Toggle name="errors-toggle" value="true" />
+                <ui:Toggle name="warnings-toggle" value="true" />
+                <ui:Toggle name="info-toggle" value="true" />
+                <uie:ToolbarSearchField name="search-field" style="flex-grow: 1;" />
+                <ui:Button name="fix-all-button" />
+            </ui:VisualElement>
+            <ui:ListView name="issue-list" style="flex-grow: 1;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,24 @@
+{
+  "name": "com.studio.controller",
+  "version": "0.2.0",
+  "displayName": "Studio Character Controller",
+  "description": "Studio module for Gameplay: ready-to-use player controllers (first person, third person, top-down, isometric and side-scroller) with a shared movement model, a camera for each type (optionally placed by Cinemachine) and the new Input System, configured with profile assets.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.unity.inputsystem": "1.11.0"
+  },
+  "documentationUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.controller/README.md",
+  "changelogUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.controller/CHANGELOG.md",
+  "keywords": [
+    "studio",
+    "character controller",
+    "player",
+    "movement",
+    "camera",
+    "gameplay"
+  ],
+  "author": {
+    "name": "JSCode",
+    "url": "https://github.com/jscode-es"
+  }
+}

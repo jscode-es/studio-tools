@@ -1,0 +1,24 @@
+using Studio.Editor.Core;
+using UnityEditor;
+using UnityEngine.UIElements;
+
+namespace Studio.Editor.UI
+{
+    /// <summary>Applies the shared Studio style sheet to a window.</summary>
+    public static class StudioTheme
+    {
+        private const string StyleSheetPath = StudioPaths.PackageRoot + "/Editor/UI/Styles/StudioTheme.uss";
+
+        public static void Apply(VisualElement root)
+        {
+            var styleSheet = AssetDatabase.LoadAssetAtPath<StyleSheet>(StyleSheetPath);
+            if (styleSheet == null)
+            {
+                StudioLog.Warning($"Style sheet not found at '{StyleSheetPath}'.");
+                return;
+            }
+
+            root.styleSheets.Add(styleSheet);
+        }
+    }
+}

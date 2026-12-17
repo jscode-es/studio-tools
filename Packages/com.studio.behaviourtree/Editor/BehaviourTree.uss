@@ -1,0 +1,193 @@
+.bt-root {
+    flex-grow: 1;
+}
+
+.bt-toolbar {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.bt-toolbar > Button {
+    margin-left: 0;
+    margin-right: 4px;
+}
+
+.bt-tree-field {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin-right: 6px;
+}
+
+.bt-primary {
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    background-color: rgb(35, 100, 190);
+}
+
+.bt-area {
+    flex-direction: row;
+    flex-grow: 1;
+}
+
+.bt-canvas-host {
+    flex-grow: 1;
+    flex-shrink: 1;
+    border-width: 1px;
+    border-radius: 3px;
+    border-color: rgba(128, 128, 128, 0.45);
+    background-color: rgba(0, 0, 0, 0.18);
+}
+
+.bt-side {
+    width: 300px;
+    min-width: 240px;
+    margin-left: 6px;
+}
+
+.bt-section {
+    -unity-font-style: bold;
+    margin-top: 10px;
+    margin-bottom: 4px;
+}
+
+.bt-debug-values {
+    white-space: normal;
+    opacity: 0.85;
+}
+
+.bt-canvas {
+    flex-grow: 1;
+}
+
+.bt-edges {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.bt-content {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    transform-origin: left top;
+}
+
+.bt-node {
+    width: 190px;
+    border-width: 2px;
+    border-radius: 6px;
+    border-color: rgba(0, 0, 0, 0.55);
+    background-color: rgb(58, 62, 70);
+}
+
+.bt-node__header {
+    padding: 4px 8px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    background-color: rgb(70, 110, 170);
+}
+
+.bt-node--root > .bt-node__header {
+    background-color: rgb(120, 120, 130);
+}
+
+.bt-node--composite > .bt-node__header {
+    background-color: rgb(60, 120, 180);
+}
+
+.bt-node--decorator > .bt-node__header {
+    background-color: rgb(140, 90, 170);
+}
+
+.bt-node--leaf > .bt-node__header {
+    background-color: rgb(70, 140, 100);
+}
+
+.bt-node__title {
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bt-node__subtitle {
+    padding: 3px 8px 5px 8px;
+    color: rgb(200, 205, 215);
+    font-size: 10px;
+}
+
+.bt-node--selected {
+    border-color: rgb(255, 255, 255);
+}
+
+.bt-node--warning {
+    border-color: rgb(235, 170, 40);
+}
+
+.bt-node--error {
+    border-color: rgb(220, 60, 60);
+}
+
+.bt-node--selected.bt-node--warning,
+.bt-node--selected.bt-node--error {
+    border-color: rgb(255, 255, 255);
+}
+
+.bt-node--running {
+    border-color: rgb(250, 205, 50);
+    background-color: rgb(78, 74, 52);
+}
+
+.bt-node--success {
+    border-color: rgb(80, 190, 110);
+}
+
+.bt-node--failure {
+    border-color: rgb(225, 85, 85);
+}
+
+.bt-port {
+    position: absolute;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    margin-left: -8px;
+    border-width: 2px;
+    border-radius: 8px;
+    border-color: rgba(0, 0, 0, 0.7);
+    background-color: rgb(190, 200, 215);
+}
+
+.bt-port--input {
+    top: -9px;
+}
+
+.bt-port--output {
+    bottom: -9px;
+}
+
+.bt-port--output:hover {
+    background-color: rgb(250, 205, 50);
+}
+
+.bt-issue {
+    margin-bottom: 3px;
+    padding: 3px 5px;
+    white-space: normal;
+    border-left-width: 3px;
+    border-radius: 2px;
+    background-color: rgba(128, 128, 128, 0.15);
+}
+
+.bt-issue--error {
+    border-left-color: rgb(220, 60, 60);
+}
+
+.bt-issue--warning {
+    border-left-color: rgb(235, 170, 40);
+}

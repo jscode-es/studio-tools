@@ -1,0 +1,19 @@
+{
+  "name": "com.studio.project",
+  "version": "0.1.0",
+  "displayName": "Studio Project",
+  "description": "Studio module for project setup: creates and validates the studio's standard Unity folder structure.",
+  "unity": "6000.0",
+  "documentationUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.project/README.md",
+  "changelogUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.project/CHANGELOG.md",
+  "keywords": [
+    "studio",
+    "project",
+    "setup",
+    "folders"
+  ],
+  "author": {
+    "name": "JSCode",
+    "url": "https://github.com/jscode-es"
+  }
+}

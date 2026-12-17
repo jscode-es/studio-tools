@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to this package are documented in this file.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.2.1] - 2026-12-17
+
+### Fixed
+- The Asset Validator window no longer logs "Start() can not take parameters": its `Start` method clashed with a Unity message name and is now `BeginRun`.
+
+## [0.2.0] - 2026-12-17
+
+### Added
+- Pre-build check (`AssetValidatorPreflightCheck`): validates the whole project before a build and stops it when there are errors. Warnings and info findings are only counted. Requires core 0.3.0.
+
+### Changed
+- Asset listing moved to `ProjectAssetEnumerator`, shared by the window and the pre-build check.
+
+## [0.1.0] - 2026-12-17
+
+### Added
+- Asset Validator window (`Studio/Assets/Asset Validator`) that checks the whole project or the selected folder without blocking the editor.
+- Rules: naming prefixes and safe characters, texture Max Size and compression, Read/Write on textures and models, assets in the Assets root, broken references and missing scripts.
+- Automatic fixes (rename, texture Max Size, texture compression) per row or for all visible issues, with confirmation for the bulk action.
+- Settings section in `Project Settings > Studio`, stored in `ProjectSettings/StudioAssetValidator.asset`.
+- Reference check reads one YAML document at a time and skips hidden objects, stripped stubs and ScriptableObjects whose script belongs to a Unity package, so a clean URP template reports no errors.
+- Editor tests for the rules, the reference scanner, the validation run and the fixer.

@@ -1,0 +1,24 @@
+{
+    "name": "Studio.Editor.Modules.ProjectSetup.Tests",
+    "rootNamespace": "Studio.Editor.Modules.ProjectSetup.Tests",
+    "references": [
+        "Studio.Editor.Modules.ProjectSetup",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,56 @@
+# Studio Tools
+
+Monorepo de las herramientas de Unity del estudio. Cada paquete vive en `Packages/` y es un paquete UPM independiente.
+
+Para instalar Studio en un proyecto, lee [`INSTALL.md`](INSTALL.md). Los cambios del conjunto están en [`CHANGELOG.md`](CHANGELOG.md).
+
+| Paquete | Descripción |
+| --- | --- |
+| [`com.studio.tools`](Packages/com.studio.tools/README.md) | Núcleo de Studio: menú, Dashboard, Module Manager y servicios comunes. Es el único paquete que hay que instalar a mano. |
+| [`com.studio.project`](Packages/com.studio.project/README.md) | Project Setup: crea y valida la estructura de carpetas estándar. Se instala desde el Module Manager. |
+| [`com.studio.assets`](Packages/com.studio.assets/README.md) | Asset Validator: detecta problemas de nombres, importación y referencias rotas. Se instala desde el Module Manager. |
+| [`com.studio.build`](Packages/com.studio.build/README.md) | Build Manager: perfiles de build, numeración automática e informe. Se instala desde el Module Manager. |
+| [`com.studio.debug`](Packages/com.studio.debug/README.md) | Debug Console: consola dentro del juego con logs, FPS, memoria y comandos. Solo en el Editor y en builds de desarrollo. Se instala desde el Module Manager. |
+| [`com.studio.leveldesign`](Packages/com.studio.leveldesign/README.md) | Level Design: Blockout Kit (blockout a escala real con rejilla infinita, color y medidas del jugador) y Prefab Painter (pintar o colocar prefabs con paletas compartidas). Se instala desde el Module Manager. |
+| [`com.studio.optimization`](Packages/com.studio.optimization/README.md) | Scene Auditor: qué hace pesada una escena (triángulos, draw calls, memoria, luces) frente a presupuestos por plataforma. Se instala desde el Module Manager. |
+| [`com.studio.sound`](Packages/com.studio.sound/README.md) | Audio Manager: Sound Events con variaciones aleatorias y buses de mezcla, música con crossfade y ventana para escuchar y validar. Su código de juego se incluye en las builds. Se instala desde el Module Manager. |
+| [`com.studio.uikit`](Packages/com.studio.uikit/README.md) | UI Kit: tema de UI Toolkit con variables, componentes (botón, slider, toggle, diálogo, tooltip, barra de vida), plantillas de pantalla (menú, pausa, opciones, carga) y navegación con teclado y mando. Su código de juego se incluye en las builds. Se instala desde el Module Manager. |
+| [`com.studio.behaviourtree`](Packages/com.studio.behaviourtree/README.md) | Behaviour Tree: árboles de comportamiento visuales para NPC, con blackboard, acciones de NavMesh y visión, y depuración en vivo en Play Mode. Su código de juego se incluye en las builds. Se instala desde el Module Manager. |
+| [`com.studio.save`](Packages/com.studio.save/README.md) | Save System: ranuras de guardado, autosave, JSON con versión y migraciones, cifrado opcional, componente Saveable y una ventana para ver, editar, duplicar y borrar partidas. Su código de juego se incluye en las builds. Se instala desde el Module Manager. |
+| [`com.studio.terrain`](Packages/com.studio.terrain/README.md) | Terrain Toolkit: crea terrenos con tamaño estándar, los modela con ruido con semilla o un heightmap, esculpe con reglas (aplanar, suavizar, erosión, caminos) y pinta las capas automáticamente por altura y pendiente. Solo de editor. Se instala desde el Module Manager. |
+| [`com.studio.controller`](Packages/com.studio.controller/README.md) | Character Controller: crea un jugador listo para jugar en primera persona, tercera persona, top-down, isométrico o 2.5D, con su cámara, movimiento (correr, agacharse, salto con coyote time, pendientes, plataformas móviles) y entrada con el Input System, configurado con perfiles. Su código de juego se incluye en las builds. Se instala desde el Module Manager. |
+| [`com.studio.characters`](Packages/com.studio.characters/README.md) | Character Setup: importa un personaje con las reglas del estudio, agrupa sus clips por rol, genera el Animator Controller desde una plantilla de locomoción, crea el prefab de jugador o de NPC y lo valida. Solo de editor, con un componente opcional que enlaza las animaciones con el Character Controller. Se instala desde el Module Manager. |
+| [`com.studio.interaction`](Packages/com.studio.interaction/README.md) | Interaction System: el jugador usa el mundo igual en todos los juegos. Un componente `Interactable` convierte cualquier objeto en puerta, recogida, palanca, conversación o evento propio, con llaves, mantener pulsado, resaltado y un aviso en pantalla («E · Abrir»). Detección por mirada (primera persona) o por proximidad, y una ventana que lista los interactuables de la escena con sus avisos. Integraciones opcionales con el Audio Manager y el Save System. Su código de juego se incluye en las builds. Se instala desde el Module Manager. |
+| `com.studio.<módulo>` | Otros módulos (iluminación, localización...). Se instalan desde el Module Manager. |
+
+`catalog/modules.json` es el catálogo de módulos disponibles, que lee el Module Manager.
+
+## Usar Studio en un proyecto
+
+Añade solo el núcleo a `Packages/manifest.json`:
+
+```json
+{
+  "dependencies": {
+    "com.studio.tools": "https://github.com/jscode-es/studio-tools.git?path=/Packages/com.studio.tools#com.studio.tools-v0.3.0"
+  }
+}
+```
+
+El repositorio es privado: cada miembro del equipo necesita Git instalado y acceso a `jscode-es/studio-tools` con sus credenciales. Después, el resto de módulos se instalan desde **Studio > Settings > Module Manager**.
+
+Mientras no exista el tag `com.studio.tools-v0.3.0`, usa `#main` para seguir la rama principal.
+
+## Desarrollo local
+
+Con este repositorio clonado en `F:\game\studio`, enlaza el paquete desde el `manifest.json` del proyecto de pruebas (la ruta es relativa a su carpeta `Packages`):
+
+```json
+"com.studio.tools": "file:../../studio/Packages/com.studio.tools"
+```
+
+Para probar un catálogo local sin publicar, en el editor ejecuta `EditorPrefs.SetString("Studio.CatalogLocalPath", @"F:\game\studio\catalog\modules.json")`.
+
+## Versionado y publicación
+
+Cada paquete se versiona de forma independiente con SemVer. La versión publicada se marca con un tag `<paquete>-v<versión>` (por ejemplo `com.studio.tools-v0.1.0`). Detalles en [Publicar módulos](Packages/com.studio.tools/Documentation~/publishing-modules.md).

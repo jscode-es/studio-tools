@@ -1,0 +1,19 @@
+{
+  "name": "com.studio.debug",
+  "version": "0.1.0",
+  "displayName": "Studio Debug",
+  "description": "Studio module for QA and debugging: the Debug Console is an in-game console with logs, performance stats and commands, available in the Editor and development builds only.",
+  "unity": "6000.0",
+  "documentationUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.debug/README.md",
+  "changelogUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.debug/CHANGELOG.md",
+  "keywords": [
+    "studio",
+    "debug",
+    "console",
+    "qa"
+  ],
+  "author": {
+    "name": "JSCode",
+    "url": "https://github.com/jscode-es"
+  }
+}

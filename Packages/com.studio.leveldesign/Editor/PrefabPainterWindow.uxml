@@ -1,0 +1,47 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="True">
+    <Style src="PrefabPainter.uss" />
+    <ui:VisualElement class="studio-root">
+        <ui:Label text="Prefab Painter" class="studio-title" />
+        <ui:Label text="Paint rocks, vegetation, props or enemies onto any surface with a brush, or place them one by one." class="studio-subtitle" />
+        <ui:ScrollView style="flex-grow: 1;">
+            <ui:VisualElement name="messages" />
+
+            <ui:Foldout name="palette-foldout" text="Palette" value="true">
+                <ui:VisualElement name="palette-host" />
+                <ui:VisualElement class="pp-row">
+                    <ui:Button name="new-palette-button" text="New palette" />
+                    <ui:Button name="select-palette-button" text="Show asset" />
+                </ui:VisualElement>
+                <ui:VisualElement name="container-host" />
+            </ui:Foldout>
+
+            <ui:Foldout name="mode-foldout" text="Paint" value="true">
+                <ui:VisualElement class="pp-row">
+                    <ui:Button name="mode-off-button" text="Off" class="pp-mode" />
+                    <ui:Button name="mode-brush-button" text="Brush" class="pp-mode" />
+                    <ui:Button name="mode-place-button" text="Place" class="pp-mode" />
+                </ui:VisualElement>
+                <ui:Label name="mode-hint" class="studio-card__description" />
+            </ui:Foldout>
+
+            <ui:Foldout name="brush-foldout" text="Brush rules" value="false">
+                <ui:VisualElement name="brush-host" />
+            </ui:Foldout>
+
+            <ui:Foldout name="prefabs-foldout" text="Prefabs" value="true">
+                <ui:Label name="prefabs-hint" class="studio-card__description" />
+                <ui:VisualElement name="search-host" />
+                <ui:VisualElement name="prefab-grid" class="pp-grid" />
+                <ui:Label name="empty-label" class="studio-card__description" />
+                <ui:VisualElement class="pp-pager">
+                    <ui:Button name="prev-button" text="Previous" />
+                    <ui:Label name="page-label" class="pp-pager__label" />
+                    <ui:Button name="next-button" text="Next" />
+                </ui:VisualElement>
+                <ui:VisualElement class="pp-row">
+                    <ui:Button name="add-selection-button" text="Add selected prefabs" />
+                </ui:VisualElement>
+            </ui:Foldout>
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>

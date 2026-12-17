@@ -1,0 +1,24 @@
+{
+  "name": "com.studio.interaction",
+  "version": "0.1.0",
+  "displayName": "Studio Interaction System",
+  "description": "Studio module for Gameplay: one way to interact with the world in every game. Doors, pickups, levers and conversations with an Interactable component, detection by look or proximity, hold-to-use, keys, highlight and an on-screen prompt. Audio and Save integrations are optional.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.unity.inputsystem": "1.11.0"
+  },
+  "documentationUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.interaction/README.md",
+  "changelogUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.interaction/CHANGELOG.md",
+  "keywords": [
+    "studio",
+    "interaction",
+    "interactable",
+    "door",
+    "pickup",
+    "gameplay"
+  ],
+  "author": {
+    "name": "JSCode",
+    "url": "https://github.com/jscode-es"
+  }
+}

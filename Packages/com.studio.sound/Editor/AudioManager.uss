@@ -1,0 +1,126 @@
+.audio-actions {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.audio-actions > Button {
+    margin-left: 0;
+    margin-right: 4px;
+}
+
+.audio-tab {
+    height: 24px;
+    min-width: 110px;
+}
+
+.audio-tab--active {
+    -unity-font-style: bold;
+    background-color: rgb(35, 100, 190);
+    color: rgb(255, 255, 255);
+}
+
+.audio-primary {
+    height: 24px;
+    border-radius: 4px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    background-color: rgb(35, 100, 190);
+}
+
+.audio-primary:hover {
+    background-color: rgb(50, 120, 215);
+}
+
+.audio-split {
+    flex-direction: row;
+    flex-grow: 1;
+}
+
+.audio-left {
+    width: 260px;
+    min-width: 200px;
+    flex-shrink: 0;
+    margin-right: 8px;
+}
+
+.audio-right {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.audio-bus-filter {
+    margin: 4px 0;
+}
+
+.audio-selected {
+    -unity-font-style: bold;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.audio-preview {
+    flex-direction: row;
+    margin-bottom: 6px;
+}
+
+.audio-preview > Button {
+    margin-left: 0;
+    margin-right: 4px;
+    min-width: 70px;
+}
+
+.audio-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 2px 6px;
+    border-bottom-width: 1px;
+    border-color: var(--unity-colors-default-border);
+}
+
+.audio-row__text {
+    flex-grow: 1;
+    flex-shrink: 1;
+    overflow: hidden;
+}
+
+.audio-row__name {
+    -unity-font-style: bold;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.audio-row__meta {
+    opacity: 0.65;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.audio-problem__severity {
+    width: 64px;
+    flex-shrink: 0;
+    -unity-font-style: bold;
+}
+
+.audio-problem__severity--error {
+    color: rgb(205, 80, 60);
+}
+
+.audio-problem__severity--warning {
+    color: rgb(210, 150, 40);
+}
+
+.audio-problem__severity--info {
+    opacity: 0.7;
+}
+
+.audio-mixer-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.audio-mixer-row > Slider {
+    flex-grow: 1;
+}

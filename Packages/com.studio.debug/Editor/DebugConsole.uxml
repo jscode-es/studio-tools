@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <Style src="DebugConsole.uss" />
+    <ui:ScrollView class="studio-root">
+        <ui:Label text="Debug Console" class="studio-title" />
+        <ui:Label text="An in-game console with logs, performance stats and commands." class="studio-subtitle" />
+        <ui:VisualElement name="status-area" class="debug-console-status" />
+        <ui:Foldout name="settings-foldout" text="Settings" value="true">
+            <ui:VisualElement name="settings-area" />
+        </ui:Foldout>
+        <ui:Foldout name="commands-foldout" text="Commands in this project" value="true">
+            <ui:VisualElement class="debug-console-row">
+                <uie:ToolbarSearchField name="search-field" class="debug-console-grow" />
+                <ui:Button name="refresh-button" text="Refresh" />
+            </ui:VisualElement>
+            <ui:VisualElement name="problems-area" />
+            <ui:VisualElement name="commands-list" />
+        </ui:Foldout>
+    </ui:ScrollView>
+</ui:UXML>

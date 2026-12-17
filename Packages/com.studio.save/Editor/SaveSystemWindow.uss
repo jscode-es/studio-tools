@@ -1,0 +1,137 @@
+.save-tabs {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.save-tab {
+    margin-left: 0;
+    margin-right: 4px;
+    min-width: 72px;
+}
+
+.save-tab--active {
+    -unity-font-style: bold;
+    background-color: rgb(35, 100, 190);
+    color: rgb(255, 255, 255);
+}
+
+.save-toolbar {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.save-toolbar > Button {
+    margin-left: 0;
+    margin-right: 4px;
+}
+
+.save-folder {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin-left: 6px;
+    opacity: 0.7;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.save-list {
+    flex-grow: 1;
+    min-height: 120px;
+    border-width: 1px;
+    border-color: var(--unity-colors-default-border);
+}
+
+.save-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 2px 6px;
+    border-bottom-width: 1px;
+    border-color: var(--unity-colors-default-border);
+}
+
+.save-row__main {
+    flex-grow: 1;
+    flex-shrink: 1;
+    overflow: hidden;
+}
+
+.save-row__title {
+    -unity-font-style: bold;
+}
+
+.save-row__detail {
+    opacity: 0.7;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.save-row__status {
+    min-width: 90px;
+    -unity-text-align: middle-right;
+    -unity-font-style: bold;
+}
+
+.save-status--ok {
+    color: rgb(80, 170, 100);
+}
+
+.save-status--warning {
+    color: rgb(220, 160, 40);
+}
+
+.save-status--error {
+    color: rgb(220, 80, 70);
+}
+
+.save-details {
+    margin-top: 8px;
+    padding: 6px;
+    border-width: 1px;
+    border-color: var(--unity-colors-default-border);
+    border-radius: 4px;
+}
+
+.save-details__title {
+    -unity-font-style: bold;
+    margin-bottom: 2px;
+}
+
+.save-details__status {
+    opacity: 0.8;
+    white-space: normal;
+    margin-bottom: 4px;
+}
+
+.save-details__row {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 4px;
+}
+
+.save-details__row > Button {
+    margin-left: 4px;
+}
+
+.save-json {
+    max-height: 240px;
+    border-width: 1px;
+    border-color: var(--unity-colors-default-border);
+}
+
+.save-primary {
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    background-color: rgb(35, 100, 190);
+}
+
+.save-primary:hover {
+    background-color: rgb(50, 120, 215);
+}
+
+.save-danger {
+    color: rgb(220, 80, 70);
+}

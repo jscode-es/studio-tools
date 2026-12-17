@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <ui:VisualElement class="studio-root">
+        <ui:Label text="Studio" class="studio-title" />
+        <ui:Label text="Tools and workflows shared by every project." class="studio-subtitle" />
+        <ui:VisualElement style="flex-direction: row; align-items: center;">
+            <uie:ToolbarSearchField name="search-field" style="flex-grow: 1;" />
+            <ui:Button name="manage-button" text="Manage modules" />
+        </ui:VisualElement>
+        <ui:ScrollView name="module-list" style="flex-grow: 1;" />
+    </ui:VisualElement>
+</ui:UXML>
