@@ -3,6 +3,13 @@
 All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **`StudioInspector`**: builds a component Inspector that shows what is wrong with the component above its normal fields (missing references, settings with no effect, duplicates), with the same look and refresh in every module. `StudioInspector.Build(editor, report => ...)` runs the checks when the Inspector opens and twice a second, and only redraws when a message changes.
+- `StudioInspectorReport`, `StudioInspectorMessage` and `StudioMessageSeverity` (Info, Warning, Error): plain C# so a component's checks can be tested without an editor. Messages come out with the most serious first.
+- Documentation page `inspector-warnings.md`.
+
 ## [0.6.0] - 2026-12-17
 
 ### Added

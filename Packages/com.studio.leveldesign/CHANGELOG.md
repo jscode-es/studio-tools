@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [Unreleased]
 
 ### Added
+- Prefab Painter: **slope and height limits** in the palette (Min slope, Max slope, Limit by height, Lowest height, Highest height). The brush and the path placement leave out the spots where the ground is too flat, too steep, too low or too high. Along a path the slope only counts with Drop onto surface on, and the result says how many prefabs were left out.
+- `PlacementMask`: the rule behind the limits, plain C# with tests.
 - Prefab Painter: **Along a path**. Places the palette's prefabs at a fixed distance along a path, with side offset, random side shift, follow-the-path rotation, extra turn, drop onto surface and an optional closed loop. One Undo step.
 - A path can be made of child objects (works everywhere) or a spline when the Splines package is installed (optional, enabled with a version define).
 - **Create a path** button and `GameObject/Studio/Level Design/Create Path` menu item.

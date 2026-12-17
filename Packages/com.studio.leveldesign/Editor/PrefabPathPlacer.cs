@@ -66,6 +66,8 @@ namespace Studio.Editor.Modules.LevelDesign
             var group = Undo.GetCurrentGroup();
 
             var placed = 0;
+            var skipped = 0;
+            var mask = palette.Mask;
             foreach (var sample in samples)
             {
                 var index = PrefabPlacementMath.PickWeighted(weights, random);
@@ -86,6 +88,12 @@ namespace Studio.Editor.Modules.LevelDesign
                     }
                 }
 
+                if (!mask.Allows(position, normal))
+                {
+                    skipped++;
+                    continue;
+                }
+
                 Quaternion rotation;
                 if (palette.PathAlign)
                 {
@@ -103,6 +111,11 @@ namespace Studio.Editor.Modules.LevelDesign
 
             Undo.CollapseUndoOperations(group);
             var message = "Placed " + placed + " prefabs along " + description + (closed ? ", closed" : string.Empty) + ".";
+            if (skipped > 0)
+            {
+                message += " " + skipped + " were left out by the slope and height limits.";
+            }
+
             return new PathPlaceResult(placed > 0, placed, message);
         }
     }

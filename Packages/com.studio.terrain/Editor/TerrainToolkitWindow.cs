@@ -65,8 +65,16 @@ namespace Studio.Editor.Modules.TerrainToolkit
         private float _pathFalloff = 8f;
         private int _pathSmoothing = 8;
 
+        private int _dropletCount = 100000;
+        private int _dropletSeed = 1;
+        private float _dropletInertia = 0.05f;
+        private float _dropletCapacity = 4f;
+
         // Paint
         private TerrainPaintRules _rules;
+
+        // Vegetation
+        private TerrainVegetationRules _vegetationRules;
 
         [MenuItem(StudioMenuPaths.WorldBuilding + "Terrain Toolkit", false, StudioMenuPriority.WorldBuilding)]
         public static void Open()
@@ -102,6 +110,7 @@ namespace Studio.Editor.Modules.TerrainToolkit
             BuildShape(page);
             BuildSculpt(page);
             BuildPaint(page);
+            BuildVegetation(page);
 
             if (_terrain == null)
             {
@@ -322,6 +331,15 @@ namespace Studio.Editor.Modules.TerrainToolkit
             var erosionRow = Row(section);
             AddButton(erosionRow, "Erode", Erode, true);
 
+            section.Add(Title("Water erosion", "terrain-subtitle"));
+            section.Add(Title("Droplets roll downhill, pick up soil and drop it where they slow down. It cuts valleys and builds fans of sediment that the simple erosion above cannot.", "terrain-hint"));
+            AddInt(section, "Droplets", _dropletCount, value => _dropletCount = value, "More droplets give deeper valleys and take longer. 100000 suits a 1000 m terrain.");
+            AddInt(section, "Seed", _dropletSeed, value => _dropletSeed = value, "The same seed on the same terrain always gives the same result.");
+            AddFloat(section, "Inertia", _dropletInertia, value => _dropletInertia = value, "0 follows the slope strictly; higher makes smoother, wider valleys.");
+            AddFloat(section, "Carrying capacity", _dropletCapacity, value => _dropletCapacity = value, "How much soil a droplet can carry. Higher cuts deeper.");
+            var waterRow = Row(section);
+            AddButton(waterRow, "Erode with water", ErodeWithWater, true);
+
             section.Add(Title("Path", "terrain-subtitle"));
             AddObject<Transform>(section, "Path object", _pathRoot, value => _pathRoot = value, true);
             AddFloat(section, "Width (m)", _pathWidth, value => _pathWidth = value);
@@ -339,6 +357,18 @@ namespace Studio.Editor.Modules.TerrainToolkit
             var row = Row(section);
             AddButton(row, "New rules asset", CreateRules);
             AddButton(row, "Apply paint", ApplyPaint, true);
+        }
+
+        private void BuildVegetation(VisualElement page)
+        {
+            var section = Section(page, "5. Vegetation", "Places trees and bushes by height and slope, in clumps with clearings, on the terrain's own tree system. Needs a rules asset with a prefab for every rule.", false);
+
+            AddObject<TerrainVegetationRules>(section, "Rules", _vegetationRules, value => _vegetationRules = value, false);
+            var row = Row(section);
+            AddButton(row, "New rules asset", CreateVegetationRules);
+            AddButton(row, "Scatter vegetation", ScatterVegetation, true);
+            var clearRow = Row(section);
+            AddButton(clearRow, "Remove all trees", ClearVegetation);
         }
 
         private void SyncNoiseFields()
@@ -642,6 +672,38 @@ namespace Studio.Editor.Modules.TerrainToolkit
             });
         }
 
+        private void ErodeWithWater()
+        {
+            Run(() =>
+            {
+                if (!TryGetTarget(out var data))
+                {
+                    return;
+                }
+
+                var settings = new HydraulicErosionSettings(_dropletCount, _dropletSeed, _dropletInertia, _dropletCapacity);
+                var heights = TerrainEditing.ReadHeights(data);
+                bool completed;
+                try
+                {
+                    completed = HydraulicErosion.Run(heights, data.size, settings, ProgressBar("Eroding terrain with water"));
+                }
+                finally
+                {
+                    EditorUtility.ClearProgressBar();
+                }
+
+                if (!completed)
+                {
+                    SetNotice("Cancelled: the terrain was not changed.", HelpBoxMessageType.Info);
+                    return;
+                }
+
+                TerrainEditing.WriteHeights(data, heights, "Studio Terrain: Water erosion");
+                SetNotice("Eroded the terrain with " + settings.Droplets.ToString(CultureInfo.InvariantCulture) + " droplets. Undo with Ctrl+Z.", HelpBoxMessageType.Info);
+            });
+        }
+
         private void CarvePath()
         {
             Run(() =>
@@ -685,6 +747,115 @@ namespace Studio.Editor.Modules.TerrainToolkit
                 Selection.activeObject = rules;
                 EditorGUIUtility.PingObject(rules);
                 SetNotice($"Created {path} with sand, snow and rock rules over a grass base. Assign a Terrain Layer to every rule, then press Apply paint.", HelpBoxMessageType.Info);
+            });
+        }
+
+        private void CreateVegetationRules()
+        {
+            Run(() =>
+            {
+                ClearNotice();
+                TerrainFactory.EnsureTerrainFolder();
+                var rules = CreateInstance<TerrainVegetationRules>();
+                rules.ResetToDefaults();
+                var path = AssetDatabase.GenerateUniqueAssetPath(TerrainFactory.TerrainFolder + "/TerrainVegetationRules.asset");
+                AssetDatabase.CreateAsset(rules, path);
+                AssetDatabase.SaveAssets();
+                _vegetationRules = rules;
+                Selection.activeObject = rules;
+                EditorGUIUtility.PingObject(rules);
+                SetNotice($"Created {path} with trees, bushes and rocks. Assign a prefab to every rule, then press Scatter vegetation.", HelpBoxMessageType.Info);
+            });
+        }
+
+        private void ScatterVegetation()
+        {
+            Run(() =>
+            {
+                if (!TryGetTarget(out var data))
+                {
+                    return;
+                }
+
+                if (_vegetationRules == null)
+                {
+                    SetNotice("Pick a vegetation rules asset, or create one with New rules asset.", HelpBoxMessageType.Warning);
+                    return;
+                }
+
+                var problems = _vegetationRules.FindProblems();
+                if (problems.Count > 0)
+                {
+                    SetNotice("The rules cannot be applied yet:\n- " + string.Join("\n- ", problems), HelpBoxMessageType.Warning);
+                    return;
+                }
+
+                var existing = data.treeInstances.Length;
+                var message = _vegetationRules.ReplaceExisting && existing > 0
+                    ? $"This replaces the {existing} trees of '{_terrain.name}'. You can undo it with Ctrl+Z. Continue?"
+                    : $"This adds vegetation to '{_terrain.name}'. You can undo it with Ctrl+Z. Continue?";
+                if (!Confirm("Scatter vegetation", message, "Scatter"))
+                {
+                    return;
+                }
+
+                var heights = TerrainEditing.ReadHeights(data);
+                List<VegetationPoint> points;
+                try
+                {
+                    points = VegetationScatter.Generate(
+                        heights, data.size, _vegetationRules.ToData(), _vegetationRules.Seed, _vegetationRules.MaxInstances, ProgressBar("Placing vegetation"));
+                }
+                finally
+                {
+                    EditorUtility.ClearProgressBar();
+                }
+
+                if (points == null)
+                {
+                    SetNotice("Cancelled: the terrain was not changed.", HelpBoxMessageType.Info);
+                    return;
+                }
+
+                var prefabs = new GameObject[_vegetationRules.Rules.Count];
+                for (var i = 0; i < prefabs.Length; i++)
+                {
+                    prefabs[i] = _vegetationRules.Rules[i].Prefab;
+                }
+
+                TerrainEditing.WriteTrees(data, prefabs, points, !_vegetationRules.ReplaceExisting, "Studio Terrain: Scatter vegetation");
+                RefreshTarget();
+                var reachedLimit = points.Count >= _vegetationRules.MaxInstances;
+                SetNotice(
+                    "Placed " + points.Count.ToString(CultureInfo.InvariantCulture) + " instances."
+                    + (reachedLimit ? " The instance limit was reached, so the last rules may have fewer than expected; raise the limit in the rules asset if you need more." : string.Empty),
+                    reachedLimit ? HelpBoxMessageType.Warning : HelpBoxMessageType.Info);
+            });
+        }
+
+        private void ClearVegetation()
+        {
+            Run(() =>
+            {
+                if (!TryGetTarget(out var data))
+                {
+                    return;
+                }
+
+                var count = data.treeInstances.Length;
+                if (count == 0)
+                {
+                    SetNotice("The terrain has no trees.", HelpBoxMessageType.Info);
+                    return;
+                }
+
+                if (!Confirm("Remove all trees", $"This removes the {count} trees of '{_terrain.name}'. You can undo it with Ctrl+Z. Continue?", "Remove"))
+                {
+                    return;
+                }
+
+                TerrainEditing.ClearTrees(data, "Studio Terrain: Remove trees");
+                SetNotice($"Removed {count} trees.", HelpBoxMessageType.Info);
             });
         }
 

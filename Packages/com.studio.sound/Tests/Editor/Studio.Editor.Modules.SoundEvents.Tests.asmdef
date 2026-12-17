@@ -2,6 +2,7 @@
     "name": "Studio.Editor.Modules.SoundEvents.Tests",
     "rootNamespace": "Studio.Editor.Modules.SoundEvents.Tests",
     "references": [
+        "Studio.Editor.Core",
         "Studio.Editor.Modules.SoundEvents",
         "Studio.Runtime.Sound",
         "UnityEngine.TestRunner",

@@ -2,6 +2,7 @@
     "name": "Studio.Editor.Modules.Streaming.Tests",
     "rootNamespace": "Studio.Editor.Modules.Streaming.Tests",
     "references": [
+        "Studio.Editor.Core",
         "Studio.Editor.Modules.Streaming",
         "Studio.Runtime.Streaming",
         "UnityEngine.TestRunner",

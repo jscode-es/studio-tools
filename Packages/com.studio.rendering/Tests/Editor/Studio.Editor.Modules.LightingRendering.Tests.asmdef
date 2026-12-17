@@ -2,6 +2,7 @@
     "name": "Studio.Editor.Modules.LightingRendering.Tests",
     "rootNamespace": "Studio.Editor.Modules.LightingRendering.Tests",
     "references": [
+        "Studio.Editor.Core",
         "Studio.Editor.Modules.LightingRendering",
         "Studio.Runtime.LightingRendering",
         "UnityEngine.TestRunner",

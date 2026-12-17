@@ -2,6 +2,7 @@
     "name": "Studio.Editor.Modules.SceneLoading.Tests",
     "rootNamespace": "Studio.Editor.Modules.SceneLoading.Tests",
     "references": [
+        "Studio.Editor.Core",
         "Studio.Editor.Modules.SceneLoading",
         "Studio.Runtime.SceneLoading",
         "UnityEngine.TestRunner",
