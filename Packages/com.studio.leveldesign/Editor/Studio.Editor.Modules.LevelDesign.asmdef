@@ -1,0 +1,20 @@
+{
+    "name": "Studio.Editor.Modules.LevelDesign",
+    "rootNamespace": "Studio.Editor.Modules.LevelDesign",
+    "references": [
+        "Studio.Editor.Core",
+        "Studio.Editor.UI",
+        "Studio.Runtime.LevelDesign"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

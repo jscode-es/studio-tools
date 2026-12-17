@@ -1,0 +1,35 @@
+.blockout-presets {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.blockout-preset {
+    width: 30%;
+    min-width: 96px;
+    flex-grow: 1;
+    margin: 2px;
+    padding: 6px 4px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.blockout-palette {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+}
+
+.blockout-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.blockout-row > Button {
+    margin-left: 0;
+    margin-right: 4px;
+}
+
+.blockout-message {
+    margin-bottom: 6px;
+}

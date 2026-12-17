@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to this package are documented in this file.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-17
+
+### Added
+- Blockout Kit (`Studio/Level Design/Blockout Kit`): a window to place, colour, swap and show or hide greybox pieces.
+- `BlockoutPiece`: a component that generates its own mesh from a shape (box, ramp, stairs, cylinder, wall with a door or window) and a real size in metres. The pivot is the centre of the base. The mesh is rebuilt on enable and never saved with the scene.
+- `Studio/Blockout Grid` shader (URP, hand-written HLSL): the grid is projected in world space on three axes, so it never stretches when a piece is resized and it lines up between neighbours. Minor and major lines, anti-aliased, with a fade at a distance. Main light, shadows, ambient light and fog.
+- Colour per piece: each piece follows the colour of its role (floor, wall, cover, interactive, zone, trigger, generic) or keeps a colour of its own, picked freely or from a team palette. The colour is a per-renderer property, so no material is created per piece.
+- See-through volumes for zones and triggers: blended material without depth writes or shadows, and a trigger box collider.
+- Twelve presets sized for a human-scale character: floor, wall, wall with door, wall with window, column, ramp, stairs, platform, cover, crate, zone and trigger. They are placed at the centre of the scene view, snapped to the grid, under a `Blockout` root, with Undo.
+- Player measures (height, radius, jump height, step height, maximum slope, minimum door and passage). The inspector warns about ramps that are too steep, steps that are too high or too shallow, and doors the player does not fit through. `BlockoutMetricsReference` draws the measures as gizmos in the scene view.
+- Replace with final art: swaps a piece for a prefab keeping position and rotation, with three fit modes (keep size, fit uniformly, stretch) and optional alignment to the base. The piece stays in the scene, deactivated, and the swap can be reverted.
+- Scene tools: select all pieces, show or hide the blockout in the scene view, update colours and materials, snap size to grid and bake the transform scale into the size.
+- Project settings (`ProjectSettings/StudioBlockout.asset`) with a section in `Project Settings > Studio`: grid size, material folder, root name, role colours, palette and player measures.
+- Editor tests for the mesh generation (volumes, winding, pivot, clamping), art fitting, the metrics check, the piece component, grid snapping and the presets.

@@ -1,0 +1,56 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <Style src="BlockoutKit.uss" />
+    <ui:VisualElement class="studio-root">
+        <ui:Label text="Blockout Kit" class="studio-title" />
+        <ui:Label text="Build the grey version of a level at real scale before any art exists." class="studio-subtitle" />
+        <ui:ScrollView style="flex-grow: 1;">
+            <ui:VisualElement name="messages" />
+
+            <ui:Foldout name="place-foldout" text="Place a piece" value="true">
+                <ui:Label name="grid-label" class="studio-card__description" />
+                <ui:VisualElement name="preset-grid" class="blockout-presets" />
+            </ui:Foldout>
+
+            <ui:Foldout name="colour-foldout" text="Colour" value="true">
+                <ui:Label name="selection-label" class="studio-card__description" />
+                <ui:VisualElement name="palette" class="blockout-palette" />
+                <ui:VisualElement name="custom-colour-host" />
+                <ui:VisualElement class="blockout-row">
+                    <ui:Button name="apply-colour-button" text="Apply to selection" />
+                    <ui:Button name="reset-colour-button" text="Use role colour" />
+                </ui:VisualElement>
+            </ui:Foldout>
+
+            <ui:Foldout name="replace-foldout" text="Replace with final art" value="false">
+                <ui:Label text="Swaps the selected pieces for a prefab, keeping position and rotation. The piece stays in the scene, hidden, so you can go back." class="studio-card__description" />
+                <ui:VisualElement name="art-host" />
+                <ui:VisualElement name="fit-host" />
+                <ui:Toggle name="align-toggle" label="Align to base" value="true" />
+                <ui:VisualElement class="blockout-row">
+                    <ui:Button name="replace-button" text="Replace selected" />
+                    <ui:Button name="revert-button" text="Revert selected art" />
+                </ui:VisualElement>
+                <ui:Label name="replace-result" class="studio-card__description" />
+            </ui:Foldout>
+
+            <ui:Foldout name="scene-foldout" text="Scene" value="false">
+                <ui:VisualElement class="blockout-row">
+                    <ui:Button name="select-all-button" text="Select all pieces" />
+                    <ui:Button name="show-button" text="Show blockout" />
+                    <ui:Button name="hide-button" text="Hide blockout" />
+                </ui:VisualElement>
+                <ui:VisualElement class="blockout-row">
+                    <ui:Button name="restyle-button" text="Update colours and materials" />
+                </ui:VisualElement>
+            </ui:Foldout>
+
+            <ui:Foldout name="metrics-foldout" text="Player measures" value="false">
+                <ui:Label name="metrics-label" class="studio-card__description" />
+                <ui:VisualElement class="blockout-row">
+                    <ui:Button name="reference-button" text="Add reference to scene" />
+                    <ui:Button name="settings-button" text="Open settings" />
+                </ui:VisualElement>
+            </ui:Foldout>
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>
