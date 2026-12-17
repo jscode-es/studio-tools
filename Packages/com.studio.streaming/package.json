@@ -1,6 +1,6 @@
 {
   "name": "com.studio.streaming",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "Studio World Streaming",
   "description": "Studio module for World Building: world streaming for big maps. The world is split into a grid of cells, each one an additive scene, loaded around the player and unloaded further out (with hysteresis), nearest and in the direction of travel first, with a limit of simultaneous loads, several layers per cell with their own distances (terrain far, details near) and an optional floating origin. The editor splits a scene or a terrain into cells with a preview, shows the cell map and validates the cells. It uses the native SceneManager and TerrainData.",
   "unity": "6000.0",

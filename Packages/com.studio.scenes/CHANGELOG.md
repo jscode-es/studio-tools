@@ -3,7 +3,7 @@
 All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.1.2] - 2026-12-17
 
 ### Added
 - The pre-build check offers a repair in the Studio Health panel ("Sync Build Settings": adds and enables the scenes the groups need, puts the Bootstrap scene first, never removes). Needs `com.studio.tools` 0.6.0.
