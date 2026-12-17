@@ -9,6 +9,14 @@
             "category": "Project",
             "version": "0.1.0",
             "minCoreVersion": "0.1.0"
+        },
+        {
+            "packageName": "com.studio.assets",
+            "displayName": "Asset Validator",
+            "description": "Finds naming, import-setting and reference problems before they reach a build.",
+            "category": "Assets",
+            "version": "0.1.0",
+            "minCoreVersion": "0.2.0"
         }
     ]
 }

@@ -45,4 +45,29 @@ Los pasos siguientes valen para ambos casos.
 
 5. Añade tests en `Tests/Editor/` y una entrada en `CHANGELOG.md`.
 
+## Añadir ajustes al módulo
+
+Implementa `IStudioSettingsSection` y aparecerá sola en **Project Settings > Studio**:
+
+```csharp
+public sealed class AssetValidatorSettingsSection : IStudioSettingsSection
+{
+    public string Id => "studio.assets.validator";
+    public string Title => "Asset Validator";
+    public int Order => 100;
+
+    public VisualElement CreateContent()
+    {
+        var serialized = new SerializedObject(AssetValidatorSettings.instance);
+        var container = new VisualElement();
+        container.Add(new PropertyField(serialized.FindProperty("_maxTextureSize")));
+        container.Bind(serialized);
+        container.TrackSerializedObjectValue(serialized, _ => AssetValidatorSettings.instance.SaveSettings());
+        return container;
+    }
+}
+```
+
+Para guardar los ajustes por proyecto usa un `ScriptableSingleton` con `[FilePath("ProjectSettings/...", FilePathAttribute.Location.ProjectFolder)]`. Ver ADR-004 en la [arquitectura](architecture.md).
+
 El módulo aparece automáticamente en el Dashboard. No se necesita ningún registro manual.

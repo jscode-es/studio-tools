@@ -17,7 +17,7 @@ El repositorio es privado: hace falta Git y acceso a `jscode-es/studio-tools`.
 ```json
 {
   "dependencies": {
-    "com.studio.tools": "https://github.com/jscode-es/studio-tools.git?path=/Packages/com.studio.tools#com.studio.tools-v0.1.0"
+    "com.studio.tools": "https://github.com/jscode-es/studio-tools.git?path=/Packages/com.studio.tools#com.studio.tools-v0.2.0"
   }
 }
 ```
@@ -55,7 +55,7 @@ Documentation~/
 
 ## Menú Studio
 
-`Dashboard` muestra los módulos instalados. `Settings > Module Manager` instala los disponibles. Las categorías (`Project`, `Assets`, `World Building`, `Level Design`, `Characters`, `Animation`, `Gameplay`, `AI`, `Physics`, `UI and UX`, `Audio`, `Lighting and Rendering`, `Localization`, `Optimization`, `QA and Debug`, `Build and Deploy`, `Settings`, `Help`) aparecen en el menú solo cuando un módulo declara un elemento en ellas, así no hay categorías vacías.
+`Dashboard` muestra los módulos instalados. `Settings > Module Manager` instala los disponibles. `Settings > Studio Settings` abre **Project Settings > Studio**, donde cada módulo añade sus ajustes. Las categorías (`Project`, `Assets`, `World Building`, `Level Design`, `Characters`, `Animation`, `Gameplay`, `AI`, `Physics`, `UI and UX`, `Audio`, `Lighting and Rendering`, `Localization`, `Optimization`, `QA and Debug`, `Build and Deploy`, `Settings`, `Help`) aparecen en el menú solo cuando un módulo declara un elemento en ellas, así no hay categorías vacías.
 
 ## Documentación
 

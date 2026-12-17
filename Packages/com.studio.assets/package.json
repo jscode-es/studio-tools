@@ -1,0 +1,19 @@
+{
+  "name": "com.studio.assets",
+  "version": "0.1.0",
+  "displayName": "Studio Assets",
+  "description": "Studio module for assets: the Asset Validator finds naming, import-setting and reference problems before they reach a build.",
+  "unity": "6000.0",
+  "documentationUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.assets/README.md",
+  "changelogUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.assets/CHANGELOG.md",
+  "keywords": [
+    "studio",
+    "assets",
+    "validator",
+    "naming"
+  ],
+  "author": {
+    "name": "JSCode",
+    "url": "https://github.com/jscode-es"
+  }
+}

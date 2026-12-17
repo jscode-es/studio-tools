@@ -6,6 +6,7 @@ Monorepo de las herramientas de Unity del estudio. Cada paquete vive en `Package
 | --- | --- |
 | [`com.studio.tools`](Packages/com.studio.tools/README.md) | Núcleo de Studio: menú, Dashboard, Module Manager y servicios comunes. Es el único paquete que hay que instalar a mano. |
 | [`com.studio.project`](Packages/com.studio.project/README.md) | Project Setup: crea y valida la estructura de carpetas estándar. Se instala desde el Module Manager. |
+| [`com.studio.assets`](Packages/com.studio.assets/README.md) | Asset Validator: detecta problemas de nombres, importación y referencias rotas. Se instala desde el Module Manager. |
 | `com.studio.<módulo>` | Otros módulos (assets, level design, build...). Se instalan desde el Module Manager. |
 
 `catalog/modules.json` es el catálogo de módulos disponibles, que lee el Module Manager.
@@ -17,14 +18,14 @@ Añade solo el núcleo a `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.studio.tools": "https://github.com/jscode-es/studio-tools.git?path=/Packages/com.studio.tools#com.studio.tools-v0.1.0"
+    "com.studio.tools": "https://github.com/jscode-es/studio-tools.git?path=/Packages/com.studio.tools#com.studio.tools-v0.2.0"
   }
 }
 ```
 
 El repositorio es privado: cada miembro del equipo necesita Git instalado y acceso a `jscode-es/studio-tools` con sus credenciales. Después, el resto de módulos se instalan desde **Studio > Settings > Module Manager**.
 
-Mientras no exista el tag `com.studio.tools-v0.1.0`, usa `#main` para seguir la rama principal.
+Mientras no exista el tag `com.studio.tools-v0.2.0`, usa `#main` para seguir la rama principal.
 
 ## Desarrollo local
 

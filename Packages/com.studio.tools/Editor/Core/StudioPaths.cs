@@ -5,6 +5,9 @@ namespace Studio.Editor.Core
     {
         public const string PackageName = "com.studio.tools";
         public const string PackageRoot = "Packages/" + PackageName;
+        /// <summary>Project Settings page where modules show their settings.</summary>
+        public const string SettingsPagePath = "Project/Studio";
+
         public const string RepositoryUrl = "https://github.com/jscode-es/studio-tools";
     }
 }

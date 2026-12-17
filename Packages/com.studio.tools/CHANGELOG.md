@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
+### Added
+- Studio page in Project Settings (`Project/Studio`, also `Studio/Settings/Studio Settings`). Modules contribute their own block by implementing `IStudioSettingsSection`; sections are discovered automatically and ordered by `Order`.
+- `StudioSettingsSections` to discover and order the sections.
+
+### Changed
+- Module and settings-section discovery share one `TypeCache`-based helper.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added

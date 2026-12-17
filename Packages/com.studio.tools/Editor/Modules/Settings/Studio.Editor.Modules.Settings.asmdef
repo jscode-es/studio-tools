@@ -1,0 +1,19 @@
+{
+    "name": "Studio.Editor.Modules.Settings",
+    "rootNamespace": "Studio.Editor.Modules.Settings",
+    "references": [
+        "Studio.Editor.Core",
+        "Studio.Editor.UI"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

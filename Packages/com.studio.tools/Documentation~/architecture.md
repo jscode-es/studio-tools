@@ -35,3 +35,11 @@ Como el descubrimiento recorre todos los assemblies cargados, un módulo puede v
 **Compatibilidad.** Los módulos no declaran dependencia del núcleo en su `package.json` (no se podría resolver). Referencian el assembly `Studio.Editor.Core` y declaran `minCoreVersion` en el catálogo; el Module Manager bloquea la instalación si el núcleo del proyecto es anterior.
 
 **Consecuencias.** Hay que publicar tags por paquete (ver [Publicar módulos](publishing-modules.md)). Quitar o actualizar un módulo provoca una recarga de dominio, como cualquier cambio de paquetes.
+
+### ADR-004: ajustes de los módulos en una única página de Project Settings
+
+**Decisión.** El núcleo registra la página **Project Settings > Studio**. Cada módulo aporta su bloque implementando `IStudioSettingsSection` (descubierto con `TypeCache`, como los módulos). El núcleo solo lista las secciones por `Order` y título; no conoce los ajustes de ningún módulo.
+
+**Dónde se guardan.** Cada módulo decide el almacenamiento de lo suyo. La opción recomendada para ajustes por proyecto es un `ScriptableSingleton` con `[FilePath("ProjectSettings/<Módulo>.asset", ...)]`: queda en `ProjectSettings/`, se versiona con el proyecto y lo comparte todo el equipo. El módulo se encarga de guardar al cambiar.
+
+**Por qué.** Una sola página evita que cada herramienta tenga su propia ventana de configuración, y mantiene el desacoplamiento: instalar o quitar un módulo añade o quita su sección sin tocar el núcleo.
