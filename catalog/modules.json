@@ -159,16 +159,16 @@
             "displayName": "Scenes",
             "description": "Scene loading on the native SceneManager: asynchronous loads with progress events and a fade or a UI Kit loading screen, scene groups as assets (a main scene plus additive scenes loaded and unloaded together), a Bootstrap scene that always starts first, a scenes window with Build Settings sync, and a validator for scenes missing from the project or the build. Pre-build check and optional Debug Console commands (scene, load).",
             "category": "Project",
-            "version": "0.1.1",
-            "minCoreVersion": "0.4.0"
+            "version": "0.1.2",
+            "minCoreVersion": "0.6.0"
         },
         {
             "packageName": "com.studio.streaming",
             "displayName": "World Streaming",
             "description": "World streaming for big maps on the native SceneManager: the world is a grid of cells, each one an additive scene, loaded around the player and unloaded further out (with hysteresis), nearest and in the direction of travel first, with a limit of simultaneous loads, layers per cell with their own distances and an optional floating origin. Splits a scene or a terrain into cells with a preview, shows a cell map and validates the cells. Connects with Scene Loader, Save System and the Debug Console.",
             "category": "WorldBuilding",
-            "version": "0.1.0",
-            "minCoreVersion": "0.4.0"
+            "version": "0.1.1",
+            "minCoreVersion": "0.6.0"
         }
     ]
 }
