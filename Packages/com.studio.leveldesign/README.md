@@ -14,7 +14,10 @@ Sirve para montar rápido la **versión gris del nivel** y probar escala, recorr
 
 Cada pieza (`BlockoutPiece`) genera su propia malla a partir de una **forma** y un **tamaño en metros**: caja, rampa, escalera, cilindro y pared con puerta o ventana. El pivote es el centro de la base. Como el tamaño se cambia en el componente y no con la escala del transform, la malla nunca se deforma. Si una pieza ya tiene escala, el botón **Bake scale into size** la pasa al tamaño.
 
-Abre **Studio > Level Design > Blockout Kit** y pulsa un preset (suelo, pared, pared con puerta, pared con ventana, columna, rampa, escalera, plataforma, cobertura, caja, zona y trigger). La pieza aparece en el centro de la vista de escena, ajustada a la rejilla, dentro de un objeto `Blockout`, y se puede deshacer.
+Abre **Studio > Level Design > Blockout Kit**. Cada preset (suelo, pared, pared con puerta, pared con ventana, columna, rampa, escalera, plataforma, cobertura, caja, zona y trigger) se muestra con una **vista previa** de su forma, dibujada en perspectiva isométrica con el color de su rol, y con sus medidas en metros. Hay dos formas de colocarlo, las dos con Undo:
+
+- **Clic:** la pieza aparece en el centro de la vista de escena, ajustada a la rejilla.
+- **Arrastrar y soltar:** arrastra el preset a la vista de escena. Mientras arrastras ves un **fantasma** con el contorno, el color y las medidas de la pieza, ajustado a la rejilla. La pieza se apoya en la superficie que haya bajo el ratón (suelo, plataforma...) y, si no hay nada, en el plano del suelo. Al soltar se crea dentro del objeto `Blockout`.
 
 ### Rejilla infinita que no se estira
 
@@ -39,7 +42,7 @@ Selecciona piezas, elige un prefab en **Replace with final art** y pulsa **Repla
 
 ### Límites de esta versión
 
-- Las piezas se colocan en el centro de la vista de escena (no se arrastran al viewport).
+- Al arrastrar, la pieza se apoya en las superficies con colisión: las que no tienen collider (por ejemplo, un suelo ajeno al blockout) no se detectan y se usa el plano del suelo. La rotación se ajusta después con el transform.
 - No usa ProBuilder: las formas libres se hacen con una malla propia. Si más adelante hace falta, se integra como paso aparte.
 - Las piezas no son *static*: la malla se regenera al activarse, así que no entran en el batching estático ni en el baking de luz.
 - Ya existe un blockout propio de Laila en `F:\game\packages\level_design`; este módulo es independiente y no lo sustituye ni lo modifica.

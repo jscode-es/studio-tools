@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- Thumbnails in the Blockout Kit window: every preset shows its shape drawn at an angle, shaded and in the colour of its role, with its size in metres. The thumbnails are drawn with UI Toolkit (`Painter2D`), so they need no render pipeline and follow the colours of the project settings.
+- Drag and drop from the window into the scene view. While dragging, a ghost of the piece (translucent mesh, outline and label) shows where it will land, snapped to the grid. The piece stands on the surface under the mouse, or on the ground plane when there is none, and dropping creates it with Undo. A click still places it at the centre of the scene view.
+
 ### Fixed
 - Compiler warnings: `BlockoutPiece` no longer hides `Object.DestroyObject`, and finding pieces uses the `FindObjectsByType` overload without a sort mode.
 

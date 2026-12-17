@@ -17,6 +17,7 @@ namespace Studio.Editor.Modules.LevelDesign
     public sealed class BlockoutKitWindow : EditorWindow
     {
         private const string UxmlPath = "Packages/com.studio.leveldesign/Editor/BlockoutKitWindow.uxml";
+        private const float DragThreshold = 6f;
 
         private VisualElement _messages;
         private VisualElement _presetGrid;
@@ -33,6 +34,8 @@ namespace Studio.Editor.Modules.LevelDesign
         private Button _resetColourButton;
         private Button _replaceButton;
         private Button _revertButton;
+        private VisualElement _pressedItem;
+        private Vector3 _pressPosition;
 
         [MenuItem(StudioMenuPaths.LevelDesign + "Blockout Kit", false, StudioMenuPriority.LevelDesign)]
         public static void Open()
@@ -130,6 +133,11 @@ namespace Studio.Editor.Modules.LevelDesign
             if (_messages != null)
             {
                 BuildPalette();
+                foreach (var preview in _presetGrid.Query<BlockoutPreviewElement>().ToList())
+                {
+                    preview.RefreshColour();
+                }
+
                 Refresh();
             }
         }
@@ -139,13 +147,70 @@ namespace Studio.Editor.Modules.LevelDesign
             _presetGrid.Clear();
             foreach (var preset in BlockoutPresets.All)
             {
-                var captured = preset;
-                var size = captured.Size;
-                var text = $"{captured.Name}\n{Format(size.x)} x {Format(size.y)} x {Format(size.z)} m";
-                var button = new Button(() => Place(captured)) { text = text };
-                button.AddToClassList("blockout-preset");
-                _presetGrid.Add(button);
+                _presetGrid.Add(CreatePresetItem(preset));
             }
+        }
+
+        // A preset is a card with a thumbnail. A click places it at the centre of the scene view; dragging it into the
+        // scene view places it where it is dropped.
+        private VisualElement CreatePresetItem(BlockoutPreset preset)
+        {
+            var size = preset.Size;
+            var item = new VisualElement
+            {
+                tooltip = "Click to place it at the centre of the scene view, or drag it into the scene.",
+            };
+            item.AddToClassList("blockout-item");
+            item.Add(new BlockoutPreviewElement(preset));
+
+            var name = new Label(preset.Name);
+            name.AddToClassList("blockout-item__name");
+            item.Add(name);
+
+            var dimensions = new Label($"{Format(size.x)} x {Format(size.y)} x {Format(size.z)} m");
+            dimensions.AddToClassList("blockout-item__size");
+            item.Add(dimensions);
+
+            item.RegisterCallback<PointerDownEvent>(evt =>
+            {
+                if (evt.button != 0)
+                {
+                    return;
+                }
+
+                _pressedItem = item;
+                _pressPosition = evt.position;
+                item.CapturePointer(evt.pointerId);
+                evt.StopPropagation();
+            });
+            item.RegisterCallback<PointerMoveEvent>(evt =>
+            {
+                if (_pressedItem != item || !item.HasPointerCapture(evt.pointerId))
+                {
+                    return;
+                }
+
+                if ((evt.position - _pressPosition).sqrMagnitude < DragThreshold * DragThreshold)
+                {
+                    return;
+                }
+
+                _pressedItem = null;
+                item.ReleasePointer(evt.pointerId);
+                BlockoutDragAndDrop.Begin(preset);
+            });
+            item.RegisterCallback<PointerUpEvent>(evt =>
+            {
+                if (_pressedItem != item)
+                {
+                    return;
+                }
+
+                _pressedItem = null;
+                item.ReleasePointer(evt.pointerId);
+                Place(preset);
+            });
+            return item;
         }
 
         private void BuildPalette()
@@ -163,7 +228,7 @@ namespace Studio.Editor.Modules.LevelDesign
         private void Refresh()
         {
             var settings = BlockoutSettings.instance;
-            _gridLabel.text = $"Pieces appear at the centre of the scene view, snapped to a {Format(settings.GridSize)} m grid.";
+            _gridLabel.text = $"Click a piece to place it at the centre of the scene view, or drag it into the scene. It snaps to a {Format(settings.GridSize)} m grid.";
 
             var pieces = SelectedPieces();
             _selectionLabel.text = pieces.Count == 0

@@ -31,6 +31,12 @@ namespace Studio.Editor.Modules.LevelDesign
         public float OpeningHeight { get; set; } = 2.2f;
 
         public float OpeningSill { get; set; }
+
+        /// <summary>The geometry parameters of this preset, ready for <see cref="BlockoutMeshBuilder"/>.</summary>
+        public BlockoutMeshParameters ToParameters(int cylinderSegments = 24)
+        {
+            return new BlockoutMeshParameters(Shape, Size, Steps, cylinderSegments, OpeningWidth, OpeningHeight, OpeningSill);
+        }
     }
 
     /// <summary>The pieces offered by the Blockout Kit, sized for a human-scale character.</summary>
