@@ -92,6 +92,7 @@ namespace Studio.Editor.Modules.ProjectSetup.Tests
                     "Assets/Scenes/SampleScene.unity>Assets/_Project/Scenes/SampleScene.unity",
                     "Assets/Settings/PC_RPAsset.asset>Assets/_Project/Settings/PC_RPAsset.asset",
                     "Assets/Settings/PC_Renderer.asset>Assets/_Project/Settings/PC_Renderer.asset",
+                    "Assets/InputSystem_Actions.inputactions>Assets/_Project/Settings/InputSystem_Actions.inputactions",
                 },
                 moves);
 
@@ -102,11 +103,27 @@ namespace Studio.Editor.Modules.ProjectSetup.Tests
         }
 
         [Test]
-        public void Plan_NeverTouchesOtherRootAssets()
+        public void Plan_NeverTouchesUnknownRootAssets()
         {
-            var plan = TemplateCleanupPlanner.Plan(UrpTemplate());
+            var catalog = new FakeCatalog("Assets/MyAsset.asset", "Assets/MyFolder", "Assets/MyFolder/File.txt");
 
-            Assert.IsFalse(plan.Actions.Any(a => a.Source.Contains("InputSystem_Actions")));
+            var plan = TemplateCleanupPlanner.Plan(catalog);
+
+            Assert.IsFalse(plan.HasChanges);
+            Assert.IsEmpty(plan.Skipped);
+        }
+
+        [Test]
+        public void Plan_InputActionsAlreadyInTarget_AreSkipped()
+        {
+            var catalog = new FakeCatalog(
+                "Assets/InputSystem_Actions.inputactions",
+                "Assets/_Project/Settings/InputSystem_Actions.inputactions");
+
+            var plan = TemplateCleanupPlanner.Plan(catalog);
+
+            Assert.IsFalse(plan.HasChanges);
+            Assert.AreEqual(1, plan.Skipped.Count);
         }
 
         [Test]

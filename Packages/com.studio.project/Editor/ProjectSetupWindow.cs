@@ -56,8 +56,19 @@ namespace Studio.Editor.Modules.ProjectSetup
             _summaryLabel = root.Q<Label>("summary-label");
             _createButton = root.Q<Button>("create-button");
             _customizeButton = root.Q<Button>("customize-button");
+            var rescanButton = root.Q<Button>("rescan-button");
 
-            root.Q<Button>("rescan-button").clicked += () =>
+            if (_list == null || _cleanupList == null || _cleanupButton == null || _sourceLabel == null
+                || _summaryLabel == null || _createButton == null || _customizeButton == null || rescanButton == null)
+            {
+                // Happens when the UXML and the code are out of sync, for example while scripts are recompiling.
+                _list = null;
+                root.Clear();
+                root.Add(new HelpBox("The window layout does not match its code. Close and reopen the window.", HelpBoxMessageType.Error));
+                return;
+            }
+
+            rescanButton.clicked += () =>
             {
                 _applyErrors.Clear();
                 _cleanupErrors.Clear();
@@ -245,7 +256,7 @@ namespace Studio.Editor.Modules.ProjectSetup
 
         private void CleanUpTemplate()
         {
-            if (EditorApplication.isPlayingOrWillChangePlayMode)
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
             {
                 EditorUtility.DisplayDialog("Clean up template", "Exit Play Mode before cleaning up the template.", "OK");
                 return;

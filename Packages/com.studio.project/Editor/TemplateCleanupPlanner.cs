@@ -14,7 +14,7 @@ namespace Studio.Editor.Modules.ProjectSetup
 
     /// <summary>
     /// Plans the cleanup of the Unity URP project template: removes the tutorial and moves the template's
-    /// scenes and settings into <c>Assets/_Project</c>.
+    /// scenes, settings and input actions into <c>Assets/_Project</c>.
     /// </summary>
     public static class TemplateCleanupPlanner
     {
@@ -30,6 +30,12 @@ namespace Studio.Editor.Modules.ProjectSetup
             new[] { "Assets/Settings", ProjectRoot + "/Settings" },
         };
 
+        // Single assets the template leaves in the Assets root.
+        private static readonly string[][] s_fileMoves =
+        {
+            new[] { "Assets/InputSystem_Actions.inputactions", ProjectRoot + "/Settings" },
+        };
+
         public static TemplateCleanupPlan Plan(IAssetCatalog catalog)
         {
             if (catalog == null)
@@ -43,6 +49,11 @@ namespace Studio.Editor.Modules.ProjectSetup
             foreach (var move in s_folderMoves)
             {
                 PlanFolderMove(catalog, move[0], move[1], actions, skipped);
+            }
+
+            foreach (var move in s_fileMoves)
+            {
+                PlanFileMove(catalog, move[0], move[1], actions, skipped);
             }
 
             PlanTutorial(catalog, actions, skipped);
@@ -79,6 +90,28 @@ namespace Studio.Editor.Modules.ProjectSetup
             {
                 actions.Add(CleanupAction.Trash(sourceFolder, true));
             }
+        }
+
+        private static void PlanFileMove(
+            IAssetCatalog catalog,
+            string source,
+            string targetFolder,
+            List<CleanupAction> actions,
+            List<string> skipped)
+        {
+            if (!catalog.Exists(source))
+            {
+                return;
+            }
+
+            var target = targetFolder + "/" + GetName(source);
+            if (catalog.Exists(target))
+            {
+                skipped.Add($"{source} (already exists in {targetFolder})");
+                return;
+            }
+
+            actions.Add(CleanupAction.Move(source, target));
         }
 
         private static void PlanTutorial(IAssetCatalog catalog, List<CleanupAction> actions, List<string> skipped)
