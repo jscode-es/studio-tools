@@ -64,6 +64,43 @@ namespace Studio.Editor.Modules.Streaming
             return set;
         }
 
+        /// <summary>Makes sure every cell scene that exists is in the Build Settings and enabled. Returns how many changed.</summary>
+        public static int EnableCellScenesInBuild(StreamingWorld world)
+        {
+            var scenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
+            var changed = 0;
+            for (var i = 0; i < world.Cells.Count; i++)
+            {
+                for (var s = 0; s < world.Cells[i].Scenes.Count; s++)
+                {
+                    var path = world.Cells[i].Scenes[s].Scene;
+                    if (string.IsNullOrEmpty(path) || AssetDatabase.LoadAssetAtPath<SceneAsset>(path) == null)
+                    {
+                        continue;
+                    }
+
+                    var index = scenes.FindIndex(entry => entry.path == path);
+                    if (index < 0)
+                    {
+                        scenes.Add(new EditorBuildSettingsScene(path, true));
+                        changed++;
+                    }
+                    else if (!scenes[index].enabled)
+                    {
+                        scenes[index] = new EditorBuildSettingsScene(path, true);
+                        changed++;
+                    }
+                }
+            }
+
+            if (changed > 0)
+            {
+                EditorBuildSettings.scenes = scenes.ToArray();
+            }
+
+            return changed;
+        }
+
         public static StreamingSnapshot Collect(StreamingWorld world, bool includeOpenContents)
         {
             var layers = new List<LayerInfo>();

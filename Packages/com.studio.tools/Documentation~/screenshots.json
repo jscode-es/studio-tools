@@ -11,6 +11,12 @@
       "menu": "Studio/Settings/Module Manager",
       "width": 860,
       "height": 640
+    },
+    {
+      "image": "Documentation~/images/health.png",
+      "menu": "Studio/QA and Debug/Health",
+      "width": 860,
+      "height": 560
     }
   ]
 }

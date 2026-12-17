@@ -7,13 +7,42 @@ namespace Studio.Editor.Modules.SceneLoading
     /// Runs the scene validator before a build: a group that uses a scene the build does not contain would fail at runtime,
     /// so those are errors. Group ids that cannot be typed and a Bootstrap scene that is not first are warnings.
     /// </summary>
-    public sealed class ScenesPreflightCheck : IStudioPreflightCheck
+    public sealed class ScenesPreflightCheck : IStudioPreflightCheck, IStudioPreflightFix
     {
         public string Id => "studio.scenes";
 
         public string Title => "Scenes";
 
         public int Order => 850;
+
+        public string FixLabel => "Sync Build Settings";
+
+        /// <summary>
+        /// Adds and enables the scenes the groups need and puts the Bootstrap scene first, as the Sync button of the Scenes
+        /// window does. It never removes anything from the Build Settings.
+        /// </summary>
+        public string Fix()
+        {
+            var loaderSettings = SceneProject.FindSettings();
+            if (loaderSettings == null)
+            {
+                return "The project has no Scene Loader settings.";
+            }
+
+            var plan = BuildSettingsPlan.Build(
+                SceneProject.ReadBuildSettings(),
+                SceneProject.RequiredScenes(loaderSettings),
+                loaderSettings.BootstrapScene,
+                SceneProject.FindAllScenePaths());
+            if (!plan.HasChanges)
+            {
+                return "The Build Settings already match the groups.";
+            }
+
+            SceneProject.WriteBuildSettings(plan.Result);
+            return "Build Settings updated: " + plan.Added.Count + " scene(s) added, " + plan.Enabled.Count + " enabled"
+                   + (plan.BootstrapMoved ? ", the Bootstrap scene moved to the first place." : ".");
+        }
 
         public StudioPreflightResult Run(Action<float> reportProgress)
         {

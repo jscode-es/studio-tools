@@ -7,13 +7,28 @@ namespace Studio.Editor.Modules.Streaming
     /// Runs the streaming validator before a build: a cell scene that is missing or not in the Build Settings would fail
     /// to load in the game, so those are errors. Oversized cells and empty layers are warnings.
     /// </summary>
-    public sealed class StreamingPreflightCheck : IStudioPreflightCheck
+    public sealed class StreamingPreflightCheck : IStudioPreflightCheck, IStudioPreflightFix
     {
         public string Id => "studio.streaming";
 
         public string Title => "World Streaming";
 
         public int Order => 860;
+
+        public string FixLabel => "Enable cell scenes in the build";
+
+        /// <summary>Adds the cell scenes that exist to the Build Settings, or enables them when they are listed but off.</summary>
+        public string Fix()
+        {
+            var world = StreamingProject.FindWorld();
+            if (world == null)
+            {
+                return "The project has no Streaming World.";
+            }
+
+            var count = StreamingProject.EnableCellScenesInBuild(world);
+            return count == 0 ? "Every cell scene was already enabled in the Build Settings." : "Enabled " + count + " cell scene(s) in the Build Settings.";
+        }
 
         public StudioPreflightResult Run(Action<float> reportProgress)
         {
