@@ -7,6 +7,7 @@
 .pp-row > Button {
     margin-left: 0;
     margin-right: 4px;
+    margin-bottom: 2px;
 }
 
 .pp-mode {
@@ -75,6 +76,7 @@
     align-items: center;
     justify-content: center;
     margin-top: 4px;
+    flex-wrap: wrap;
 }
 
 .pp-pager__label {
@@ -84,4 +86,5 @@
 
 .pp-message {
     margin-bottom: 6px;
+    white-space: normal;
 }

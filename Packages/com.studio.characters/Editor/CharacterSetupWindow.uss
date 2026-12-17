@@ -20,11 +20,13 @@
     flex-direction: row;
     align-items: center;
     margin-top: 4px;
+    flex-wrap: wrap;
 }
 
 .character-row > Button {
     margin-left: 0;
     margin-right: 4px;
+    margin-bottom: 2px;
 }
 
 .character-primary {
@@ -40,17 +42,29 @@
 .character-clip {
     flex-direction: row;
     margin: 1px 0;
+    flex-wrap: wrap;
 }
 
 .character-clip__role {
     min-width: 90px;
     -unity-font-style: bold;
+    flex-shrink: 0;
 }
 
 .character-clip__name {
     flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    min-width: 120px;
+    white-space: normal;
 }
 
 .character-clip__other {
     opacity: 0.55;
+}
+
+/* Responsive layout: rules for .studio-narrow / .studio-compact (set by the core) */
+
+.studio-narrow .character-clip__role {
+    min-width: 70px;
 }

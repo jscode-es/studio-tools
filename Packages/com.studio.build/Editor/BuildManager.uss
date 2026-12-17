@@ -2,11 +2,13 @@
     flex-direction: row;
     align-items: center;
     margin-bottom: 6px;
+    flex-wrap: wrap;
 }
 
 .build-manager-row > Button {
     margin-left: 0;
     margin-right: 4px;
+    margin-bottom: 2px;
 }
 
 .build-manager-grow {
@@ -21,11 +23,13 @@
     border-width: 1px;
     border-radius: 3px;
     border-color: var(--unity-colors-default-border);
+    flex-wrap: wrap;
 }
 
 .build-manager-version > Button {
     margin-left: 0;
     margin-right: 4px;
+    margin-bottom: 2px;
 }
 
 .build-manager-note {
@@ -91,4 +95,11 @@
 .build-manager-history-row--failed,
 .build-manager-history-row--blocked {
     color: rgb(205, 80, 60);
+}
+
+/* Responsive layout: rules for .studio-narrow / .studio-compact (set by the core) */
+
+.studio-narrow .build-manager-primary {
+    min-width: 0;
+    flex-grow: 1;
 }

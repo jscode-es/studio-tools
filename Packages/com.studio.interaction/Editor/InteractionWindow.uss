@@ -11,10 +11,12 @@
     flex-direction: row;
     align-items: center;
     margin-bottom: 4px;
+    flex-wrap: wrap;
 }
 
 .si-row > * {
     margin-right: 6px;
+    margin-bottom: 2px;
 }
 
 .si-grow {
@@ -44,11 +46,15 @@
     flex-grow: 1;
     overflow: hidden;
     text-overflow: ellipsis;
+    flex-shrink: 1;
+    min-width: 0;
+    white-space: normal;
 }
 
 .si-item__kind {
     opacity: 0.7;
     margin-left: 8px;
+    flex-shrink: 0;
 }
 
 .si-item__badge {
@@ -58,6 +64,7 @@
     border-radius: 9px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
+    flex-shrink: 0;
 }
 
 .si-item__badge--warning {
@@ -78,4 +85,14 @@
     margin: 0 0 4px 12px;
     white-space: normal;
     opacity: 0.85;
+}
+
+/* Responsive layout: rules for .studio-narrow / .studio-compact (set by the core) */
+
+.studio-narrow .si-item__kind {
+    display: none;
+}
+
+.studio-narrow .si-problems {
+    margin-left: 4px;
 }

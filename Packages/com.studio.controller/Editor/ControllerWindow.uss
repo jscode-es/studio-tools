@@ -7,11 +7,13 @@
 .controller-row {
     flex-direction: row;
     margin: 4px 0 8px 0;
+    flex-wrap: wrap;
 }
 
 .controller-row > Button {
     margin-left: 0;
     margin-right: 4px;
+    margin-bottom: 2px;
 }
 
 .controller-primary {

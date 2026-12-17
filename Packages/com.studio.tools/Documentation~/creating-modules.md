@@ -71,3 +71,7 @@ public sealed class AssetValidatorSettingsSection : IStudioSettingsSection
 Para guardar los ajustes por proyecto usa un `ScriptableSingleton` con `[FilePath("ProjectSettings/...", FilePathAttribute.Location.ProjectFolder)]`. Ver ADR-004 en la [arquitectura](architecture.md).
 
 El módulo aparece automáticamente en el Dashboard. No se necesita ningún registro manual.
+
+## Responsive windows
+
+A module window must adapt to its size: rows wrap, text wraps and there is no horizontal scroll. The core does the scroll handling and marks narrow windows with classes. See [responsive-windows.md](responsive-windows.md) for the rules and the shared classes.
