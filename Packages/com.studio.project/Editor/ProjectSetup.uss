@@ -1,3 +1,49 @@
+.project-setup-summary {
+    padding: 8px;
+    margin-bottom: 8px;
+    border-width: 1px;
+    border-radius: 4px;
+    border-color: var(--unity-colors-default-border);
+}
+
+.project-setup-summary__row {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 2px 0;
+}
+
+.project-setup-summary__name {
+    -unity-font-style: bold;
+}
+
+.project-setup-summary__value {
+    opacity: 0.8;
+}
+
+.project-setup-summary__value--pending {
+    opacity: 1;
+    color: rgb(210, 150, 40);
+}
+
+.project-setup-summary__value--ok {
+    opacity: 1;
+    color: rgb(90, 170, 90);
+}
+
+.project-setup-primary {
+    height: 32px;
+    margin: 0;
+    border-radius: 4px;
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    background-color: rgb(35, 100, 190);
+}
+
+.project-setup-primary:hover {
+    background-color: rgb(50, 120, 215);
+}
+
 .project-setup-row {
     flex-direction: row;
     align-items: center;
@@ -7,11 +53,13 @@
 .project-setup-row__name {
     flex-grow: 1;
     flex-shrink: 1;
+    white-space: normal;
 }
 
 .project-setup-row__state {
     -unity-text-align: middle-right;
     opacity: 0.7;
+    margin-left: 8px;
 }
 
 .project-setup-row__state--missing {
@@ -26,10 +74,10 @@
 
 .project-setup-actions {
     flex-direction: row;
-    justify-content: flex-end;
-    margin-top: 8px;
+    margin-top: 4px;
 }
 
 .project-setup-actions > Button {
-    margin-left: 4px;
+    margin-left: 0;
+    margin-right: 4px;
 }

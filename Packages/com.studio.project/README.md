@@ -7,11 +7,16 @@ Módulo de Studio para preparar proyectos. Incluye **Project Setup**.
 
 ## Project Setup
 
-Crea y valida la estructura de carpetas estándar del estudio en `Assets/`.
+Prepara un proyecto nuevo con **un solo botón**, **Set up project**, que:
 
-- Muestra cada carpeta del estándar como *Present* o *Missing*.
-- El botón **Create N missing** crea solo las que faltan. Nunca borra, mueve ni sobrescribe nada.
-- Si existe un archivo con el nombre de una carpeta del estándar, lo indica como *File in the way* y no lo toca.
+1. Crea las carpetas de la estructura estándar que falten en `Assets/`.
+2. Limpia los restos de la plantilla de Unity (ver más abajo).
+
+La ventana empieza con un resumen de estado (carpetas listas y cambios pendientes) y el botón. El detalle de cada parte está en secciones plegables: *Folder structure*, *Template cleanup* y *Options* (Re-scan y estructura editable).
+
+- Crear carpetas nunca borra, mueve ni sobrescribe nada. Si hay un archivo con el nombre de una carpeta del estándar, lo indica como *File in the way* y no lo toca.
+- Si hay limpieza de plantilla pendiente, antes de aplicar nada muestra la lista exacta de cambios y pide confirmación.
+- Cuando todo está en su sitio, el botón indica "Project is up to date" y queda desactivado.
 - No depende de ningún juego.
 
 ### Estructura estándar
@@ -34,13 +39,13 @@ Assets/
 
 ### Ajustarla en un proyecto
 
-Pulsa **Create editable copy**: crea `Assets/_Project/Settings/StudioProjectStructure.asset` con la estructura estándar. Edita la lista de carpetas (rutas relativas a `Assets`, las carpetas padre se crean solas) y Project Setup usará ese asset en lugar del estándar. También se puede crear desde `Assets > Create > Studio > Project Structure`.
+En *Options*, pulsa **Create editable copy**: crea `Assets/_Project/Settings/StudioProjectStructure.asset` con la estructura estándar. Edita la lista de carpetas (rutas relativas a `Assets`, las carpetas padre se crean solas) y Project Setup usará ese asset en lugar del estándar. También se puede crear desde `Assets > Create > Studio > Project Structure`.
 
 Si hay varios assets de este tipo se usa el primero por ruta y se avisa del resto.
 
 ### Limpieza de plantilla
 
-Un proyecto nuevo de Unity (plantilla URP) trae restos que no necesitamos. **Clean up template...** los limpia y deja el proyecto listo para trabajar en `_Project`:
+Un proyecto nuevo de Unity (plantilla URP) trae restos que no necesitamos. Como parte de **Set up project**, se limpian y el proyecto queda listo para trabajar en `_Project`:
 
 | Resto de la plantilla | Qué hace |
 | --- | --- |
