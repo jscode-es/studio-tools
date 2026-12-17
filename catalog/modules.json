@@ -135,7 +135,7 @@
             "displayName": "Animation",
             "description": "Tools for Unity's native Animator: a controller validator (states without clip, unused or missing parameters, impossible or unreachable transitions, loop hints), an animation event editor with search, a batch FBX importer driven by presets (rig, loop, root motion), a no-code component that connects animation events to sounds and effects, a build preflight check and console commands to force states. Optional Audio Manager and Debug Console integrations.",
             "category": "Animation",
-            "version": "0.1.0",
+            "version": "0.1.1",
             "minCoreVersion": "0.4.0"
         }
     ]

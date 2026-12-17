@@ -1,6 +1,6 @@
 {
   "name": "com.studio.animation",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "Studio Animation",
   "description": "Studio module for Animation: a validator for Animator Controllers (states without a clip, unused parameters, impossible transitions, clips that should loop), an animation event editor with search, a batch importer that applies rig, loop and root motion presets to FBX files, a component that turns animation events into sounds and effects without code, and Debug Console commands to force states. Everything is based on the native Animator.",
   "unity": "6000.0",
