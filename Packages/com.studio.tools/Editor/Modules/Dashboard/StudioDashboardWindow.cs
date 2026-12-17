@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Studio.Editor.Core;
 using Studio.Editor.UI;
 using UnityEditor;
@@ -14,6 +15,10 @@ namespace Studio.Editor.Modules.Dashboard
         private const string UxmlPath = StudioPaths.PackageRoot + "/Editor/Modules/Dashboard/StudioDashboard.uxml";
 
         private const string ModuleManagerMenuPath = StudioMenuPaths.Settings + "Module Manager";
+
+        private const string ToolId = "studio.dashboard";
+
+        private const int MaxRecentsShown = 5;
 
         private ScrollView _list;
         private string _query = string.Empty;
@@ -66,13 +71,23 @@ namespace Studio.Editor.Modules.Dashboard
 
             if (registry.Modules.Count == 0)
             {
-                _list.Add(new StudioEmptyState(
+                var empty = new StudioStateView();
+                empty.ShowEmpty(
                     "No modules installed",
-                    "Install modules from Studio > Settings > Module Manager. They appear here as soon as they are added to the project."));
+                    "Install modules from Studio > Settings > Module Manager. They appear here as soon as they are added to the project.",
+                    "Open Module Manager",
+                    () => EditorApplication.ExecuteMenuItem(ModuleManagerMenuPath));
+                _list.Add(empty);
                 return;
             }
 
             var anyShown = false;
+            if (string.IsNullOrWhiteSpace(_query))
+            {
+                anyShown |= AddPinned("Favorites", registry, state => FavoriteModules(registry, state));
+                anyShown |= AddPinned("Recent", registry, state => RecentModules(registry, state));
+            }
+
             foreach (var info in StudioCategories.All)
             {
                 var modules = registry.GetByCategory(info.Category);
@@ -92,7 +107,7 @@ namespace Studio.Editor.Modules.Dashboard
                         _list.Add(header);
                     }
 
-                    _list.Add(CreateCard(module));
+                    _list.Add(CreateCard(module, this));
                     anyShown = true;
                 }
             }
@@ -101,6 +116,65 @@ namespace Studio.Editor.Modules.Dashboard
             {
                 _list.Add(new StudioEmptyState("No results", $"No module matches \"{_query}\"."));
             }
+        }
+
+        private bool AddPinned(string title, StudioModuleRegistry registry, Func<StudioToolState, List<IStudioModule>> pick)
+        {
+            var modules = pick(StudioToolStateStore.Default.For(ToolId));
+            if (modules.Count == 0)
+            {
+                return false;
+            }
+
+            var header = new Label(title);
+            header.AddToClassList("studio-section-title");
+            _list.Add(header);
+            foreach (var module in modules)
+            {
+                _list.Add(CreateCard(module, this));
+            }
+
+            return true;
+        }
+
+        private static List<IStudioModule> FavoriteModules(StudioModuleRegistry registry, StudioToolState state)
+        {
+            return Resolve(registry, state.Favorites, int.MaxValue);
+        }
+
+        private static List<IStudioModule> RecentModules(StudioModuleRegistry registry, StudioToolState state)
+        {
+            var recents = Resolve(registry, state.Recents, MaxRecentsShown + state.Favorites.Count);
+            recents.RemoveAll(module => state.IsFavorite(module.Id));
+            if (recents.Count > MaxRecentsShown)
+            {
+                recents.RemoveRange(MaxRecentsShown, recents.Count - MaxRecentsShown);
+            }
+
+            return recents;
+        }
+
+        private static List<IStudioModule> Resolve(StudioModuleRegistry registry, List<string> ids, int limit)
+        {
+            var result = new List<IStudioModule>();
+            foreach (var id in ids)
+            {
+                foreach (var module in registry.Modules)
+                {
+                    if (module.Id == id)
+                    {
+                        result.Add(module);
+                        break;
+                    }
+                }
+
+                if (result.Count >= limit)
+                {
+                    break;
+                }
+            }
+
+            return result;
         }
 
         private static bool Matches(IStudioModule module, string query)
@@ -118,7 +192,7 @@ namespace Studio.Editor.Modules.Dashboard
             return !string.IsNullOrEmpty(text) && text.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
-        private static VisualElement CreateCard(IStudioModule module)
+        private static VisualElement CreateCard(IStudioModule module, StudioDashboardWindow window)
         {
             var card = new VisualElement();
             card.AddToClassList("studio-card");
@@ -138,12 +212,29 @@ namespace Studio.Editor.Modules.Dashboard
             }
 
             card.Add(text);
-            card.Add(new Button(() => OpenModule(module)) { text = "Open" });
+
+            var favorite = StudioToolStateStore.Default.For(ToolId).IsFavorite(module.Id);
+            var star = new Button(() => window.ToggleFavorite(module))
+            {
+                text = favorite ? "\u2605" : "\u2606",
+                tooltip = favorite ? "Remove from favorites" : "Add to favorites",
+            };
+            card.Add(star);
+            card.Add(new Button(() => window.OpenModule(module)) { text = "Open" });
             return card;
         }
 
-        private static void OpenModule(IStudioModule module)
+        private void ToggleFavorite(IStudioModule module)
         {
+            StudioToolStateStore.Default.For(ToolId).ToggleFavorite(module.Id);
+            StudioToolStateStore.Default.Save();
+            Rebuild();
+        }
+
+        private void OpenModule(IStudioModule module)
+        {
+            StudioToolStateStore.Default.For(ToolId).Touch(module.Id);
+            StudioToolStateStore.Default.Save();
             try
             {
                 module.Open();

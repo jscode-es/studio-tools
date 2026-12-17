@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [Unreleased]
 
 ### Added
+- **Interface density** (`StudioInterfacePreferences`, `StudioDensity`): Comfortable or Compact spacing for every Studio window, chosen in Project Settings > Studio > Interface. It is a personal preference (saved in the editor preferences, not in the project) and applies to open windows at once through `StudioTheme.Apply`.
+- **`StudioStateView`**: one element for the loading, empty and error states, with an optional action button, an optional Cancel button and an optional progress bar. The Dashboard uses it for "No modules installed" with an "Open Module Manager" button.
+- **`StudioToolbar`**: a fixed bar of buttons, a search field and toggles that stays above the scrolling content. The Health window uses it.
+- **`StudioSections`** and **`StudioTextFilter`**: filter the collapsible sections of a page by their titles and texts; sections that match open, and the ones the user had open or closed come back when the search is cleared. The Studio page of Project Settings has a search box.
+- **Recents, favourites and saved presets per tool** (`StudioToolStateStore`, `StudioToolState`): stored for each person in `UserSettings/StudioToolState.json` (not committed). The Dashboard shows Favorites (star button on every card) and Recent. A file that cannot be read is kept as `.bad`, never overwritten silently.
+- **Shortcuts** (`Studio > Help > Shortcuts`): lists the keyboard and mouse shortcuts of every installed tool, with a search box. A tool declares its own by implementing `IStudioShortcutSource`.
+- Documentation page `interface-guidelines.md`.
 - **`StudioInspector`**: builds a component Inspector that shows what is wrong with the component above its normal fields (missing references, settings with no effect, duplicates), with the same look and refresh in every module. `StudioInspector.Build(editor, report => ...)` runs the checks when the Inspector opens and twice a second, and only redraws when a message changes.
 - `StudioInspectorReport`, `StudioInspectorMessage` and `StudioMessageSeverity` (Info, Warning, Error): plain C# so a component's checks can be tested without an editor. Messages come out with the most serious first.
 - Documentation page `inspector-warnings.md`.

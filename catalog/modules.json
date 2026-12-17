@@ -40,7 +40,7 @@
             "description": "Blockout Kit (greybox levels at real scale) and Prefab Painter (paint or place prefabs with shared palettes, or along a path or spline).",
             "category": "LevelDesign",
             "version": "0.2.2",
-            "minCoreVersion": "0.4.0"
+            "minCoreVersion": "0.7.0"
         },
         {
             "packageName": "com.studio.optimization",
@@ -88,7 +88,7 @@
             "description": "Creates terrains with a standard size, shapes them with seeded noise or a heightmap, sculpts with rules (flatten, smooth, erosion, paths) and paints the layers automatically by height and slope.",
             "category": "WorldBuilding",
             "version": "0.1.2",
-            "minCoreVersion": "0.4.0"
+            "minCoreVersion": "0.7.0"
         },
         {
             "packageName": "com.studio.controller",

@@ -51,35 +51,27 @@ namespace Studio.Editor.Modules.Health
 
             StudioTheme.Apply(root);
 
+            var bar = new StudioToolbar();
+            _runAll = bar.AddButton("Run all checks", () => Runner.StartAll());
+            _cancel = bar.AddButton("Cancel", () => Runner.Cancel());
+            bar.AddSearch(query =>
+            {
+                _filter = query;
+                Rebuild();
+            }, _filter);
+            bar.AddToggle("Problems only", _problemsOnly, value =>
+            {
+                _problemsOnly = value;
+                Rebuild();
+            });
+            root.Add(bar);
+
             var page = new ScrollView();
             page.AddToClassList("studio-root");
             root.Add(page);
 
             page.Add(MakeLabel("Health", "studio-title"));
             page.Add(MakeLabel("The pre-build checks of every Studio module. A failed check blocks a build made with the Build Manager; warnings do not.", "studio-subtitle"));
-
-            var bar = new VisualElement();
-            bar.AddToClassList("shl-bar");
-            _runAll = new Button(() => Runner.StartAll()) { text = "Run all checks" };
-            _cancel = new Button(() => Runner.Cancel()) { text = "Cancel" };
-            var search = new ToolbarSearchField { value = _filter };
-            search.AddToClassList("studio-grow");
-            search.RegisterValueChangedCallback(evt =>
-            {
-                _filter = evt.newValue ?? string.Empty;
-                Rebuild();
-            });
-            var problems = new Toggle("Problems only") { value = _problemsOnly };
-            problems.RegisterValueChangedCallback(evt =>
-            {
-                _problemsOnly = evt.newValue;
-                Rebuild();
-            });
-            bar.Add(_runAll);
-            bar.Add(_cancel);
-            bar.Add(search);
-            bar.Add(problems);
-            page.Add(bar);
 
             _progress = new ProgressBar { title = "Running checks" };
             page.Add(_progress);

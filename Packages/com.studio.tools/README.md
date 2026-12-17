@@ -63,6 +63,10 @@ Documentation~/
 
 `Help > Documentation` abre esta documentación dentro del editor, con las capturas de cada herramienta. Cada ventana de Studio tiene además un botón **?** en la esquina que abre la documentación de su paquete.
 
+## Interfaz común
+
+Todas las ventanas comparten densidad (**Project Settings > Studio > Interface**), estados vacío, de carga y de error con acción, y una barra fija con buscador. El Dashboard recuerda tus favoritos y recientes, y **Studio > Help > Shortcuts** lista los atajos de todas las herramientas. Ver [Guía de interfaz](Documentation~/interface-guidelines.md).
+
 ## Health y búsqueda global
 
 **Studio > QA and Debug > Health** ejecuta las comprobaciones previas a la build de todos los módulos en un solo sitio, con un botón para abrir la herramienta que posee cada una y, cuando la comprobación sabe repararlo, un botón de arreglar. Las herramientas de Studio (módulos, ajustes, documentación y comprobaciones) aparecen también en la búsqueda de Unity; escribe `studio:` para ver solo esas. Ver [Health y búsqueda global](Documentation~/health-and-search.md).
@@ -75,4 +79,5 @@ Documentation~/
 - [Publicar módulos](Documentation~/publishing-modules.md)
 - [Documentar un módulo](Documentation~/writing-documentation.md)
 - [Ventanas adaptables](Documentation~/responsive-windows.md)
+- [Guía de interfaz](Documentation~/interface-guidelines.md)
 - [Changelog](CHANGELOG.md)

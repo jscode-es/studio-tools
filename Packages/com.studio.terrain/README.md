@@ -15,6 +15,7 @@ Una ventana con cinco secciones, de arriba abajo:
 1. **Create**: crea un terreno con un tamaño y una resolución estándar (Small 500 m, Medium 1000 m, Large 2000 m, o Custom). Guarda su `TerrainData` en `Assets/_Project/Terrain` y coloca el terreno **centrado en el origen**.
 2. **Shape**: da forma al terreno.
    - **Ruido con semilla**: presets *Plains*, *Hills* y *Mountains* y todos los parámetros (tamaño de rasgos, octavas, persistencia, lacunaridad, crestas, potencia, altura usada y borde de isla). La misma semilla da siempre el mismo terreno.
+   - **Reliefs guardados**: guarda los ajustes de ruido con un nombre (**Save**), vuelve a cargarlos (**Load**) o bórralos (**Delete**). Guardar con un nombre que ya existe lo reemplaza. Se guardan para cada persona en `UserSettings`, no en el proyecto, así que no viajan por git.
    - **Importar un heightmap**: desde una textura legible, o desde un archivo **RAW de 16 bits** cuadrado (por ejemplo 1025 x 1025). Se reescala a la resolución del terreno. Un PNG de 8 bits da escalones visibles: usa RAW para terrenos buenos.
 3. **Sculpt with rules**: esculpe con reglas, siempre sobre el terreno elegido.
    - **Flatten zone**: aplana un círculo alrededor de un objeto de la escena (radio y caída configurables), a la altura de su centro o a una altura fija.
