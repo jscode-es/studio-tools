@@ -1,0 +1,25 @@
+{
+    "name": "Studio.Runtime.Characters.Controller",
+    "rootNamespace": "Studio.Runtime.Characters",
+    "references": [
+        "Studio.Runtime.Characters",
+        "Studio.Runtime.Controller"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "STUDIO_CHARACTER_CONTROLLER"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.studio.controller",
+            "expression": "0.1.0",
+            "define": "STUDIO_CHARACTER_CONTROLLER"
+        }
+    ],
+    "noEngineReferences": false
+}

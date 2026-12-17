@@ -97,6 +97,14 @@
             "category": "Gameplay",
             "version": "0.1.0",
             "minCoreVersion": "0.3.0"
+        },
+        {
+            "packageName": "com.studio.characters",
+            "displayName": "Character Setup",
+            "description": "Imports a character with the studio's rules, builds its Animator Controller from a template, creates its prefab for a player or an NPC and validates it.",
+            "category": "Characters",
+            "version": "0.1.0",
+            "minCoreVersion": "0.3.0"
         }
     ]
 }

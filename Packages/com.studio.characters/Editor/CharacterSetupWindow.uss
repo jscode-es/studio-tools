@@ -1,0 +1,56 @@
+.character-section {
+    margin-bottom: 6px;
+    padding: 4px 6px;
+    border-width: 1px;
+    border-color: var(--unity-colors-default-border);
+    border-radius: 4px;
+}
+
+.character-section > Toggle > VisualElement > Label {
+    -unity-font-style: bold;
+}
+
+.character-hint {
+    opacity: 0.7;
+    white-space: normal;
+    margin-bottom: 4px;
+}
+
+.character-row {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 4px;
+}
+
+.character-row > Button {
+    margin-left: 0;
+    margin-right: 4px;
+}
+
+.character-primary {
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    background-color: rgb(35, 100, 190);
+}
+
+.character-primary:hover {
+    background-color: rgb(50, 120, 215);
+}
+
+.character-clip {
+    flex-direction: row;
+    margin: 1px 0;
+}
+
+.character-clip__role {
+    min-width: 90px;
+    -unity-font-style: bold;
+}
+
+.character-clip__name {
+    flex-grow: 1;
+}
+
+.character-clip__other {
+    opacity: 0.55;
+}
