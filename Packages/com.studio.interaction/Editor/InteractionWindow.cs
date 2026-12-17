@@ -3,6 +3,7 @@ using Studio.Editor.Core;
 using Studio.Editor.UI;
 using Studio.Runtime.Interaction;
 using UnityEditor;
+using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
