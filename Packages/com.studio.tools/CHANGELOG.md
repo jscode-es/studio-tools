@@ -3,6 +3,14 @@
 All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **Health** (`Studio > QA and Debug > Health`): runs the pre-build checks of every module in one window, one check per editor tick, with Run all, Cancel, per-check Run, an Open button for the module that owns each check, a filter and a problems-only toggle. A check that throws is reported as crashed and does not stop the others. The runner (`StudioHealthRunner`) is plain C# with tests.
+- `IStudioPreflightFix`: a check can offer a safe repair; the Health panel shows its button and runs the check again afterwards. Scenes ("Sync Build Settings") and World Streaming ("Enable cell scenes in the build") use it.
+- Global search: the "studio:" provider of Unity's Search window finds modules, settings, documentation and checks by name, keywords and description. `IStudioSearchSource` lets any package add its own results; `StudioSearch` (matching and ranking) is plain C# with tests.
+- Documentation page `health-and-search.md`.
+
 ## [0.5.0] - 2026-12-17
 
 ### Fixed
