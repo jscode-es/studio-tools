@@ -1,0 +1,25 @@
+{
+    "name": "Studio.Runtime.SceneLoading.UIKit",
+    "rootNamespace": "Studio.Runtime.SceneLoading.UIKit",
+    "references": [
+        "Studio.Runtime.SceneLoading",
+        "Studio.Runtime.UIKit"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "STUDIO_UIKIT"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.studio.uikit",
+            "expression": "0.1.0",
+            "define": "STUDIO_UIKIT"
+        }
+    ],
+    "noEngineReferences": false
+}

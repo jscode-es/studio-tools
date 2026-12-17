@@ -153,6 +153,14 @@
             "category": "Physics",
             "version": "0.1.0",
             "minCoreVersion": "0.4.0"
+        },
+        {
+            "packageName": "com.studio.scenes",
+            "displayName": "Scenes",
+            "description": "Scene loading on the native SceneManager: asynchronous loads with progress events and a fade or a UI Kit loading screen, scene groups as assets (a main scene plus additive scenes loaded and unloaded together), a Bootstrap scene that always starts first, a scenes window with Build Settings sync, and a validator for scenes missing from the project or the build. Pre-build check and optional Debug Console commands (scene, load).",
+            "category": "Project",
+            "version": "0.1.0",
+            "minCoreVersion": "0.4.0"
         }
     ]
 }
