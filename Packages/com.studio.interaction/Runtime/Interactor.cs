@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Studio.Runtime.Interaction
 {
     /// <summary>How the player finds what to use.</summary>
-    public enum InteractionMode
+    public enum DetectionMode
     {
         /// <summary>Whatever the origin (usually the camera) is looking at. For first person.</summary>
         Look = 0,
@@ -24,7 +24,7 @@ namespace Studio.Runtime.Interaction
         private const int HitBufferSize = 16;
         private const int ColliderBufferSize = 32;
 
-        [SerializeField] private InteractionMode _mode = InteractionMode.Look;
+        [SerializeField] private DetectionMode _mode = DetectionMode.Look;
         [SerializeField] private Transform _origin;
         [SerializeField, Min(0.1f)] private float _range = 3f;
         [SerializeField, Min(0f)] private float _aimRadius = 0.1f;
@@ -50,7 +50,7 @@ namespace Studio.Runtime.Interaction
         /// <summary>How far through a held interaction the player is, from 0 to 1.</summary>
         public float HoldProgress => _hold.Progress;
 
-        public InteractionMode Mode
+        public DetectionMode Mode
         {
             get => _mode;
             set => _mode = value;
@@ -204,7 +204,7 @@ namespace Studio.Runtime.Interaction
 
         private Interactable Detect()
         {
-            return _mode == InteractionMode.Look ? DetectLook() : DetectProximity();
+            return _mode == DetectionMode.Look ? DetectLook() : DetectProximity();
         }
 
         private Interactable DetectLook()
@@ -298,7 +298,7 @@ namespace Studio.Runtime.Interaction
         {
             var origin = Origin;
             Gizmos.color = new Color(1f, 0.85f, 0.3f, 0.8f);
-            if (_mode == InteractionMode.Look)
+            if (_mode == DetectionMode.Look)
             {
                 Gizmos.DrawLine(origin.position, origin.position + origin.forward * _range);
             }
