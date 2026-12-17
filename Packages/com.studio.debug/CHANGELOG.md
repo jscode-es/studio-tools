@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [Unreleased]
 
 ### Fixed
+- Command discovery lists loaded assemblies with `CurrentAssemblies.GetLoadedAssemblies()` on Unity 6.4 and newer (warning UAC005 for `AppDomain.GetAssemblies`); older versions keep the AppDomain fallback.
+- The console host checks for an existing console with `FindAnyObjectByType` (warning CS0618 for `FindFirstObjectByType`).
 - The console code is now compiled with `#if UNITY_EDITOR || DEBUG` instead of `DEVELOPMENT_BUILD`, which Unity deprecated (warning UAC0009). The behaviour is the same: editor and development builds only.
 
 ### Added

@@ -85,11 +85,24 @@ namespace Studio.Runtime.Diagnostics
             }
         }
 
+        /// <summary>
+        /// Assemblies currently loaded. Unity 6.4+ exposes <c>CurrentAssemblies</c>, which skips assemblies
+        /// that are being unloaded; older versions fall back to the .NET AppDomain.
+        /// </summary>
+        private static IEnumerable<Assembly> GetLoadedAssemblies()
+        {
+#if UNITY_6000_4_OR_NEWER
+            return UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies();
+#else
+            return AppDomain.CurrentDomain.GetAssemblies();
+#endif
+        }
+
         /// <summary>Types of every assembly loaded in the game, except system and Unity ones.</summary>
         public static List<Type> GetGameTypes()
         {
             var result = new List<Type>();
-            foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
+            foreach (var assembly in GetLoadedAssemblies())
             {
                 if (assembly.IsDynamic || IsSkipped(assembly.GetName().Name))
                 {
