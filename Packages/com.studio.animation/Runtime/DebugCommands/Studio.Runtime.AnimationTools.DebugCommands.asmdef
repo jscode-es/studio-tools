@@ -1,0 +1,25 @@
+{
+    "name": "Studio.Runtime.AnimationTools.DebugCommands",
+    "rootNamespace": "Studio.Runtime.AnimationTools.DebugCommands",
+    "references": [
+        "Studio.Runtime.AnimationTools",
+        "Studio.Runtime.Diagnostics.Attributes"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "STUDIO_DEBUG_CONSOLE"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.studio.debug",
+            "expression": "0.1.0",
+            "define": "STUDIO_DEBUG_CONSOLE"
+        }
+    ],
+    "noEngineReferences": false
+}

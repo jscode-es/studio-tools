@@ -1,0 +1,20 @@
+{
+  "name": "com.studio.animation",
+  "version": "0.1.0",
+  "displayName": "Studio Animation",
+  "description": "Studio module for Animation: a validator for Animator Controllers (states without a clip, unused parameters, impossible transitions, clips that should loop), an animation event editor with search, a batch importer that applies rig, loop and root motion presets to FBX files, a component that turns animation events into sounds and effects without code, and Debug Console commands to force states. Everything is based on the native Animator.",
+  "unity": "6000.0",
+  "documentationUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.animation/README.md",
+  "changelogUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.animation/CHANGELOG.md",
+  "keywords": [
+    "studio",
+    "animation",
+    "animator",
+    "validator",
+    "events"
+  ],
+  "author": {
+    "name": "JSCode",
+    "url": "https://github.com/jscode-es"
+  }
+}
