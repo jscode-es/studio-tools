@@ -1,0 +1,92 @@
+.sinv-section {
+    margin-bottom: 12px;
+}
+
+.sinv-section__title {
+    -unity-font-style: bold;
+    margin-bottom: 4px;
+}
+
+.sinv-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.sinv-row > * {
+    margin-right: 6px;
+}
+
+.sinv-grow {
+    flex-grow: 1;
+}
+
+.sinv-notice {
+    white-space: normal;
+    margin-bottom: 8px;
+    opacity: 0.85;
+}
+
+.sinv-item {
+    flex-direction: row;
+    align-items: center;
+    padding: 4px 6px;
+    margin-bottom: 2px;
+    border-radius: 4px;
+    background-color: rgba(128, 128, 128, 0.12);
+}
+
+.sinv-item:hover {
+    background-color: rgba(128, 128, 128, 0.28);
+}
+
+.sinv-item__icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 8px;
+}
+
+.sinv-item__name {
+    flex-grow: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sinv-item__id {
+    opacity: 0.6;
+    margin-left: 8px;
+}
+
+.sinv-item__kind {
+    opacity: 0.7;
+    margin-left: 8px;
+}
+
+.sinv-item__badge {
+    min-width: 18px;
+    margin-left: 8px;
+    padding: 0 5px;
+    border-radius: 9px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.sinv-item__badge--warning {
+    background-color: rgb(245, 158, 11);
+    color: rgb(20, 20, 20);
+}
+
+.sinv-item__badge--error {
+    background-color: rgb(220, 38, 38);
+    color: rgb(255, 255, 255);
+}
+
+.sinv-item__badge--info {
+    background-color: rgba(128, 128, 128, 0.5);
+}
+
+.sinv-problems {
+    margin: 0 0 4px 32px;
+    white-space: normal;
+    opacity: 0.85;
+}

@@ -38,7 +38,7 @@ Si algún módulo no aparece o no se instala, mira la consola: el Module Manager
 | Terrain Toolkit | `Studio > World Building` |
 | Blockout Kit y Prefab Painter | `Studio > Level Design` |
 | Character Setup | `Studio > Characters` |
-| Character Controller, Save System e Interaction System | `Studio > Gameplay` |
+| Character Controller, Save System, Interaction System e Inventory | `Studio > Gameplay` |
 | Behaviour Tree | `Studio > AI` |
 | UI Kit | `Studio > UI and UX` |
 | Audio Manager | `Studio > Audio` |

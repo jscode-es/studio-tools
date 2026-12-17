@@ -1,0 +1,21 @@
+{
+    "name": "Studio.Editor.Modules.InventorySystem",
+    "rootNamespace": "Studio.Editor.Modules.InventorySystem",
+    "references": [
+        "Studio.Editor.Core",
+        "Studio.Editor.UI",
+        "Studio.Runtime.Items",
+        "Studio.Runtime.Items.Input"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

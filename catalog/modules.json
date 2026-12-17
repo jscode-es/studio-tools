@@ -113,6 +113,14 @@
             "category": "Gameplay",
             "version": "0.1.0",
             "minCoreVersion": "0.3.0"
+        },
+        {
+            "packageName": "com.studio.inventory",
+            "displayName": "Inventory",
+            "description": "One inventory for every game: items as assets, a bag limited by slots or weight, stacking, equipment and an on-screen view. Interaction, Save and Debug Console integrations are optional.",
+            "category": "Gameplay",
+            "version": "0.1.0",
+            "minCoreVersion": "0.3.0"
         }
     ]
 }

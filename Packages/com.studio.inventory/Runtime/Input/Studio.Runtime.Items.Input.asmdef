@@ -1,0 +1,17 @@
+{
+    "name": "Studio.Runtime.Items.Input",
+    "rootNamespace": "Studio.Runtime.Items",
+    "references": [
+        "Studio.Runtime.Items",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
