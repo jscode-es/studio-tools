@@ -2,6 +2,7 @@
     "name": "Studio.Editor.Modules.Dialogue.Tests",
     "rootNamespace": "Studio.Editor.Modules.Dialogue.Tests",
     "references": [
+        "Studio.Editor.Core",
         "Studio.Editor.Modules.Dialogue",
         "Studio.Runtime.Dialogue",
         "UnityEngine.TestRunner",

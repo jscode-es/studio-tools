@@ -17,6 +17,12 @@
       "menu": "Studio/QA and Debug/Health",
       "width": 860,
       "height": 560
+    },
+    {
+      "image": "Documentation~/images/shortcuts.png",
+      "menu": "Studio/Help/Shortcuts",
+      "width": 860,
+      "height": 560
     }
   ]
 }

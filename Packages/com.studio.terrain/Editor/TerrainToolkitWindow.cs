@@ -292,6 +292,8 @@ namespace Studio.Editor.Modules.TerrainToolkit
             _heightScaleField = AddFloat(section, "Height used (0-1)", _noise.HeightScale, value => _noise.HeightScale = value, "Fraction of the terrain height the relief may use.");
             _edgeField = AddFloat(section, "Island edge (0-1)", _noise.EdgeFalloff, value => _noise.EdgeFalloff = value, "Sinks the borders of the terrain.");
 
+            BuildNoisePresets(section);
+
             var row = Row(section);
             AddButton(row, "Random seed", () =>
             {
@@ -369,6 +371,99 @@ namespace Studio.Editor.Modules.TerrainToolkit
             AddButton(row, "Scatter vegetation", ScatterVegetation, true);
             var clearRow = Row(section);
             AddButton(clearRow, "Remove all trees", ClearVegetation);
+        }
+
+        private const string NoisePresetToolId = "studio.terrain.noise";
+
+        private DropdownField _savedReliefs;
+        private TextField _savedReliefName;
+
+        private void BuildNoisePresets(VisualElement section)
+        {
+            section.Add(Title("Saved reliefs", "terrain-subtitle"));
+            _savedReliefs = new DropdownField("Saved") { tooltip = "Relief settings you saved before. They are stored for you only, not in the project." };
+            section.Add(_savedReliefs);
+            _savedReliefName = new TextField("Name") { tooltip = "Saving with an existing name replaces it." };
+            section.Add(_savedReliefName);
+
+            var row = Row(section);
+            AddButton(row, "Save", SaveNoisePreset);
+            AddButton(row, "Load", LoadNoisePreset);
+            AddButton(row, "Delete", DeleteNoisePreset);
+            RefreshSavedReliefs(null);
+        }
+
+        private void RefreshSavedReliefs(string select)
+        {
+            var names = StudioToolStateStore.Default.For(NoisePresetToolId).PresetNames();
+            _savedReliefs.choices = names;
+            if (names.Count == 0)
+            {
+                return;
+            }
+
+            var index = select == null ? -1 : names.FindIndex(name => string.Equals(name, select, StringComparison.OrdinalIgnoreCase));
+            _savedReliefs.index = index >= 0 ? index : 0;
+        }
+
+        private void SaveNoisePreset()
+        {
+            var store = StudioToolStateStore.Default;
+            var name = StudioToolState.NormalizePresetName(_savedReliefName.value);
+            if (name.Length == 0)
+            {
+                StudioLog.Warning("Type a name to save the relief settings.");
+                return;
+            }
+
+            if (!store.For(NoisePresetToolId).SavePreset(name, JsonUtility.ToJson(_noise), out var replaced))
+            {
+                StudioLog.Warning("The relief settings could not be saved: there is no room for more than " + StudioToolState.MaxPresets + " saved reliefs.");
+                return;
+            }
+
+            store.Save();
+            RefreshSavedReliefs(name);
+            StudioLog.Info((replaced ? "Replaced the saved relief '" : "Saved the relief '") + name + "'.");
+        }
+
+        private void LoadNoisePreset()
+        {
+            var name = _savedReliefs.value;
+            if (string.IsNullOrEmpty(name) || !StudioToolStateStore.Default.For(NoisePresetToolId).TryGetPreset(name, out var json))
+            {
+                StudioLog.Warning("Choose a saved relief to load.");
+                return;
+            }
+
+            var loaded = new NoiseSettings();
+            try
+            {
+                JsonUtility.FromJsonOverwrite(json, loaded);
+            }
+            catch (ArgumentException exception)
+            {
+                StudioLog.Exception("The saved relief '" + name + "' could not be read.", exception);
+                return;
+            }
+
+            _noise = loaded.Clamped();
+            SyncNoiseFields();
+            _savedReliefName.SetValueWithoutNotify(name);
+        }
+
+        private void DeleteNoisePreset()
+        {
+            var name = _savedReliefs.value;
+            var store = StudioToolStateStore.Default;
+            if (string.IsNullOrEmpty(name) || !store.For(NoisePresetToolId).DeletePreset(name))
+            {
+                return;
+            }
+
+            store.Save();
+            _savedReliefs.SetValueWithoutNotify(string.Empty);
+            RefreshSavedReliefs(null);
         }
 
         private void SyncNoiseFields()

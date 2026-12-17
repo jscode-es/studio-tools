@@ -74,7 +74,7 @@ Añade prefabs **arrastrándolos desde la ventana Project** (también carpetas e
 
 Elige el modo en **Paint** (con una paleta que tenga prefabs):
 
-- **Brush:** arrastra en la vista de escena sobre cualquier superficie. Ves un disco del tamaño del pincel y, al pintar, se reparten prefabs dentro de él. **Shift** borra, **Ctrl + rueda** cambia el tamaño del pincel y **Esc** sale.
+- **Brush:** arrastra en la vista de escena sobre cualquier superficie. Ves un disco del tamaño del pincel y, al pintar, se reparten prefabs dentro de él. **Shift** borra, **Ctrl + rueda** cambia el tamaño del pincel y **Esc** sale. Todos los atajos del pincel están también en **Studio > Help > Shortcuts**.
 - **Place:** colocación pieza a pieza. Un contorno muestra dónde y cómo caerá (con la rotación y la escala que tendrá de verdad); un clic la coloca, ajustada a la rejilla del Blockout Kit si lo activas. **R** la gira 90 grados.
 
 Cada trazo (o colocación, o borrado) es **un solo paso de Undo** (Ctrl+Z). Mientras el modo está activo, un clic en la escena no selecciona objetos.

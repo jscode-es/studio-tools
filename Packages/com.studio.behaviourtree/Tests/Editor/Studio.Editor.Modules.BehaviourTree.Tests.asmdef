@@ -2,6 +2,7 @@
     "name": "Studio.Editor.Modules.BehaviourTree.Tests",
     "rootNamespace": "Studio.Editor.Modules.BehaviourTree.Tests",
     "references": [
+        "Studio.Editor.Core",
         "Studio.Editor.Modules.BehaviourTree",
         "Studio.Runtime.AI.BehaviourTree",
         "UnityEngine.TestRunner",
