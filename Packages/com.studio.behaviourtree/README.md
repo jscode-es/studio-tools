@@ -147,6 +147,10 @@ Aparece solo en el menú **Add node**. Sus campos serializados se editan en el p
 
 En Play Mode, abre el árbol con el NPC seleccionado (o cualquier NPC que lo use): los nodos se colorean según lo que hicieron en los últimos ticks (**amarillo** corriendo, **verde** éxito, **rojo** fallo) y el panel **Live values** lista el blackboard.
 
+## Avisos en el Inspector
+
+**Behaviour Tree Runner** avisa cuando no tiene árbol asignado (con Auto Start no hará nada hasta que se asigne desde código) y recuerda que con Auto Start apagado hay que llamar a `StartTree()`. Se actualiza solo. Necesita el núcleo 0.7.0 (`StudioInspector`).
+
 ## Límites conocidos
 
 - No hay selección múltiple ni copiar y pegar nodos todavía.
