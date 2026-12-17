@@ -75,6 +75,37 @@ namespace Studio.Editor.Modules.LevelDesign
         [SerializeField]
         private bool _snapToGrid = true;
 
+        [Tooltip("Along a path: the distance in metres between two prefabs.")]
+        [Min(0.1f)]
+        [SerializeField]
+        private float _pathSpacing = 2f;
+
+        [Tooltip("Along a path: moves every prefab to the right of the path (negative: left), in metres.")]
+        [SerializeField]
+        private float _pathSideOffset;
+
+        [Tooltip("Along a path: a random shift to either side, up to this many metres.")]
+        [Min(0f)]
+        [SerializeField]
+        private float _pathJitter;
+
+        [Tooltip("Along a path: turns each prefab so its forward axis follows the path (fences, walls, kerbs).")]
+        [SerializeField]
+        private bool _pathAlign = true;
+
+        [Tooltip("Along a path: extra turn in degrees, for prefabs whose length is along another axis. 90 for a prefab that is long along X.")]
+        [Range(-180f, 180f)]
+        [SerializeField]
+        private float _pathYaw;
+
+        [Tooltip("Along a path: drops each prefab onto the surface below it. Without a surface it falls to the ground at height 0.")]
+        [SerializeField]
+        private bool _pathSnapToSurface = true;
+
+        [Tooltip("Along a path made of child objects: join the last point to the first.")]
+        [SerializeField]
+        private bool _pathClosed;
+
         public string ContainerPath => _containerPath;
 
         public IReadOnlyList<Item> Items => _items;
@@ -98,6 +129,20 @@ namespace Studio.Editor.Modules.LevelDesign
         public float VerticalOffset => _verticalOffset;
 
         public bool SnapToGrid => _snapToGrid;
+
+        public float PathSpacing => Mathf.Max(_pathSpacing, PathSampler.MinSpacing);
+
+        public float PathSideOffset => _pathSideOffset;
+
+        public float PathJitter => Mathf.Max(_pathJitter, 0f);
+
+        public bool PathAlign => _pathAlign;
+
+        public float PathYaw => Mathf.Clamp(_pathYaw, -180f, 180f);
+
+        public bool PathSnapToSurface => _pathSnapToSurface;
+
+        public bool PathClosed => _pathClosed;
 
         public void SetRadius(float radius)
         {
