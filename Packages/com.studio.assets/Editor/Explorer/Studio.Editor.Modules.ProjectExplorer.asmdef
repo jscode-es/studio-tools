@@ -1,0 +1,19 @@
+{
+    "name": "Studio.Editor.Modules.ProjectExplorer",
+    "rootNamespace": "Studio.Editor.Modules.ProjectExplorer",
+    "references": [
+        "Studio.Editor.Core",
+        "Studio.Editor.UI"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
