@@ -4,6 +4,9 @@
 
 ## [0.1.0]
 
+### Fixed
+- Warning CS0618 for `FindFirstObjectByType` in the Dialogue setup and the Dialogue Trigger Inspector: they only check that an object exists, so they use `FindAnyObjectByType`, which does not depend on instance ID ordering.
+
 ### Added
 - The **Dialogue Trigger** Inspector shows what is wrong with the component above its fields, using `StudioInspector` from the core. Needs `com.studio.tools` 0.7.0.
 - `DialogueGraph` with Line, Choice, Branch, Action and End nodes, conditions and actions, and optional Localization keys.

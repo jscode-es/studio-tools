@@ -8,6 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Added
 - The **Lighting Preset Controller** Inspector shows what is wrong with the component above its fields, using `StudioInspector` from the core. Needs `com.studio.tools` 0.7.0.
 
+### Fixed
+- Warning CS0618 for `LightingSettings.autoGenerate` in the bake runner: Unity marks it obsolete ("Auto Generate lighting is no longer supported") and names no replacement, so the check that stops a bake when it is on stays (older 6000.x editors can still have it on) with the warning silenced and the reason explained in a comment.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added

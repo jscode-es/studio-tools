@@ -160,7 +160,13 @@ namespace Studio.Editor.Modules.LightingRendering
                 return;
             }
 
-            if (settings.autoGenerate)
+            // Unity marks LightingSettings.autoGenerate obsolete ("Auto Generate lighting is no longer supported") and names no
+            // replacement. Older 6000.x editors can still have it on, and then the bake would start on its own, so the check
+            // stays and only the warning is silenced.
+#pragma warning disable CS0618
+            var autoGenerate = settings.autoGenerate;
+#pragma warning restore CS0618
+            if (autoGenerate)
             {
                 Fail(item, "Auto Generate is on in the scene's Lighting Settings. Turn it off: the asynchronous bake only runs on demand.");
                 return;

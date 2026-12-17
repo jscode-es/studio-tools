@@ -18,7 +18,7 @@ namespace Studio.Editor.Modules.Dialogue
 
         public static string AddQuestManager(bool saveWithSaveSystem)
         {
-            if (Object.FindFirstObjectByType<QuestManager>(FindObjectsInactive.Include) != null)
+            if (Object.FindAnyObjectByType<QuestManager>(FindObjectsInactive.Include) != null)
             {
                 return "The scene already has a Quest Manager.";
             }
@@ -53,7 +53,7 @@ namespace Studio.Editor.Modules.Dialogue
 
         public static string AddDialogueRunner()
         {
-            if (Object.FindFirstObjectByType<DialogueRunner>(FindObjectsInactive.Include) != null)
+            if (Object.FindAnyObjectByType<DialogueRunner>(FindObjectsInactive.Include) != null)
             {
                 return "The scene already has a Dialogue Runner.";
             }
@@ -88,7 +88,7 @@ namespace Studio.Editor.Modules.Dialogue
 
         public static string AddQuestTracker()
         {
-            if (Object.FindFirstObjectByType<QuestTrackerView>(FindObjectsInactive.Include) != null)
+            if (Object.FindAnyObjectByType<QuestTrackerView>(FindObjectsInactive.Include) != null)
             {
                 return "The scene already has a Quest Tracker.";
             }

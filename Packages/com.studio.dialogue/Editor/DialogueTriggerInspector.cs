@@ -27,7 +27,7 @@ namespace Studio.Editor.Modules.Dialogue
             {
                 var dialogue = serializedObject.FindProperty("_dialogue");
                 var id = serializedObject.FindProperty("_dialogueId");
-                var hasRunner = UnityEngine.Object.FindFirstObjectByType<DialogueRunner>(UnityEngine.FindObjectsInactive.Include) != null;
+                var hasRunner = UnityEngine.Object.FindAnyObjectByType<DialogueRunner>(UnityEngine.FindObjectsInactive.Include) != null;
                 DialogueTriggerChecks.Evaluate(
                     report,
                     dialogue != null && dialogue.objectReferenceValue != null,
