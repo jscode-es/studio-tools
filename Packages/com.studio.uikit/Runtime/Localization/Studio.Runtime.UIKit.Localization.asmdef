@@ -1,0 +1,25 @@
+{
+    "name": "Studio.Runtime.UIKit.Localization",
+    "rootNamespace": "Studio.Runtime.UIKit.Bridges",
+    "references": [
+        "Studio.Runtime.UIKit",
+        "Studio.Runtime.Localization"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "STUDIO_LOCALIZATION"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.studio.localization",
+            "expression": "0.1.0",
+            "define": "STUDIO_LOCALIZATION"
+        }
+    ],
+    "noEngineReferences": false
+}

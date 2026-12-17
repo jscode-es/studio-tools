@@ -28,6 +28,15 @@
                 <ui:VisualElement name="brush-host" />
             </ui:Foldout>
 
+            <ui:Foldout name="path-foldout" text="Along a path" value="false">
+                <ui:Label name="path-hint" class="studio-card__description" />
+                <ui:VisualElement name="path-host" />
+                <ui:VisualElement class="pp-row">
+                    <ui:Button name="path-place-button" text="Place along the selected path" />
+                    <ui:Button name="path-create-button" text="Create a path" />
+                </ui:VisualElement>
+            </ui:Foldout>
+
             <ui:Foldout name="prefabs-foldout" text="Prefabs" value="true">
                 <ui:Label name="prefabs-hint" class="studio-card__description" />
                 <ui:VisualElement name="search-host" />

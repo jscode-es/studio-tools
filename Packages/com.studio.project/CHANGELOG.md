@@ -3,6 +3,16 @@
 All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Workspace (`Studio/Project/Workspace`): open any scene of the project in one click (with the recent ones first, the Build Settings index and a filter), keep favorite assets at hand and set how the Hierarchy is drawn.
+- Hierarchy marks: objects named like a header (`--- Environment ---`, `=== UI ===`) are drawn as section headers, and rules (name prefix or contains, tag, layer, component) tint a row and add a built-in icon. Rules are shared through `ProjectSettings/StudioWorkspace.asset` and edited in the window or in `Project Settings > Studio > Workspace`. Four default rules: cameras, lights, audio sources and canvases.
+- `GameObject > Studio > Hierarchy Separator` creates a header object with the `EditorOnly` tag, so it is left out of builds.
+- `Assets > Studio > Toggle Favorite` and drag and drop add or remove favorite assets. Favorites and recent scenes are personal (`UserSettings/`, not versioned).
+- Scenes and favorites show up in the Studio search (requires core 0.6.0).
+- Editor tests for separators, rules, lists and the scene filter.
+
 ## [0.1.2] - 2026-12-17
 
 ### Added

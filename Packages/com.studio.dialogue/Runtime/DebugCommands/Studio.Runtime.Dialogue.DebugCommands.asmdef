@@ -1,0 +1,25 @@
+{
+    "name": "Studio.Runtime.Dialogue.DebugCommands",
+    "rootNamespace": "Studio.Runtime.Dialogue.DebugCommands",
+    "references": [
+        "Studio.Runtime.Dialogue",
+        "Studio.Runtime.Diagnostics.Attributes"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "STUDIO_DEBUG_CONSOLE"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.studio.debug",
+            "expression": "0.1.0",
+            "define": "STUDIO_DEBUG_CONSOLE"
+        }
+    ],
+    "noEngineReferences": false
+}
