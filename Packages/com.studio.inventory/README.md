@@ -2,7 +2,7 @@
 
 Módulo de Studio para Gameplay. Un inventario estándar para todos los juegos: objetos definidos como assets, una mochila limitada por huecos o por peso, objetos apilables, equipamiento y una pantalla lista para usar.
 
-- Paquete UPM: `com.studio.inventory` (requiere el núcleo `com.studio.tools` 0.3.0 o superior y `com.unity.inputsystem`)
+- Paquete UPM: `com.studio.inventory` (requiere el núcleo `com.studio.tools` 0.4.0 o superior y `com.unity.inputsystem`)
 - Menú: **Studio > Gameplay > Inventory**
 - Su código de juego se incluye en las builds.
 

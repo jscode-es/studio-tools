@@ -2,7 +2,7 @@
 
 Módulo de Studio para UI/UX. Da a todos los juegos la misma base de interfaz con **UI Toolkit**, en lugar de rehacer menús y estilos en cada proyecto.
 
-- Paquete UPM: `com.studio.uikit` (requiere el núcleo `com.studio.tools` 0.3.0 o superior)
+- Paquete UPM: `com.studio.uikit` (requiere el núcleo `com.studio.tools` 0.4.0 o superior)
 - Menú: **Studio > UI and UX > UI Kit**
 - Es **independiente**: su código de juego vive en el ensamblado `Studio.Runtime.UIKit` y se incluye en las builds.
 

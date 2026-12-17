@@ -1,6 +1,6 @@
 {
   "name": "com.studio.sound",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "Studio Sound",
   "description": "Studio module for audio: the Audio Manager plays Sound Events (several clips, random volume and pitch, one mixing bus) through a pool of sources, with music crossfades and a window to audition and validate them.",
   "unity": "6000.0",

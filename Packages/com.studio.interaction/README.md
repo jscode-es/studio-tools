@@ -2,7 +2,7 @@
 
 Módulo de Studio para Gameplay. El jugador usa el mundo de la misma forma en todos los juegos: abre puertas, recoge objetos, tira de palancas y habla con personajes, con un aviso en pantalla del tipo **E · Abrir**.
 
-- Paquete UPM: `com.studio.interaction` (requiere el núcleo `com.studio.tools` 0.3.0 o superior y `com.unity.inputsystem`)
+- Paquete UPM: `com.studio.interaction` (requiere el núcleo `com.studio.tools` 0.4.0 o superior y `com.unity.inputsystem`)
 - Menú: **Studio > Gameplay > Interaction System**
 - Su código de juego se incluye en las builds.
 

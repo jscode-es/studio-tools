@@ -3,12 +3,6 @@
 All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
-
-### Changed
-- Responsive layout: rows of buttons and fields wrap onto several lines, text wraps instead of being cut, and the window never needs a horizontal scroll bar.
-- In a narrow window the id column of the list hides, and the kind column too in a very narrow one.
-
 ## [0.1.0] - 2026-12-17
 
 ### Added
@@ -20,6 +14,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Item checks: missing, invalid or repeated ids, missing names and icons, and equipment that stacks.
 - Optional integrations that exist only when the other package is installed: `InventoryPickup` (Interaction System; an Interactable that puts an item in the inventory and is refused, staying in the world, when the inventory is full), `InventorySaveState` (Save System; saves the bag slot by slot and the equipment) and the commands `give`, `take`, `clear`, `items` and `bag` for the Debug Console.
 - Editor tests for the rules, the snapshots, the ids, the database, the checks and the component.
+- Responsive layout: rows of buttons and fields wrap onto several lines, text wraps instead of being cut, and the window never needs a horizontal scroll bar.
+- In a narrow window the id column of the list hides, and the kind column too in a very narrow one.
 
 ### Notes
 - The package does not depend on the UI Kit, the Interaction System, the Save System or the Debug Console. Each integration is a small assembly that compiles only when its package is present.

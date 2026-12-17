@@ -17,7 +17,7 @@ El repositorio es privado: hace falta Git y acceso a `jscode-es/studio-tools`.
 ```json
 {
   "dependencies": {
-    "com.studio.tools": "https://github.com/jscode-es/studio-tools.git?path=/Packages/com.studio.tools#com.studio.tools-v0.3.0"
+    "com.studio.tools": "https://github.com/jscode-es/studio-tools.git?path=/Packages/com.studio.tools#com.studio.tools-v0.4.0"
   }
 }
 ```
