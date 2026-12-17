@@ -1,8 +1,8 @@
 using Studio.Editor.Core;
 using UnityEditor;
-using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.UIElements;
+using PackageInfo = UnityEditor.PackageManager.PackageInfo;
 
 namespace Studio.Editor.UI
 {

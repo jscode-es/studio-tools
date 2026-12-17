@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Fixed
+- `SaveCommands` uses `#if UNITY_EDITOR || DEBUG` instead of the deprecated `DEVELOPMENT_BUILD` (warning UAC0009).
+
 ### Added
 - Screenshot of the window in the documentation viewer, declared in `Documentation~/screenshots.json`. Take it with `Studio > Help > Documentation > Capture screenshots`.
 

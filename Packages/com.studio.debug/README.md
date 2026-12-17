@@ -75,7 +75,7 @@ La consola funciona sin configurar nada. Para cambiar algo, pulsa **Create setti
 
 ### Por qué no está en producción
 
-Todo el código de la consola está dentro de `#if UNITY_EDITOR || DEVELOPMENT_BUILD`. En una build de producción el ensamblado `Studio.Runtime.Diagnostics` queda vacío, así que no hay nada que quitar a mano ni nada que ejecutar. Lo único con contenido que llega es el atributo y la clase de ajustes (unos pocos bytes), para que el código del juego compile igual en todas las builds. Detalles en la [arquitectura](../com.studio.tools/Documentation~/architecture.md) (ADR-006).
+Todo el código de la consola está dentro de `#if UNITY_EDITOR || DEBUG`. En una build de producción el ensamblado `Studio.Runtime.Diagnostics` queda vacío, así que no hay nada que quitar a mano ni nada que ejecutar. Lo único con contenido que llega es el atributo y la clase de ajustes (unos pocos bytes), para que el código del juego compile igual en todas las builds. Detalles en la [arquitectura](../com.studio.tools/Documentation~/architecture.md) (ADR-006).
 
 ### Límites de esta versión
 

@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Fixed
+- Compile error CS0104 in `StudioHelpButton`: `PackageInfo` was ambiguous between `UnityEditor.PackageInfo` and `UnityEditor.PackageManager.PackageInfo`.
+
 ### Added
 - `Studio > Help > Documentation`: a window with a list of sections on the left (one per installed package, grouped by category, with a search field) and the page on the right, with its screenshots. It reads the `README.md`, the `Documentation~/*.md` pages and the `CHANGELOG.md` of every installed `com.studio.*` package.
 - A **?** button in the corner of every Studio window that opens the documentation of its package. `StudioTheme.Apply` adds it, so a module needs no code.
