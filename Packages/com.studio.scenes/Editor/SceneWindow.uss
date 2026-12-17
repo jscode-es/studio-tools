@@ -1,0 +1,128 @@
+.sscn-tabs {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.sscn-tabs > Button {
+    margin-right: 4px;
+    margin-bottom: 2px;
+}
+
+.sscn-tab--active {
+    background-color: rgba(70, 130, 220, 0.45);
+}
+
+.sscn-row {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+}
+
+.sscn-row > * {
+    margin-right: 6px;
+    margin-bottom: 2px;
+}
+
+.sscn-grow {
+    flex-grow: 1;
+}
+
+.sscn-notice {
+    white-space: normal;
+    margin-bottom: 8px;
+    opacity: 0.85;
+}
+
+.sscn-message {
+    white-space: normal;
+    margin-top: 4px;
+    margin-bottom: 6px;
+}
+
+.sscn-section-title {
+    -unity-font-style: bold;
+    margin-top: 8px;
+    margin-bottom: 4px;
+}
+
+.sscn-item {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 3px 6px;
+    margin-bottom: 2px;
+    border-radius: 4px;
+    background-color: rgba(128, 128, 128, 0.12);
+}
+
+.sscn-item:hover {
+    background-color: rgba(128, 128, 128, 0.28);
+}
+
+.sscn-item__main {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    white-space: normal;
+}
+
+.sscn-item__side {
+    flex-shrink: 1;
+    min-width: 0;
+    margin-left: 8px;
+    opacity: 0.7;
+    white-space: normal;
+}
+
+.sscn-item > Button {
+    margin-left: 4px;
+}
+
+.sscn-error {
+    color: rgb(235, 90, 80);
+}
+
+.sscn-warning {
+    color: rgb(230, 160, 60);
+}
+
+.sscn-info {
+    opacity: 0.7;
+}
+
+.sscn-done {
+    color: rgb(90, 190, 110);
+}
+
+
+.sscn-plan {
+    white-space: normal;
+    padding: 6px;
+    margin-bottom: 6px;
+    border-radius: 4px;
+    background-color: rgba(128, 128, 128, 0.12);
+}
+
+.sscn-tag {
+    margin-left: 6px;
+    padding: 0 6px;
+    border-radius: 8px;
+    font-size: 10px;
+    background-color: rgba(70, 130, 220, 0.35);
+}
+
+.sscn-tag--warn {
+    background-color: rgba(230, 160, 60, 0.45);
+}
+
+.sscn-list-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 2px;
+}
+
+.sscn-list-row > ObjectField {
+    flex-grow: 1;
+}
