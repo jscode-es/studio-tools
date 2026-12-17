@@ -64,6 +64,7 @@ namespace Studio.Editor.Modules.LevelDesign
             {
                 Undo.RecordObject(piece, "Set blockout colour");
                 piece.SetCustomColor(color);
+                BlockoutStyler.Apply(piece);
                 EditorUtility.SetDirty(piece);
                 count++;
             }

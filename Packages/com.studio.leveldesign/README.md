@@ -14,10 +14,16 @@ Sirve para montar rápido la **versión gris del nivel** y probar escala, recorr
 
 Cada pieza (`BlockoutPiece`) genera su propia malla a partir de una **forma** y un **tamaño en metros**: caja, rampa, escalera, cilindro y pared con puerta o ventana. El pivote es el centro de la base. Como el tamaño se cambia en el componente y no con la escala del transform, la malla nunca se deforma. Si una pieza ya tiene escala, el botón **Bake scale into size** la pasa al tamaño.
 
-Abre **Studio > Level Design > Blockout Kit**. Cada preset (suelo, pared, pared con puerta, pared con ventana, columna, rampa, escalera, plataforma, cobertura, caja, zona y trigger) se muestra con una **vista previa** de su forma, dibujada en perspectiva isométrica con el color de su rol, y con sus medidas en metros. Hay dos formas de colocarlo, las dos con Undo:
+Abre **Studio > Level Design > Blockout Kit**. Hay más de 50 piezas repartidas en seis grupos: **Structure** (suelos, techo, paredes, columnas, vigas), **Openings** (paredes con puertas, portón y ventanas de varios tamaños), **Circulation** (rampas, escaleras, puente, descansillo), **Cover** (plataformas, coberturas, barreras), **Props** (cajas, mesa, banco, armario, barril, depósito) y **Volumes** (zonas y triggers).
 
-- **Clic:** la pieza aparece en el centro de la vista de escena, ajustada a la rejilla.
-- **Arrastrar y soltar:** arrastra el preset a la vista de escena. Mientras arrastras ves un **fantasma** con el contorno, el color y las medidas de la pieza, ajustado a la rejilla. La pieza se apoya en la superficie que haya bajo el ratón (suelo, plataforma...) y, si no hay nada, en el plano del suelo. Al soltar se crea dentro del objeto `Blockout`.
+- **Buscador:** escribe una o varias palabras (por ejemplo `stairs`, `wall window` o `cylinder`). Busca en el nombre, el grupo y la forma, sin distinguir mayúsculas, y exige todas las palabras.
+- **Paginación:** 12 piezas por página, con **Previous** y **Next** y el recuento de páginas y piezas.
+- **Vista previa:** cada pieza es una tarjeta con una miniatura de su forma, dibujada en isométrica y sombreada, más su nombre y sus medidas en metros.
+
+Hay dos formas de colocar una pieza, las dos con Undo:
+
+- **Clic:** aparece en el centro de la vista de escena, ajustada a la rejilla.
+- **Arrastrar y soltar:** arrastra la tarjeta a la vista de escena. Mientras arrastras ves un **fantasma** con el contorno, el color y las medidas, ajustado a la rejilla. La pieza se apoya en la superficie que haya bajo el ratón (suelo, plataforma...) y, si no hay nada, en el plano del suelo. Al soltar se crea dentro del objeto `Blockout`.
 
 ### Rejilla infinita que no se estira
 
@@ -25,11 +31,13 @@ El shader `Studio/Blockout Grid` proyecta la rejilla en **espacio mundo** desde 
 
 Los materiales (`M_BlockoutGrid` y `M_BlockoutVolume`) se crean solos la primera vez en `Assets/_Project/Art/Materials/Blockout`. La carpeta y el tamaño de celda se cambian en los ajustes.
 
-### Color por pieza
+### Color
 
-- Cada **rol** tiene su color: suelo gris claro, pared gris medio, cobertura casi blanca, **interactivo naranja**, **zona verde** y **trigger rojo** (estos dos, transparentes y sin colisión sólida).
-- Para dar a una pieza **un color propio**, actívalo en su inspector (**Use custom colour**) o selecciona piezas y elige un color de la paleta o uno libre en la ventana (**Apply to selection**). **Use role colour** la devuelve al color de su rol.
-- La paleta del equipo se edita en los ajustes. Si cambias los colores de rol, pulsa **Update colours and materials** para aplicarlos a toda la escena.
+- **Todas las piezas parten del mismo gris base** (ajustable en los ajustes del proyecto). Las zonas y los triggers usan ese mismo gris, pero transparente, y no bloquean.
+- Debajo del buscador, en **Colour**, hay una paleta de 25 colores: el primero es el gris base y el resto, la paleta del equipo (editable en los ajustes). **Al elegir uno, todas las miniaturas cambian a ese color y las piezas que coloques a partir de entonces salen con él.** Si tienes piezas seleccionadas, también las recolorea. El color elegido se recuerda por usuario y por proyecto, sin entrar en Git.
+- **Colour** (el selector libre) hace lo mismo con cualquier color. **Apply to selection** aplica el color de trabajo a la selección y **Back to base grey** vuelve a él (miniaturas, piezas nuevas y selección).
+- Las piezas en gris base **siguen** al gris base: si el equipo lo cambia en los ajustes y pulsa **Update colours and materials**, todas cambian. Las piezas con un color propio lo conservan.
+- En el inspector de una pieza puedes darle un color propio (**Use custom colour**) o quitárselo.
 - El color es una propiedad del renderer, así que no se crea un material por pieza.
 
 ### Medidas del jugador

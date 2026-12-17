@@ -11,7 +11,18 @@ namespace Studio.Editor.Modules.LevelDesign
         /// <summary>Colour a piece should have right now.</summary>
         public static Color ResolveColor(BlockoutPiece piece)
         {
-            return piece.UseCustomColor ? piece.Color : BlockoutSettings.instance.GetRoleColor(piece.Role);
+            var colour = piece.UseCustomColor ? piece.Color : BlockoutSettings.instance.GetRoleColor(piece.Role);
+            if (piece.IsVolume)
+            {
+                // Zones and triggers are see-through whatever colour they were given.
+                colour.a = BlockoutSettings.instance.VolumeOpacity;
+            }
+            else
+            {
+                colour.a = 1f;
+            }
+
+            return colour;
         }
 
         /// <summary>Applies material and colour, recording the changes so they can be undone. Returns false if nothing changed.</summary>

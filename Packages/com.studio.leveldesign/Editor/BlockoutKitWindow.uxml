@@ -8,16 +8,24 @@
 
             <ui:Foldout name="place-foldout" text="Place a piece" value="true">
                 <ui:Label name="grid-label" class="studio-card__description" />
+                <ui:VisualElement name="search-host" />
                 <ui:VisualElement name="preset-grid" class="blockout-presets" />
+                <ui:Label name="empty-label" class="studio-card__description" text="No piece matches your search." />
+                <ui:VisualElement class="blockout-pager">
+                    <ui:Button name="prev-button" text="Previous" />
+                    <ui:Label name="page-label" class="blockout-pager__label" />
+                    <ui:Button name="next-button" text="Next" />
+                </ui:VisualElement>
             </ui:Foldout>
 
             <ui:Foldout name="colour-foldout" text="Colour" value="true">
                 <ui:Label name="selection-label" class="studio-card__description" />
+                <ui:Label name="colour-label" class="studio-card__description" />
                 <ui:VisualElement name="palette" class="blockout-palette" />
                 <ui:VisualElement name="custom-colour-host" />
                 <ui:VisualElement class="blockout-row">
                     <ui:Button name="apply-colour-button" text="Apply to selection" />
-                    <ui:Button name="reset-colour-button" text="Use role colour" />
+                    <ui:Button name="reset-colour-button" text="Back to base grey" />
                 </ui:VisualElement>
             </ui:Foldout>
 

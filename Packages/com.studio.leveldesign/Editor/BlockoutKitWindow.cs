@@ -34,6 +34,14 @@ namespace Studio.Editor.Modules.LevelDesign
         private Button _resetColourButton;
         private Button _replaceButton;
         private Button _revertButton;
+        private Label _colourLabel;
+        private Label _emptyLabel;
+        private Label _pageLabel;
+        private Button _previousButton;
+        private Button _nextButton;
+        private TextField _searchField;
+        private string _query = string.Empty;
+        private int _page;
         private VisualElement _pressedItem;
         private Vector3 _pressPosition;
 
@@ -66,6 +74,12 @@ namespace Studio.Editor.Modules.LevelDesign
             _selectionLabel = root.Q<Label>("selection-label");
             _replaceResult = root.Q<Label>("replace-result");
             _metricsLabel = root.Q<Label>("metrics-label");
+            _colourLabel = root.Q<Label>("colour-label");
+            _emptyLabel = root.Q<Label>("empty-label");
+            _pageLabel = root.Q<Label>("page-label");
+            _previousButton = root.Q<Button>("prev-button");
+            _nextButton = root.Q<Button>("next-button");
+            var searchHost = root.Q<VisualElement>("search-host");
             var colourHost = root.Q<VisualElement>("custom-colour-host");
             var artHost = root.Q<VisualElement>("art-host");
             var fitHost = root.Q<VisualElement>("fit-host");
@@ -83,7 +97,8 @@ namespace Studio.Editor.Modules.LevelDesign
 
             if (_messages == null || _presetGrid == null || _palette == null || _gridLabel == null || _selectionLabel == null
                 || _replaceResult == null || _metricsLabel == null || colourHost == null || artHost == null
-                || fitHost == null || _alignToggle == null || _applyColourButton == null || _resetColourButton == null
+                || fitHost == null || searchHost == null || _colourLabel == null || _emptyLabel == null || _pageLabel == null
+                || _previousButton == null || _nextButton == null || _alignToggle == null || _applyColourButton == null || _resetColourButton == null
                 || _replaceButton == null || _revertButton == null || selectAll == null || show == null || hide == null
                 || restyle == null || reference == null || settings == null)
             {
@@ -94,19 +109,30 @@ namespace Studio.Editor.Modules.LevelDesign
                 return;
             }
 
-            BuildPresets();
-            BuildPalette();
+            _searchField = new TextField("Search") { tooltip = "Filter by name, group or shape, for example 'stairs', 'cover' or 'cylinder'." };
+            _searchField.RegisterValueChangedCallback(evt =>
+            {
+                _query = evt.newValue;
+                _page = 0;
+                RenderPresets();
+            });
+            searchHost.Add(_searchField);
+            _previousButton.clicked += () => GoToPage(_page - 1);
+            _nextButton.clicked += () => GoToPage(_page + 1);
 
             // These editor fields are created in code so the UXML does not depend on their namespaces.
-            _customColourField = new ColorField("Custom colour") { value = new Color(0.25f, 0.5f, 0.95f, 1f) };
+            _customColourField = new ColorField("Colour") { value = BlockoutColorState.Current, showAlpha = false };
+            _customColourField.RegisterValueChangedCallback(evt => BlockoutColorState.Set(evt.newValue));
             colourHost.Add(_customColourField);
             _artField = new ObjectField("Art prefab") { objectType = typeof(GameObject), allowSceneObjects = false };
             artHost.Add(_artField);
             _fitField = new EnumField("Fit", BlockoutFitMode.FitUniform);
             fitHost.Add(_fitField);
 
-            _applyColourButton.clicked += () => ApplyColour(_customColourField.value);
+            _applyColourButton.clicked += () => ApplyColour(BlockoutColorState.Current);
             _resetColourButton.clicked += ResetColour;
+            BlockoutColorState.Changed += OnColourChanged;
+            rootVisualElement.RegisterCallback<DetachFromPanelEvent>(_ => BlockoutColorState.Changed -= OnColourChanged);
             _replaceButton.clicked += ReplaceSelected;
             _revertButton.clicked += RevertSelected;
             selectAll.clicked += () => Report($"Selected {BlockoutSceneTools.SelectAll()} pieces.");
@@ -116,6 +142,8 @@ namespace Studio.Editor.Modules.LevelDesign
             reference.clicked += AddReference;
             settings.clicked += () => SettingsService.OpenProjectSettings(StudioPaths.SettingsPagePath);
 
+            RenderPresets();
+            BuildPalette();
             Refresh();
         }
 
@@ -132,23 +160,51 @@ namespace Studio.Editor.Modules.LevelDesign
             // Settings may have changed in Project Settings.
             if (_messages != null)
             {
-                BuildPalette();
-                foreach (var preview in _presetGrid.Query<BlockoutPreviewElement>().ToList())
-                {
-                    preview.RefreshColour();
-                }
-
-                Refresh();
+                OnColourChanged();
             }
         }
 
-        private void BuildPresets()
+        private void RenderPresets()
         {
+            var matches = BlockoutPresetPager.Filter(BlockoutPresets.All, _query);
+            _page = BlockoutPresetPager.ClampPage(_page, matches.Count);
+            var pageCount = BlockoutPresetPager.PageCount(matches.Count);
+
             _presetGrid.Clear();
-            foreach (var preset in BlockoutPresets.All)
+            foreach (var preset in BlockoutPresetPager.Page(matches, _page))
             {
                 _presetGrid.Add(CreatePresetItem(preset));
             }
+
+            _emptyLabel.style.display = matches.Count == 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            _pageLabel.text = matches.Count == 0
+                ? "0 pieces"
+                : $"Page {_page + 1} of {pageCount}  ({matches.Count} piece{(matches.Count == 1 ? string.Empty : "s")})";
+            _previousButton.SetEnabled(_page > 0);
+            _nextButton.SetEnabled(_page < pageCount - 1);
+        }
+
+        private void GoToPage(int page)
+        {
+            _page = page;
+            RenderPresets();
+        }
+
+        private void OnColourChanged()
+        {
+            if (_messages == null)
+            {
+                return;
+            }
+
+            _customColourField.SetValueWithoutNotify(BlockoutColorState.Current);
+            BuildPalette();
+            foreach (var preview in _presetGrid.Query<BlockoutPreviewElement>().ToList())
+            {
+                preview.RefreshColour();
+            }
+
+            Refresh();
         }
 
         // A preset is a card with a thumbnail. A click places it at the centre of the scene view; dragging it into the
@@ -216,12 +272,30 @@ namespace Studio.Editor.Modules.LevelDesign
         private void BuildPalette()
         {
             _palette.Clear();
-            foreach (var entry in BlockoutSettings.instance.Palette)
+
+            // The first swatch is the base grey of the project; the rest is the team palette.
+            var settings = BlockoutSettings.instance;
+            _palette.Add(CreateSwatch("Base grey", settings.BaseColor));
+            foreach (var entry in settings.Palette)
             {
-                var colour = entry.Color;
-                var swatch = new Button(() => ApplyColour(colour)) { tooltip = entry.Name };
-                BlockoutSwatch.Style(swatch, colour);
-                _palette.Add(swatch);
+                _palette.Add(CreateSwatch(entry.Name, entry.Color));
+            }
+        }
+
+        private Button CreateSwatch(string name, Color colour)
+        {
+            var swatch = new Button(() => PickColour(colour)) { tooltip = name };
+            BlockoutSwatch.Style(swatch, colour, BlockoutColorState.IsCurrent(colour));
+            return swatch;
+        }
+
+        // Picking a colour makes it the working colour (thumbnails and new pieces) and recolours the selection.
+        private void PickColour(Color colour)
+        {
+            BlockoutColorState.Set(colour);
+            if (SelectedPieces().Count > 0)
+            {
+                ApplyColour(colour);
             }
         }
 
@@ -232,10 +306,12 @@ namespace Studio.Editor.Modules.LevelDesign
 
             var pieces = SelectedPieces();
             _selectionLabel.text = pieces.Count == 0
-                ? "Select one or more blockout pieces to change their colour."
-                : $"{pieces.Count} piece{(pieces.Count == 1 ? string.Empty : "s")} selected. Pick a colour:";
+                ? "No piece selected. A colour you pick applies to every thumbnail and to the pieces you place next."
+                : $"{pieces.Count} piece{(pieces.Count == 1 ? string.Empty : "s")} selected: a colour you pick also recolours them.";
+            _colourLabel.text = BlockoutColorState.IsBase(BlockoutColorState.Current)
+                ? "Working colour: base grey."
+                : "Working colour: new pieces come out in this colour.";
             _applyColourButton.SetEnabled(pieces.Count > 0);
-            _resetColourButton.SetEnabled(pieces.Count > 0);
             _replaceButton.SetEnabled(pieces.Count > 0);
             _revertButton.SetEnabled(SelectedLinks().Count > 0);
 
@@ -268,16 +344,22 @@ namespace Studio.Editor.Modules.LevelDesign
             Report($"Placed '{preset.Name}'.");
         }
 
+        // The base grey is followed by the pieces, not stored on them, so picking it resets their own colour.
         private void ApplyColour(Color colour)
         {
-            var count = BlockoutSceneTools.SetCustomColor(SelectedPieces(), colour);
+            var pieces = SelectedPieces();
+            var count = BlockoutColorState.IsBase(colour)
+                ? BlockoutSceneTools.ResetColor(pieces)
+                : BlockoutSceneTools.SetCustomColor(pieces, colour);
             Report(count == 0 ? "Select a blockout piece first." : $"Coloured {count} piece{(count == 1 ? string.Empty : "s")}.", count == 0);
         }
 
+        // Back to the base grey for the thumbnails, the next pieces and any selected piece.
         private void ResetColour()
         {
+            BlockoutColorState.Reset();
             var count = BlockoutSceneTools.ResetColor(SelectedPieces());
-            Report(count == 0 ? "Select a blockout piece first." : $"{count} piece{(count == 1 ? " uses" : "s use")} the colour of its role again.", count == 0);
+            Report(count == 0 ? "The working colour is the base grey again." : $"{count} piece{(count == 1 ? " is" : "s are")} back to the base grey.");
         }
 
         private void ReplaceSelected()

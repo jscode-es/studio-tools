@@ -38,6 +38,14 @@ namespace Studio.Editor.Modules.LevelDesign
             piece.SetSteps(preset.Steps);
             piece.SetOpening(preset.OpeningWidth, preset.OpeningHeight, preset.OpeningSill);
             piece.Configure(preset.Shape, preset.Size);
+
+            // New pieces come out in the working colour; the base grey is followed, not stored.
+            var working = BlockoutColorState.Current;
+            if (!BlockoutColorState.IsBase(working))
+            {
+                piece.SetCustomColor(working);
+            }
+
             BlockoutStyler.Apply(piece);
 
             Selection.activeGameObject = gameObject;

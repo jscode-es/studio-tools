@@ -10,7 +10,7 @@ namespace Studio.Runtime.LevelDesign
         WallWithOpening
     }
 
-    /// <summary>What a piece is for. The role picks the default colour; it carries no behaviour of its own.</summary>
+    /// <summary>What a piece is for. The role decides whether a piece blocks (solid) or is a see-through volume; every role shares the base colour.</summary>
     public enum BlockoutRole
     {
         /// <summary>Floors and ceilings.</summary>
@@ -22,13 +22,13 @@ namespace Studio.Runtime.LevelDesign
         /// <summary>Cover, steps and platforms the player interacts with by size.</summary>
         Cover,
 
-        /// <summary>Things the player can use, move or climb. Orange.</summary>
+        /// <summary>Things the player can use, move or climb.</summary>
         Interactive,
 
-        /// <summary>A volume that marks an area. Green and see-through; it does not block.</summary>
+        /// <summary>A volume that marks an area. See-through; it does not block.</summary>
         Zone,
 
-        /// <summary>A volume that triggers something. Red and see-through; it does not block.</summary>
+        /// <summary>A volume that triggers something. See-through; it does not block.</summary>
         Trigger,
 
         /// <summary>No particular purpose. Neutral grey.</summary>

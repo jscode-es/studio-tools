@@ -6,8 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [Unreleased]
 
 ### Added
+- Search and paging in the Blockout Kit window: 12 pieces per page, with a search box that matches name, group and shape (every word must match, case is ignored).
+- The catalogue grows from 12 to 52 pieces in six groups: Structure, Openings, Circulation, Cover, Props and Volumes (wall variants, doors, windows, ramps, stairs, bridge, cover, crates, table, barrel, zones and triggers). Every preset passes the default player measures.
+- A wider palette: 24 colours (greys, warm, green, cool and violet) plus the base grey as the first swatch. A palette saved by an earlier version is replaced once.
+- A working colour: picking a colour recolours every thumbnail, is used by the pieces placed next and recolours the selected pieces. It is remembered per user and project (editor preferences), not in the shared settings.
 - Thumbnails in the Blockout Kit window: every preset shows its shape drawn at an angle, shaded and in the colour of its role, with its size in metres. The thumbnails are drawn with UI Toolkit (`Painter2D`), so they need no render pipeline and follow the colours of the project settings.
 - Drag and drop from the window into the scene view. While dragging, a ghost of the piece (translucent mesh, outline and label) shows where it will land, snapped to the grid. The piece stands on the surface under the mouse, or on the ground plane when there is none, and dropping creates it with Undo. A click still places it at the centre of the scene view.
+
+### Changed
+- Every piece now starts with the same base grey instead of one colour per role. The six role colours in the project settings are replaced by a single base colour and an opacity for zones and triggers (which stay see-through). Pieces without a colour of their own follow the base colour.
+- Picking a swatch also recolours the selection (before, the palette only changed the selection).
 
 ### Fixed
 - Compiler warnings: `BlockoutPiece` no longer hides `Object.DestroyObject`, and finding pieces uses the `FindObjectsByType` overload without a sort mode.

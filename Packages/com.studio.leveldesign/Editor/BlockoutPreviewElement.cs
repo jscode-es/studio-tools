@@ -10,6 +10,9 @@ namespace Studio.Editor.Modules.LevelDesign
     {
         private const float Margin = 6f;
 
+        private static readonly Dictionary<BlockoutPreset, IReadOnlyList<BlockoutPreviewTriangle>> s_cache =
+            new Dictionary<BlockoutPreset, IReadOnlyList<BlockoutPreviewTriangle>>();
+
         private readonly BlockoutPreset _preset;
         private readonly IReadOnlyList<BlockoutPreviewTriangle> _triangles;
         private Color _colour;
@@ -17,7 +20,11 @@ namespace Studio.Editor.Modules.LevelDesign
         public BlockoutPreviewElement(BlockoutPreset preset)
         {
             _preset = preset;
-            _triangles = BlockoutPreviewProjector.Project(BlockoutMeshBuilder.Build(preset.ToParameters()));
+            if (!s_cache.TryGetValue(preset, out _triangles))
+            {
+                _triangles = BlockoutPreviewProjector.Project(BlockoutMeshBuilder.Build(preset.ToParameters()));
+                s_cache[preset] = _triangles;
+            }
 
             style.height = 64;
             style.flexShrink = 0;
@@ -26,10 +33,10 @@ namespace Studio.Editor.Modules.LevelDesign
             RefreshColour();
         }
 
-        /// <summary>Takes the current colour of the preset's role from the project settings.</summary>
+        /// <summary>Takes the working colour of the kit, so every thumbnail shows the colour new pieces will have.</summary>
         public void RefreshColour()
         {
-            _colour = BlockoutSettings.instance.GetRoleColor(_preset.Role);
+            _colour = BlockoutColorState.Current;
             MarkDirtyRepaint();
         }
 
@@ -43,7 +50,8 @@ namespace Studio.Editor.Modules.LevelDesign
             }
 
             var painter = context.painter2D;
-            var alpha = _colour.a < 1f ? 0.6f : 1f;
+            var isVolume = _preset.Role == BlockoutRole.Zone || _preset.Role == BlockoutRole.Trigger;
+            var alpha = isVolume ? 0.6f : 1f;
             painter.lineWidth = 1f;
             foreach (var triangle in _triangles)
             {

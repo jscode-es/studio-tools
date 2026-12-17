@@ -93,7 +93,7 @@ namespace Studio.Editor.Modules.LevelDesign
         private static void DrawGhost(SceneView sceneView, BlockoutPreset preset)
         {
             var matrix = Matrix4x4.TRS(s_position, Quaternion.identity, Vector3.one);
-            var colour = BlockoutSettings.instance.GetRoleColor(preset.Role);
+            var colour = BlockoutColorState.Current;
             var ghostColour = new Color(colour.r, colour.g, colour.b, 0.45f);
 
             // The translucent mesh is a bonus; the outline and label below are always drawn.
