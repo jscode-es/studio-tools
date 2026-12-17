@@ -1,0 +1,25 @@
+{
+    "name": "Studio.Runtime.AnimationTools.Sound",
+    "rootNamespace": "Studio.Runtime.AnimationTools",
+    "references": [
+        "Studio.Runtime.AnimationTools",
+        "Studio.Runtime.Sound"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "STUDIO_SOUND"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.studio.sound",
+            "expression": "0.1.0",
+            "define": "STUDIO_SOUND"
+        }
+    ],
+    "noEngineReferences": false
+}

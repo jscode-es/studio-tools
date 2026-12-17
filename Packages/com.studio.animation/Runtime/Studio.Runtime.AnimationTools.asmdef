@@ -1,0 +1,14 @@
+{
+    "name": "Studio.Runtime.AnimationTools",
+    "rootNamespace": "Studio.Runtime.AnimationTools",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
