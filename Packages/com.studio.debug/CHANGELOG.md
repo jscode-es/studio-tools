@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Fixed
+- The console code is now compiled with `#if UNITY_EDITOR || DEBUG` instead of `DEVELOPMENT_BUILD`, which Unity deprecated (warning UAC0009). The behaviour is the same: editor and development builds only.
+
 ### Added
 - Screenshot of the window in the documentation viewer, declared in `Documentation~/screenshots.json`. Take it with `Studio > Help > Documentation > Capture screenshots`.
 

@@ -57,7 +57,7 @@ Como el descubrimiento recorre todos los assemblies cargados, un módulo puede v
 **Decisión.** Un módulo con parte Runtime separa su código en ensamblados distintos según lo que debe llegar al jugador:
 
 - Un ensamblado mínimo y **siempre compilado** con lo que el código del juego necesita referenciar (por ejemplo el atributo `[StudioCommand]`) y con los datos serializados (por ejemplo el ScriptableObject de ajustes). Sin lógica.
-- El ensamblado con la lógica y la UI, con todo su código dentro de `#if UNITY_EDITOR || DEVELOPMENT_BUILD`. En una build de producción queda vacío, así que no hay consola en el juego final. No se usa `defineConstraints` porque la documentación de Unity solo describe restricciones que se suman (todas deben cumplirse) y la negación con `!`; no hay forma documentada de expresar "Editor o build de desarrollo".
+- El ensamblado con la lógica y la UI, con todo su código dentro de `#if UNITY_EDITOR || DEBUG`. En una build de producción queda vacío, así que no hay consola en el juego final. No se usa `defineConstraints` porque la documentación de Unity solo describe restricciones que se suman (todas deben cumplirse) y la negación con `!`; no hay forma documentada de expresar "Editor o build de desarrollo".
 - El ensamblado de Editor, que lo usa todo.
 
 **Por qué.** Quitar la herramienta de las builds de producción no puede depender de que alguien acuerde envolver su código en `#if`. Con el código bajo `#if`, el código del juego que usa el atributo compila igual en todas las builds y la consola simplemente no está. Los ajustes viven en el ensamblado siempre compilado para que el asset de `Resources` nunca tenga un script perdido en producción. Cada archivo del ensamblado de lógica debe llevar su `#if`.
