@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [Unreleased]
 
 ### Added
+- The **Behaviour Tree Runner** Inspector shows what is wrong with the component above its fields, using `StudioInspector` from the core. Needs `com.studio.tools` 0.7.0.
 - Sensors: **Hear Noise** (with `NoiseEmitter`, `NoiseBus` and a bounded `NoiseLog`; each noise is heard once, hearing and wall muffling are adjustable), **Can See Target** and **Remember Target** (last known position that is forgotten after a while).
 - Utility nodes: **Timeout**, **Retry**, **Chance**, **Compare Number** and **Random Selector**.
 - Plain C# helpers (`SightMath`, `TargetMemory`, `BtUtilityMath`) with tests.
