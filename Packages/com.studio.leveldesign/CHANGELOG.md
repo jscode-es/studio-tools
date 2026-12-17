@@ -3,6 +3,15 @@
 All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Prefab Painter: **Along a path**. Places the palette's prefabs at a fixed distance along a path, with side offset, random side shift, follow-the-path rotation, extra turn, drop onto surface and an optional closed loop. One Undo step.
+- A path can be made of child objects (works everywhere) or a spline when the Splines package is installed (optional, enabled with a version define).
+- **Create a path** button and `GameObject/Studio/Level Design/Create Path` menu item.
+- Scene preview of the selected path and the spots where prefabs will go, while the window is open.
+- Pure `PathSampler` and `PathPlacementMath` with tests.
+
 ## [0.2.2] - 2026-12-17
 
 ### Added

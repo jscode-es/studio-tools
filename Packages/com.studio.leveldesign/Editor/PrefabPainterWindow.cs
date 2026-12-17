@@ -22,6 +22,10 @@ namespace Studio.Editor.Modules.LevelDesign
         private VisualElement _paletteHost;
         private VisualElement _containerHost;
         private VisualElement _brushHost;
+        private VisualElement _pathHost;
+        private Label _pathHint;
+        private Button _pathPlaceButton;
+        private Button _pathCreateButton;
         private VisualElement _searchHost;
         private VisualElement _prefabGrid;
         private Label _modeHint;
@@ -69,6 +73,10 @@ namespace Studio.Editor.Modules.LevelDesign
             _paletteHost = root.Q<VisualElement>("palette-host");
             _containerHost = root.Q<VisualElement>("container-host");
             _brushHost = root.Q<VisualElement>("brush-host");
+            _pathHost = root.Q<VisualElement>("path-host");
+            _pathHint = root.Q<Label>("path-hint");
+            _pathPlaceButton = root.Q<Button>("path-place-button");
+            _pathCreateButton = root.Q<Button>("path-create-button");
             _searchHost = root.Q<VisualElement>("search-host");
             _prefabGrid = root.Q<VisualElement>("prefab-grid");
             _modeHint = root.Q<Label>("mode-hint");
@@ -88,7 +96,8 @@ namespace Studio.Editor.Modules.LevelDesign
             if (_messages == null || _paletteHost == null || _containerHost == null || _brushHost == null || _searchHost == null
                 || _prefabGrid == null || _modeHint == null || _prefabsHint == null || _emptyLabel == null || _pageLabel == null
                 || _previousButton == null || _nextButton == null || _modeOff == null || _modeBrush == null || _modePlace == null
-                || _selectPaletteButton == null || _addSelectionButton == null || newPaletteButton == null || prefabsFoldout == null)
+                || _selectPaletteButton == null || _addSelectionButton == null || newPaletteButton == null || prefabsFoldout == null
+                || _pathHost == null || _pathHint == null || _pathPlaceButton == null || _pathCreateButton == null)
             {
                 // Happens when the UXML and the code are out of sync, for example while scripts are recompiling.
                 _messages = null;
@@ -122,6 +131,18 @@ namespace Studio.Editor.Modules.LevelDesign
                     EditorGUIUtility.PingObject(PrefabPainterState.Palette);
                 }
             };
+            _pathHint.text = PrefabPathSource.HasExtraReaders
+                ? "Select an object with a spline, or an object whose child objects are the points, and press Place. The blue line and circles show where the prefabs will go."
+                : "Select an object whose child objects are the points of the path (at least two) and press Place. Install the Splines package to use a spline as well.";
+            _pathPlaceButton.clicked += PlaceAlongPath;
+            _pathCreateButton.clicked += () =>
+            {
+                PrefabPathFactory.Create();
+                Report("Created a path with three points. Move them, add more child objects, then press Place.");
+            };
+            PrefabPathGizmos.Enabled = true;
+            SceneView.RepaintAll();
+
             _modeOff.clicked += () => SetMode(PrefabPainterMode.Off);
             _modeBrush.clicked += () => SetMode(PrefabPainterMode.Brush);
             _modePlace.clicked += () => SetMode(PrefabPainterMode.Place);
@@ -147,6 +168,8 @@ namespace Studio.Editor.Modules.LevelDesign
         {
             // Closing the window must not leave the scene view capturing clicks.
             PrefabPainterState.SetMode(PrefabPainterMode.Off);
+            PrefabPathGizmos.Enabled = false;
+            SceneView.RepaintAll();
         }
 
         private void OnProjectChange()
@@ -182,10 +205,12 @@ namespace Studio.Editor.Modules.LevelDesign
             _boundPalette = palette;
             _paletteField.SetValueWithoutNotify(palette);
             _selectPaletteButton.SetEnabled(palette != null);
+            _pathPlaceButton.SetEnabled(palette != null);
             _addSelectionButton.SetEnabled(palette != null);
 
             _containerHost.Clear();
             _brushHost.Clear();
+            _pathHost.Clear();
             _serialized = null;
             if (palette != null)
             {
@@ -201,13 +226,27 @@ namespace Studio.Editor.Modules.LevelDesign
                 _brushHost.Add(Field("_alignToNormal", "Align to surface"));
                 _brushHost.Add(Field("_verticalOffset", "Vertical offset (m)"));
                 _brushHost.Add(Field("_snapToGrid", "Snap to grid (Place)"));
+                _pathHost.Add(Field("_pathSpacing", "Spacing (m)"));
+                _pathHost.Add(Field("_pathSideOffset", "Side offset (m)"));
+                _pathHost.Add(Field("_pathJitter", "Random side shift (m)"));
+                _pathHost.Add(Field("_pathAlign", "Follow the path"));
+                _pathHost.Add(Field("_pathYaw", "Extra turn (degrees)"));
+                _pathHost.Add(Field("_pathSnapToSurface", "Drop onto surface"));
+                _pathHost.Add(Field("_pathClosed", "Close the loop (child points)"));
                 _containerHost.Bind(_serialized);
                 _brushHost.Bind(_serialized);
+                _pathHost.Bind(_serialized);
             }
 
             _page = 0;
             UpdateModeButtons();
             RenderPrefabs();
+        }
+
+        private void PlaceAlongPath()
+        {
+            var result = PrefabPathPlacer.Place(PrefabPainterState.Palette, Selection.activeGameObject);
+            Report(result.Message, !result.Success);
         }
 
         private PropertyField Field(string propertyName, string label)

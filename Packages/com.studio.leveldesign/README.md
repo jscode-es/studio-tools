@@ -86,6 +86,26 @@ Cada trazo (o colocación, o borrado) es **un solo paso de Undo** (Ctrl+Z). Mien
 - **Align to surface:** 0 los deja verticales (árboles), 1 los pone perpendiculares a la superficie (musgo, hierba en una pared).
 - **Vertical offset:** mueve el prefab a lo largo de la normal; negativo, lo hunde (rocas).
 
+### A lo largo de un camino
+
+Para vallas, muros, farolas, árboles junto a una carretera o piedras en un río, abre **Along a path** en la ventana. Sirve con la paleta que ya tengas: los prefabs, sus pesos, la escala y el contenedor son los mismos.
+
+1. **Crea el camino.** Con **Create a path** (o `GameObject > Studio > Level Design > Create Path`) se crea un objeto `Path` con tres hijos. Cada hijo es un punto: muévelos, añade más hijos o cámbialos de orden. Con el paquete **Splines** instalado también vale un objeto con `SplineContainer` (se usa su primera spline).
+2. **Selecciónalo.** Mientras la ventana está abierta, una línea azul marca el camino y unos círculos muestran dónde caerá cada prefab.
+3. **Pulsa Place along the selected path.** Todo es un solo paso de Undo.
+
+| Regla | Qué hace |
+|---|---|
+| Spacing | Distancia en metros entre un prefab y el siguiente, medida a lo largo del camino. |
+| Side offset | Lo mueve a la derecha del camino (negativo, a la izquierda). |
+| Random side shift | Desvío aleatorio a cada lado, hasta ese valor. |
+| Follow the path | Gira cada prefab para que su eje Z siga el camino. |
+| Extra turn | Giro añadido, para prefabs que son largos en otro eje (90 si lo son en X). |
+| Drop onto surface | Baja cada prefab hasta la superficie que tiene debajo. Sin superficie, cae al suelo (y = 0). |
+| Close the loop | Une el último punto con el primero (solo en caminos de hijos; una spline cerrada ya viene cerrada). |
+
+Si el camino tiene curvas, los prefabs se reparten por **distancia real**, no por punto: las curvas no los amontonan.
+
 ### Orden en la escena
 
 Lo pintado va a un **contenedor** por capa, con la ruta que definas en la paleta (por ejemplo `Env/Rocks`); se crea solo, con Undo. Borrar con Shift solo afecta a los prefabs de ese contenedor, nunca al resto de la escena, y el pincel no se apoya en lo que ya pintó.
@@ -94,4 +114,6 @@ Lo pintado va a un **contenedor** por capa, con la ruta que definas en la paleta
 
 - Se pinta sobre colliders, sobre mallas sin collider (con la misma precisión que el resto de herramientas del editor) y, si no hay nada, sobre el plano del suelo (y = 0). No hay máscaras por pendiente ni por altura.
 - Existe un `Scatter Brush` más completo en `F:\game\packages\level_design` (con máscaras, pinceles predefinidos y favoritos). Este módulo es independiente y no lo sustituye ni lo modifica.
-- Los ajustes del pincel se guardan en la paleta: cambiarlos modifica el asset compartido.
+- Los ajustes del pincel y del camino se guardan en la paleta: cambiarlos modifica el asset compartido.
+- A lo largo de un camino se usa solo la primera spline del contenedor, y cada pulsación coloca un juego completo de prefabs: para repetir encima, deshaz primero.
+- El paquete Splines es opcional: sin él el camino se hace con objetos hijos.

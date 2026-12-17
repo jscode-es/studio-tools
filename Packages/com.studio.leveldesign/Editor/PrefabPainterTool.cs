@@ -309,7 +309,7 @@ namespace Studio.Editor.Modules.LevelDesign
 
         // ---- Shared ----
 
-        private static void Spawn(GameObject prefab, Transform parent, Vector3 position, Quaternion rotation, float scale)
+        internal static void Spawn(GameObject prefab, Transform parent, Vector3 position, Quaternion rotation, float scale)
         {
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent);
             Undo.RegisterCreatedObjectUndo(instance, UndoName);
