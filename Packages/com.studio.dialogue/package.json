@@ -1,0 +1,20 @@
+{
+  "name": "com.studio.dialogue",
+  "version": "0.1.0",
+  "displayName": "Studio Dialogue and Quests",
+  "description": "Studio module for Gameplay: conversations with branches and a quest log for every game. Dialogues and quests are assets; conditions and actions connect them to items, quests and flags. A runner, an on-screen dialogue view and a quest tracker work without code, and a validator finds dead links and unknown ids. Inventory, Localization, Save System, Interaction System and Debug Console integrations are optional.",
+  "unity": "6000.0",
+  "documentationUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.dialogue/README.md",
+  "changelogUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.dialogue/CHANGELOG.md",
+  "keywords": [
+    "studio",
+    "dialogue",
+    "quests",
+    "conversation",
+    "gameplay"
+  ],
+  "author": {
+    "name": "JSCode",
+    "url": "https://github.com/jscode-es"
+  }
+}
