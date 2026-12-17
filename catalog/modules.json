@@ -5,7 +5,7 @@
         {
             "packageName": "com.studio.project",
             "displayName": "Project Setup",
-            "description": "Creates and validates the studio's standard folder structure.",
+            "description": "Creates and validates the studio's standard folder structure, and adds a Workspace to jump between scenes and mark the Hierarchy.",
             "category": "Project",
             "version": "0.1.2",
             "minCoreVersion": "0.4.0"
@@ -13,7 +13,7 @@
         {
             "packageName": "com.studio.assets",
             "displayName": "Asset Validator",
-            "description": "Finds naming, import-setting and reference problems before they reach a build.",
+            "description": "Finds naming, import-setting and reference problems before they reach a build, and shows where assets are used, which are unused and which are duplicated.",
             "category": "Assets",
             "version": "0.2.3",
             "minCoreVersion": "0.4.0"

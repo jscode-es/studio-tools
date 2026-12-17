@@ -1,0 +1,25 @@
+{
+    "name": "Studio.Editor.Modules.Workspace",
+    "rootNamespace": "Studio.Editor.Modules.Workspace",
+    "references": [
+        "Studio.Editor.Core",
+        "Studio.Editor.UI"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "Unity",
+            "expression": "6000.5.0",
+            "define": "STUDIO_HIERARCHY_ENTITYID"
+        }
+    ],
+    "noEngineReferences": false
+}
