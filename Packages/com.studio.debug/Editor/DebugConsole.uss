@@ -1,0 +1,45 @@
+.debug-console-status {
+    margin-bottom: 8px;
+    padding: 6px 8px;
+    border-left-width: 4px;
+    border-radius: 3px;
+    border-color: rgb(70, 160, 90);
+}
+
+.debug-console-status__title {
+    -unity-font-style: bold;
+}
+
+.debug-console-status__text {
+    white-space: normal;
+}
+
+.debug-console-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.debug-console-grow {
+    flex-grow: 1;
+}
+
+.debug-console-command {
+    padding: 3px 4px;
+    border-bottom-width: 1px;
+    border-color: var(--unity-colors-default-border);
+}
+
+.debug-console-command__usage {
+    -unity-font-style: bold;
+}
+
+.debug-console-command__text {
+    white-space: normal;
+}
+
+.debug-console-command__source {
+    white-space: normal;
+    color: rgb(140, 140, 140);
+    font-size: 10px;
+}

@@ -2,7 +2,7 @@
 
 ## Principios
 
-- **Editor y Runtime separados.** Todo el código actual es Editor (`includePlatforms: ["Editor"]`) y no entra en las compilaciones. `Runtime/` se creará solo cuando una funcionalidad lo requiera.
+- **Editor y Runtime separados.** El núcleo y casi todos los módulos son solo Editor (`includePlatforms: ["Editor"]`) y no entran en las compilaciones. El código Runtime existe solo cuando una funcionalidad lo requiere (hoy, la Debug Console) y sigue el ADR-006.
 - **Un assembly por responsabilidad.** `Core`, `UI` y cada módulo tienen su propio `.asmdef`. La dependencia va siempre hacia el núcleo: `Modules → UI → Core`. Los módulos no se referencian entre sí.
 - **`autoReferenced: false`.** Ningún assembly de Studio entra en el `Assembly-CSharp-Editor` del juego; el código del juego debe referenciarlos de forma explícita si los necesita.
 - **Namespace raíz `Studio`.** `Studio.Editor.Core`, `Studio.Editor.UI`, `Studio.Editor.Modules.<Nombre>`.
@@ -51,3 +51,15 @@ Como el descubrimiento recorre todos los assemblies cargados, un módulo puede v
 **Por qué.** Un paquete UPM no puede declarar dependencias de Git, y no queremos que el Asset Validator dependa del Build Manager ni al revés. Con la interfaz en el núcleo, `com.studio.assets` aporta su comprobación sin conocer el Build Manager, y el Build Manager ejecuta lo que haya instalado sin conocer ningún módulo. Si el Asset Validator no está instalado, simplemente no hay comprobación.
 
 **Consecuencias.** Una comprobación se ejecuta en el hilo principal mientras se prepara la build, así que debe ser rápida y avisar del progreso. Compatibilidad: los módulos que aportan comprobaciones requieren el núcleo 0.3.0 o superior (`minCoreVersion` del catálogo).
+
+### ADR-006: código Runtime solo en el Editor y en builds de desarrollo
+
+**Decisión.** Un módulo con parte Runtime separa su código en ensamblados distintos según lo que debe llegar al jugador:
+
+- Un ensamblado mínimo y **siempre compilado** con lo que el código del juego necesita referenciar (por ejemplo el atributo `[StudioCommand]`) y con los datos serializados (por ejemplo el ScriptableObject de ajustes). Sin lógica.
+- El ensamblado con la lógica y la UI, con todo su código dentro de `#if UNITY_EDITOR || DEVELOPMENT_BUILD`. En una build de producción queda vacío, así que no hay consola en el juego final. No se usa `defineConstraints` porque la documentación de Unity solo describe restricciones que se suman (todas deben cumplirse) y la negación con `!`; no hay forma documentada de expresar "Editor o build de desarrollo".
+- El ensamblado de Editor, que lo usa todo.
+
+**Por qué.** Quitar la herramienta de las builds de producción no puede depender de que alguien acuerde envolver su código en `#if`. Con el código bajo `#if`, el código del juego que usa el atributo compila igual en todas las builds y la consola simplemente no está. Los ajustes viven en el ensamblado siempre compilado para que el asset de `Resources` nunca tenga un script perdido en producción. Cada archivo del ensamblado de lógica debe llevar su `#if`.
+
+**Consecuencias.** El código del juego solo debe referenciar el ensamblado de atributos, nunca el que lleva la lógica (por eso este último no se referencia automáticamente). El Runtime de Studio no depende del núcleo `com.studio.tools`. Las herramientas en pantalla se dibujan con IMGUI cuando deben funcionar con cualquier Input System y cualquier pipeline sin dependencias extra.

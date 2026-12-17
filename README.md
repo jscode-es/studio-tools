@@ -8,6 +8,7 @@ Monorepo de las herramientas de Unity del estudio. Cada paquete vive en `Package
 | [`com.studio.project`](Packages/com.studio.project/README.md) | Project Setup: crea y valida la estructura de carpetas estándar. Se instala desde el Module Manager. |
 | [`com.studio.assets`](Packages/com.studio.assets/README.md) | Asset Validator: detecta problemas de nombres, importación y referencias rotas. Se instala desde el Module Manager. |
 | [`com.studio.build`](Packages/com.studio.build/README.md) | Build Manager: perfiles de build, numeración automática e informe. Se instala desde el Module Manager. |
+| [`com.studio.debug`](Packages/com.studio.debug/README.md) | Debug Console: consola dentro del juego con logs, FPS, memoria y comandos. Solo en el Editor y en builds de desarrollo. Se instala desde el Module Manager. |
 | `com.studio.<módulo>` | Otros módulos (level design, optimización...). Se instalan desde el Module Manager. |
 
 `catalog/modules.json` es el catálogo de módulos disponibles, que lee el Module Manager.

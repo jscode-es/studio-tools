@@ -1,0 +1,17 @@
+{
+    "name": "Studio.Runtime.Diagnostics",
+    "rootNamespace": "Studio.Runtime.Diagnostics",
+    "references": [
+        "Studio.Runtime.Diagnostics.Attributes",
+        "Studio.Runtime.Diagnostics.Settings"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

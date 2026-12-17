@@ -1,0 +1,22 @@
+{
+    "name": "Studio.Editor.Modules.DebugConsole",
+    "rootNamespace": "Studio.Editor.Modules.DebugConsole",
+    "references": [
+        "Studio.Editor.Core",
+        "Studio.Editor.UI",
+        "Studio.Runtime.Diagnostics",
+        "Studio.Runtime.Diagnostics.Attributes",
+        "Studio.Runtime.Diagnostics.Settings"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

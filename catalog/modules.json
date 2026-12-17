@@ -25,6 +25,14 @@
             "category": "BuildDeploy",
             "version": "0.1.0",
             "minCoreVersion": "0.3.0"
+        },
+        {
+            "packageName": "com.studio.debug",
+            "displayName": "Debug Console",
+            "description": "In-game console with logs, performance stats and commands, for the Editor and development builds.",
+            "category": "QADebug",
+            "version": "0.1.0",
+            "minCoreVersion": "0.3.0"
         }
     ]
 }
