@@ -1,0 +1,96 @@
+/* Dialogue view */
+.sdv-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 48px;
+}
+
+.sdv-panel {
+    width: 70%;
+    max-width: 900px;
+    min-width: 320px;
+    padding: 14px 20px;
+    background-color: rgba(15, 23, 42, 0.92);
+    border-width: 1px;
+    border-color: rgb(71, 85, 105);
+    border-radius: 10px;
+}
+
+.sdv-speaker {
+    margin-bottom: 4px;
+    color: rgb(250, 204, 21);
+    font-size: 18px;
+    -unity-font-style: bold;
+}
+
+.sdv-text {
+    margin-bottom: 10px;
+    color: rgb(248, 250, 252);
+    font-size: 20px;
+    white-space: normal;
+}
+
+.sdv-choices {
+    flex-direction: column;
+}
+
+.sdv-choice {
+    margin: 0 0 6px 0;
+    padding: 8px 12px;
+    -unity-text-align: middle-left;
+    white-space: normal;
+}
+
+.sdv-next {
+    align-self: flex-end;
+    min-width: 96px;
+    padding: 6px 14px;
+}
+
+/* Quest tracker */
+.sqt-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    justify-content: flex-start;
+    align-items: flex-end;
+    padding: 24px;
+}
+
+.sqt-list {
+    width: 320px;
+    max-width: 40%;
+}
+
+.sqt-quest {
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    background-color: rgba(15, 23, 42, 0.8);
+    border-width: 1px;
+    border-color: rgb(71, 85, 105);
+    border-radius: 8px;
+}
+
+.sqt-title {
+    margin-bottom: 4px;
+    color: rgb(250, 204, 21);
+    font-size: 16px;
+    -unity-font-style: bold;
+}
+
+.sqt-objective {
+    color: rgb(248, 250, 252);
+    font-size: 14px;
+    white-space: normal;
+}
+
+.sqt-objective--done {
+    color: rgb(148, 163, 184);
+}

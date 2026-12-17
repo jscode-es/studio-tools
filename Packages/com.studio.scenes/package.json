@@ -1,6 +1,6 @@
 {
   "name": "com.studio.scenes",
-  "version": "0.1.3",
+  "version": "0.1.2",
   "displayName": "Studio Scenes",
   "description": "Studio module for scene loading: asynchronous loading with progress and transitions (fade or a UI Kit loading screen), scene groups as assets (a main scene plus its additive scenes, loaded and unloaded together), a Bootstrap scene that always starts first, load events for other modules, an editor window for scenes and groups, Build Settings sync and a validator for scenes missing from the build or broken references. It uses the native SceneManager.",
   "unity": "6000.0",

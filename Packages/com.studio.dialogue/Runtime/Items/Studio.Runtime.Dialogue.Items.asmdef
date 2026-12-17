@@ -1,0 +1,25 @@
+{
+    "name": "Studio.Runtime.Dialogue.Items",
+    "rootNamespace": "Studio.Runtime.Dialogue",
+    "references": [
+        "Studio.Runtime.Dialogue",
+        "Studio.Runtime.Items"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "STUDIO_INVENTORY"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.studio.inventory",
+            "expression": "0.1.0",
+            "define": "STUDIO_INVENTORY"
+        }
+    ],
+    "noEngineReferences": false
+}

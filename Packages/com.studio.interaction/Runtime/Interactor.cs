@@ -34,12 +34,27 @@ namespace Studio.Runtime.Interaction
         [SerializeField, Min(0.01f)] private float _detectionInterval = 0.05f;
         [SerializeField] private string[] _startingKeys = new string[0];
 
+        [Header("Body and reach")]
+        [Tooltip("The height of the player. Heights of interaction points are judged against it.")]
+        [SerializeField, Min(0.5f)] private float _bodyHeight = 1.8f;
+
+        [Tooltip("The lowest point, relative to the feet, the player can use. Negative values are below the feet.")]
+        [SerializeField] private float _minReachHeight = -0.6f;
+
+        [Tooltip("The highest point, relative to the feet, the player can use.")]
+        [SerializeField] private float _maxReachHeight = 2.4f;
+
+        [SerializeField] private HeightThresholds _heightThresholds = HeightThresholds.Default;
+
         private readonly HoldTracker _hold = new HoldTracker();
         private readonly RaycastHit[] _hits = new RaycastHit[HitBufferSize];
         private readonly Collider[] _colliders = new Collider[ColliderBufferSize];
         private IInteractionInput _input;
         private Interactable _current;
         private float _timer;
+        private InteractionContext _context;
+        private InteractionPoint _point;
+        private Vector3 _anchor;
 
         /// <summary>The keys the player carries.</summary>
         public KeySet Keys { get; } = new KeySet();
@@ -55,6 +70,40 @@ namespace Studio.Runtime.Interaction
             get => _mode;
             set => _mode = value;
         }
+
+        /// <summary>Where the player is looking from: the origin if set, otherwise this object.</summary>
+        public Vector3 OriginPosition => Origin.position;
+
+        /// <summary>The direction the player is facing, from the origin.</summary>
+        public Vector3 OriginForward => Origin.forward;
+
+        /// <summary>Where the player stands. Heights of interaction points are measured from here.</summary>
+        public Vector3 FeetPosition => transform.position;
+
+        public float BodyHeight => _bodyHeight;
+
+        public HeightThresholds HeightThresholds => _heightThresholds;
+
+        /// <summary>How far the player can reach, in metres.</summary>
+        public float Range => _range;
+
+        /// <summary>The lowest height, relative to the feet, the player can use.</summary>
+        public float MinReachHeight => _minReachHeight;
+
+        /// <summary>The highest height, relative to the feet, the player can use.</summary>
+        public float MaxReachHeight => _maxReachHeight;
+
+        /// <summary>
+        /// How the current target looks from where the player stands: how high it is, from which side, how far.
+        /// Only meaningful while <see cref="Current"/> is not null.
+        /// </summary>
+        public InteractionContext CurrentContext => _context;
+
+        /// <summary>The interaction point being used, or null when the current target has no points.</summary>
+        public InteractionPoint CurrentPoint => _point;
+
+        /// <summary>The world position the prompt belongs to, before the prompt offset of the interactable.</summary>
+        public Vector3 CurrentAnchor => _anchor;
 
         /// <summary>The label of the button for the prompt, like "E".</summary>
         public string PromptLabel => _input != null ? _input.PromptLabel : "E";
@@ -102,6 +151,8 @@ namespace Studio.Runtime.Interaction
                 SetCurrent(Detect());
             }
 
+            RefreshContext();
+
             if (_current == null)
             {
                 _hold.Reset();
@@ -148,6 +199,36 @@ namespace Studio.Runtime.Interaction
 
             _timer = 0f;
             return used;
+        }
+
+        private void RefreshContext()
+        {
+            if (_current == null)
+            {
+                _point = null;
+                _context = default;
+                return;
+            }
+
+            if (_current.TryEvaluate(this, 180f, out var evaluation))
+            {
+                _point = evaluation.Point;
+                _context = evaluation.Context;
+                _anchor = evaluation.Anchor;
+                return;
+            }
+
+            // No usable point: describe the object itself, from the middle of its colliders.
+            _point = null;
+            _anchor = _current.GetFallbackAnchor();
+            var centre = _current.TryGetBounds(out var bounds) ? bounds.center : _current.transform.position;
+            var facing = Vector3.ProjectOnPlane(FeetPosition - centre, Vector3.up);
+            if (facing.sqrMagnitude < 0.0001f)
+            {
+                facing = _current.transform.forward;
+            }
+
+            _context = InteractionGeometry.Evaluate(FeetPosition, centre, facing.normalized, _bodyHeight, _heightThresholds);
         }
 
         private void FindInput()
@@ -238,12 +319,17 @@ namespace Studio.Runtime.Interaction
             }
 
             var candidate = _hits[nearest].collider.GetComponentInParent<Interactable>();
-            if (candidate == null || !candidate.IsAvailable || nearestDistance > candidate.MaxDistance)
+            if (candidate == null || !candidate.IsAvailable)
             {
                 return null;
             }
 
-            return candidate;
+            if (candidate.HasPoints)
+            {
+                return candidate.TryEvaluate(this, 180f, out _) ? candidate : null;
+            }
+
+            return nearestDistance > candidate.MaxDistance ? null : candidate;
         }
 
         private Interactable DetectProximity()
@@ -274,14 +360,27 @@ namespace Studio.Runtime.Interaction
                     continue;
                 }
 
-                var bounds = collider.bounds;
-                var distance = Vector3.Distance(position, bounds.ClosestPoint(position));
-                var toTarget = Vector3.ProjectOnPlane(bounds.center - position, Vector3.up);
-                var angle = toTarget.sqrMagnitude < 0.0001f ? 0f : Vector3.Angle(forward, toTarget);
-
-                if (!InteractionScoring.TryScore(distance, Mathf.Min(_range, candidate.MaxDistance), angle, _maxAngle, candidate.Priority, out var score))
+                float score;
+                if (candidate.HasPoints)
                 {
-                    continue;
+                    if (!candidate.TryEvaluate(this, _maxAngle, out var evaluation))
+                    {
+                        continue;
+                    }
+
+                    score = evaluation.Score;
+                }
+                else
+                {
+                    var bounds = collider.bounds;
+                    var distance = Vector3.Distance(position, bounds.ClosestPoint(position));
+                    var toTarget = Vector3.ProjectOnPlane(bounds.center - position, Vector3.up);
+                    var angle = toTarget.sqrMagnitude < 0.0001f ? 0f : Vector3.Angle(forward, toTarget);
+
+                    if (!InteractionScoring.TryScore(distance, Mathf.Min(_range, candidate.MaxDistance), angle, _maxAngle, candidate.Priority, out score))
+                    {
+                        continue;
+                    }
                 }
 
                 if (score > bestScore)
@@ -306,6 +405,15 @@ namespace Studio.Runtime.Interaction
             {
                 Gizmos.DrawWireSphere(origin.position, _range);
             }
+
+            // The band of heights the player can reach, drawn at the feet.
+            var feet = FeetPosition;
+            var bottom = feet + Vector3.up * _minReachHeight;
+            var top = feet + Vector3.up * _maxReachHeight;
+            Gizmos.color = new Color(0.4f, 0.8f, 1f, 0.6f);
+            Gizmos.DrawLine(bottom, top);
+            Gizmos.DrawWireCube(bottom, new Vector3(0.3f, 0.01f, 0.3f));
+            Gizmos.DrawWireCube(top, new Vector3(0.3f, 0.01f, 0.3f));
         }
     }
 }

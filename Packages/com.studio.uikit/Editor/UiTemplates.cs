@@ -17,7 +17,8 @@ namespace Studio.Editor.Modules.UiKit
             string[] toggles,
             bool startHidden,
             bool pauseTime,
-            string defaultFocus)
+            string defaultFocus,
+            bool bindsOptions = false)
         {
             Id = id;
             DisplayName = displayName;
@@ -29,6 +30,7 @@ namespace Studio.Editor.Modules.UiKit
             StartHidden = startHidden;
             PauseTime = pauseTime;
             DefaultFocus = defaultFocus;
+            BindsOptions = bindsOptions;
         }
 
         public string Id { get; }
@@ -52,6 +54,9 @@ namespace Studio.Editor.Modules.UiKit
         public bool PauseTime { get; }
 
         public string DefaultFocus { get; }
+
+        /// <summary>The screen is the options menu: the generator adds the Options Screen component, which saves and applies the choices.</summary>
+        public bool BindsOptions { get; }
     }
 
     /// <summary>The screen templates and the UXML wrapper around them.</summary>
@@ -107,24 +112,34 @@ namespace Studio.Editor.Modules.UiKit
             new UiScreenTemplate(
                 "options",
                 "Options",
-                "Volume sliders, fullscreen and subtitles toggles, and a Back button.",
+                "Volume, resolution, quality, full screen, vertical sync, language, subtitles and controls. Connected to Studio Options: it saves and applies the choices.",
                 @"    <ui:VisualElement class=""sk-screen"">
         <ui:VisualElement class=""sk-panel sk-panel--wide"">
             <ui:Label text=""{{Title}}"" class=""sk-heading"" />
             <ui:Slider name=""master-volume"" label=""Master volume"" low-value=""0"" high-value=""1"" value=""1"" class=""sk-slider sk-focus-default"" />
             <ui:Slider name=""music-volume"" label=""Music volume"" low-value=""0"" high-value=""1"" value=""0.8"" class=""sk-slider"" />
             <ui:Slider name=""sfx-volume"" label=""Effects volume"" low-value=""0"" high-value=""1"" value=""1"" class=""sk-slider"" />
+            <ui:DropdownField name=""resolution"" label=""Resolution"" class=""sk-dropdown"" />
+            <ui:DropdownField name=""quality"" label=""Quality"" class=""sk-dropdown"" />
             <ui:Toggle name=""fullscreen"" label=""Fullscreen"" class=""sk-toggle"" />
+            <ui:Toggle name=""vsync"" label=""Vertical sync"" class=""sk-toggle"" />
+            <ui:DropdownField name=""language"" label=""Language"" class=""sk-dropdown"" />
             <ui:Toggle name=""subtitles"" label=""Subtitles"" class=""sk-toggle"" />
-            <ui:Button name=""back"" text=""Back"" class=""sk-button"" />
+            <ui:Slider name=""sensitivity"" label=""Look sensitivity"" low-value=""0.1"" high-value=""3"" value=""1"" class=""sk-slider"" />
+            <ui:Toggle name=""invert-y"" label=""Invert Y axis"" class=""sk-toggle"" />
+            <ui:VisualElement class=""sk-row"">
+                <ui:Button name=""reset"" text=""Reset"" class=""sk-button"" />
+                <ui:Button name=""back"" text=""Back"" class=""sk-button sk-button--primary"" />
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>",
                 new[] { "back" },
-                new[] { "master-volume", "music-volume", "sfx-volume" },
-                new[] { "fullscreen", "subtitles" },
+                new[] { "master-volume", "music-volume", "sfx-volume", "sensitivity" },
+                new[] { "fullscreen", "vsync", "subtitles", "invert-y" },
                 false,
                 false,
-                "master-volume"),
+                "master-volume",
+                true),
 
             new UiScreenTemplate(
                 "loading",

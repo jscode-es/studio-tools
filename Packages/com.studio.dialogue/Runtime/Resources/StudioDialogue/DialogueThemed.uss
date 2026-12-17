@@ -1,0 +1,22 @@
+/* Only loaded when the Studio UI Kit style sheet is assigned, so the --sk-* variables exist. */
+.sdv-panel,
+.sqt-quest {
+    background-color: var(--sk-color-surface);
+    border-color: var(--sk-color-border);
+}
+
+.sdv-speaker,
+.sqt-title {
+    color: var(--sk-color-primary);
+    font-size: var(--sk-font-size-md);
+}
+
+.sdv-text,
+.sqt-objective {
+    color: var(--sk-color-text);
+    font-size: var(--sk-font-size-md);
+}
+
+.sqt-objective--done {
+    color: var(--sk-color-text-muted);
+}

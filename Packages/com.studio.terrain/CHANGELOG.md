@@ -3,7 +3,7 @@
 All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
-## [0.2.0] - 2026-12-17
+## [Unreleased]
 
 ### Added
 - **Water erosion** (`HydraulicErosion`): droplets roll downhill, pick up soil where they are fast and drop it where they slow down, cutting valleys and building fans of sediment. Droplets, seed, inertia and carrying capacity are configurable; the same seed gives the same result. Cancel leaves the terrain unchanged.
