@@ -2,6 +2,34 @@
 
 Cambios del monorepo. Cada paquete lleva además su propio `CHANGELOG.md` con el detalle.
 
+## 2026-12-17: documentación, arreglos y dos módulos nuevos
+
+Núcleo 0.5.0: visor `Studio > Help > Documentation` y botón **?** en cada ventana. Los módulos incorporan su documentación y capturas, y se corrigen los avisos y errores de compilación (`PackageInfo` ambiguo, símbolo `DEVELOPMENT_BUILD` obsoleto y APIs obsoletas del Debug Console). Módulos nuevos: Localization y Animation.
+
+| Paquete | Versión | Tag |
+| --- | --- | --- |
+| `com.studio.animation` | 0.1.0 | `com.studio.animation-v0.1.0` |
+| `com.studio.assets` | 0.2.3 | `com.studio.assets-v0.2.3` |
+| `com.studio.behaviourtree` | 0.1.2 | `com.studio.behaviourtree-v0.1.2` |
+| `com.studio.build` | 0.1.2 | `com.studio.build-v0.1.2` |
+| `com.studio.characters` | 0.1.2 | `com.studio.characters-v0.1.2` |
+| `com.studio.controller` | 0.2.2 | `com.studio.controller-v0.2.2` |
+| `com.studio.debug` | 0.1.2 | `com.studio.debug-v0.1.2` |
+| `com.studio.interaction` | 0.1.2 | `com.studio.interaction-v0.1.2` |
+| `com.studio.inventory` | 0.1.1 | `com.studio.inventory-v0.1.1` |
+| `com.studio.leveldesign` | 0.2.2 | `com.studio.leveldesign-v0.2.2` |
+| `com.studio.localization` | 0.1.0 | `com.studio.localization-v0.1.0` |
+| `com.studio.optimization` | 0.1.2 | `com.studio.optimization-v0.1.2` |
+| `com.studio.project` | 0.1.2 | `com.studio.project-v0.1.2` |
+| `com.studio.save` | 0.1.2 | `com.studio.save-v0.1.2` |
+| `com.studio.sound` | 0.1.2 | `com.studio.sound-v0.1.2` |
+| `com.studio.terrain` | 0.1.2 | `com.studio.terrain-v0.1.2` |
+| `com.studio.tools` | 0.5.0 | `com.studio.tools-v0.5.0` |
+| `com.studio.uikit` | 0.1.2 | `com.studio.uikit-v0.1.2` |
+
+- Los módulos nuevos (`com.studio.localization`, `com.studio.animation`) y todos los demás exigen el núcleo 0.4.0 o superior (`minCoreVersion`).
+- Los tags publicados antes no se mueven.
+
 ## 2026-12-17: primera publicación
 
 Primera versión publicada del ecosistema Studio: el núcleo (0.4.0) y 15 módulos. Incluye las ventanas adaptables a cualquier ancho (núcleo 0.4.0, `minCoreVersion` 0.4.0 en todos los módulos) y el módulo Inventory.

@@ -1,6 +1,6 @@
 {
   "name": "com.studio.interaction",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "displayName": "Studio Interaction System",
   "description": "Studio module for Gameplay: one way to interact with the world in every game. Doors, pickups, levers and conversations with an Interactable component, detection by look or proximity, hold-to-use, keys, highlight and an on-screen prompt. Audio and Save integrations are optional.",
   "unity": "6000.0",

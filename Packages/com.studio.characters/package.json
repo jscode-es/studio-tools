@@ -1,6 +1,6 @@
 {
   "name": "com.studio.characters",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "displayName": "Studio Character Setup",
   "description": "Studio module for Characters: imports a model with the studio's rules, groups its animation clips by role, generates an Animator Controller from a locomotion template, builds the final prefab for a player or an NPC and validates the result.",
   "unity": "6000.0",
