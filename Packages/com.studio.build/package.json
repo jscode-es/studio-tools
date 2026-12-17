@@ -1,6 +1,6 @@
 {
   "name": "com.studio.build",
-  "version": "0.2.0",
+  "version": "0.1.2",
   "displayName": "Studio Build",
   "description": "Studio module for builds: the Build Manager runs the same named build profiles for the whole team, numbers each build and leaves a report.",
   "unity": "6000.0",
