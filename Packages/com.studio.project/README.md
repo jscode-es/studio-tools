@@ -38,6 +38,23 @@ Pulsa **Create editable copy**: crea `Assets/_Project/Settings/StudioProjectStru
 
 Si hay varios assets de este tipo se usa el primero por ruta y se avisa del resto.
 
+### Limpieza de plantilla
+
+Un proyecto nuevo de Unity (plantilla URP) trae restos que no necesitamos. **Clean up template...** los limpia y deja el proyecto listo para trabajar en `_Project`:
+
+| Resto de la plantilla | Qué hace |
+| --- | --- |
+| `Assets/TutorialInfo` y `Assets/Readme.asset` | Los envía a la papelera del sistema (se pueden recuperar). Solo si `TutorialInfo/Readme.cs` existe, es decir, si son del tutorial de la plantilla. |
+| `Assets/Scenes/*` | Los mueve a `Assets/_Project/Scenes` y quita la carpeta vacía. |
+| `Assets/Settings/*` | Los mueve a `Assets/_Project/Settings` (assets de URP) y quita la carpeta vacía. |
+
+- Antes de tocar nada muestra la lista exacta de cambios y pide confirmación.
+- Los movimientos usan `AssetDatabase.MoveAsset`, que conserva los GUID: Graphics, Quality y las escenas siguen apuntando a los mismos assets.
+- Si en el destino ya existe un asset con el mismo nombre, no lo pisa: lo deja donde está y lo avisa.
+- No se pueden deshacer con Undo (Unity no lo permite para mover assets), pero lo borrado va a la papelera.
+- No toca otros assets de la raíz, como `InputSystem_Actions.inputactions`.
+- Si hay una escena abierta con cambios, pide guardarla antes. No funciona en Play Mode.
+
 ## Estructura del paquete
 
 ```

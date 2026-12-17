@@ -3,8 +3,14 @@
     <ui:VisualElement class="studio-root">
         <ui:Label text="Project Setup" class="studio-title" />
         <ui:Label name="source-label" class="studio-subtitle" />
-        <ui:Label name="summary-label" style="-unity-font-style: bold; margin-bottom: 4px;" />
-        <ui:ScrollView name="folder-list" style="flex-grow: 1;" />
+        <ui:ScrollView style="flex-grow: 1;">
+            <ui:Label name="summary-label" style="-unity-font-style: bold; margin-bottom: 4px;" />
+            <ui:VisualElement name="structure-list" />
+            <ui:Label text="Template cleanup" class="studio-section-title" />
+            <ui:Label text="Removes the Unity template tutorial and moves its scenes and settings into _Project. Nothing is changed until you confirm." class="studio-card__description" />
+            <ui:VisualElement name="cleanup-list" style="margin-top: 4px;" />
+            <ui:Button name="cleanup-button" text="Clean up template..." style="align-self: flex-start; margin-top: 4px;" />
+        </ui:ScrollView>
         <ui:VisualElement class="project-setup-actions">
             <ui:Button name="rescan-button" text="Re-scan" />
             <ui:Button name="customize-button" />
