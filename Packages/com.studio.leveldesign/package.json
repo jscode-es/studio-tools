@@ -1,6 +1,6 @@
 {
   "name": "com.studio.leveldesign",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "displayName": "Studio Level Design",
   "description": "Studio module for level design: the Blockout Kit builds the grey version of a level with real-size pieces on a world-space grid, and the Prefab Painter paints or places prefabs on any surface with shared palettes.",
   "unity": "6000.0",
