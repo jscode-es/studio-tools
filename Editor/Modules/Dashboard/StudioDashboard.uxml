@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <ui:VisualElement class="studio-root">
+        <ui:Label text="Studio" class="studio-title" />
+        <ui:Label text="Tools and workflows shared by every project." class="studio-subtitle" />
+        <uie:ToolbarSearchField name="search-field" />
+        <ui:ScrollView name="module-list" style="flex-grow: 1;" />
+    </ui:VisualElement>
+</ui:UXML>

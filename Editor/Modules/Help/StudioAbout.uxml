@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <ui:VisualElement class="studio-root">
+        <ui:Label text="Studio" class="studio-title" />
+        <ui:Label name="version-label" class="studio-subtitle" />
+        <ui:Label name="unity-label" />
+        <ui:Button name="repository-button" text="Open repository" style="margin-top: 12px; align-self: flex-start;" />
+    </ui:VisualElement>
+</ui:UXML>

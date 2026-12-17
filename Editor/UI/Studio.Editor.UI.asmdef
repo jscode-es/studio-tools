@@ -1,0 +1,18 @@
+{
+    "name": "Studio.Editor.UI",
+    "rootNamespace": "Studio.Editor.UI",
+    "references": [
+        "Studio.Editor.Core"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

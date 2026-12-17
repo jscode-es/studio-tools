@@ -1,0 +1,19 @@
+{
+  "name": "com.studio.tools",
+  "version": "0.1.0",
+  "displayName": "Studio",
+  "description": "Studio is the studio's own ecosystem of Unity editor tools: a common core, independent modules and a consistent UI Toolkit interface, reusable across every game.",
+  "unity": "6000.0",
+  "documentationUrl": "https://github.com/jscode-es/studio-tools#readme",
+  "changelogUrl": "https://github.com/jscode-es/studio-tools/blob/main/CHANGELOG.md",
+  "keywords": [
+    "studio",
+    "tools",
+    "editor",
+    "workflow"
+  ],
+  "author": {
+    "name": "JSCode",
+    "url": "https://github.com/jscode-es"
+  }
+}
