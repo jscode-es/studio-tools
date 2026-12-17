@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <Style src="ProjectSetup.uss" />
+    <ui:VisualElement class="studio-root">
+        <ui:Label text="Project Setup" class="studio-title" />
+        <ui:Label name="source-label" class="studio-subtitle" />
+        <ui:Label name="summary-label" style="-unity-font-style: bold; margin-bottom: 4px;" />
+        <ui:ScrollView name="folder-list" style="flex-grow: 1;" />
+        <ui:VisualElement class="project-setup-actions">
+            <ui:Button name="rescan-button" text="Re-scan" />
+            <ui:Button name="customize-button" />
+            <ui:Button name="create-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,5 +1,14 @@
 {
     "schemaVersion": 1,
     "repository": "https://github.com/jscode-es/studio-tools.git",
-    "modules": []
+    "modules": [
+        {
+            "packageName": "com.studio.project",
+            "displayName": "Project Setup",
+            "description": "Creates and validates the studio's standard folder structure.",
+            "category": "Project",
+            "version": "0.1.0",
+            "minCoreVersion": "0.1.0"
+        }
+    ]
 }

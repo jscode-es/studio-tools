@@ -5,7 +5,8 @@ Monorepo de las herramientas de Unity del estudio. Cada paquete vive en `Package
 | Paquete | Descripción |
 | --- | --- |
 | [`com.studio.tools`](Packages/com.studio.tools/README.md) | Núcleo de Studio: menú, Dashboard, Module Manager y servicios comunes. Es el único paquete que hay que instalar a mano. |
-| `com.studio.<módulo>` | Módulos opcionales (assets, level design, build...). Se instalan desde el Module Manager. |
+| [`com.studio.project`](Packages/com.studio.project/README.md) | Project Setup: crea y valida la estructura de carpetas estándar. Se instala desde el Module Manager. |
+| `com.studio.<módulo>` | Otros módulos (assets, level design, build...). Se instalan desde el Module Manager. |
 
 `catalog/modules.json` es el catálogo de módulos disponibles, que lee el Module Manager.
 

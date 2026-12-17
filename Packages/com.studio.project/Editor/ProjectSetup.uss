@@ -1,0 +1,35 @@
+.project-setup-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 2px 4px;
+}
+
+.project-setup-row__name {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.project-setup-row__state {
+    -unity-text-align: middle-right;
+    opacity: 0.7;
+}
+
+.project-setup-row__state--missing {
+    opacity: 1;
+    color: rgb(210, 150, 40);
+}
+
+.project-setup-row__state--problem {
+    opacity: 1;
+    color: rgb(205, 80, 60);
+}
+
+.project-setup-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+.project-setup-actions > Button {
+    margin-left: 4px;
+}
