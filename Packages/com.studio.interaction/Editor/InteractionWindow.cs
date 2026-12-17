@@ -13,7 +13,7 @@ namespace Studio.Editor.Modules.InteractionSystem
     {
         private const string StylePath = "Packages/com.studio.interaction/Editor/InteractionWindow.uss";
 
-        private InteractionMode _mode = InteractionMode.Look;
+        private DetectionMode _mode = DetectionMode.Look;
         private bool _addPrompt = true;
         private InteractionKind _kind = InteractionKind.Door;
         private string _search = string.Empty;
@@ -96,7 +96,7 @@ namespace Studio.Editor.Modules.InteractionSystem
 
             var modeField = new EnumField("Detection", _mode);
             modeField.tooltip = "Look: the camera aims at it (first person). Proximity: the best thing around the player (third person, top-down, isometric).";
-            modeField.RegisterValueChangedCallback(evt => _mode = (InteractionMode)evt.newValue);
+            modeField.RegisterValueChangedCallback(evt => _mode = (DetectionMode)evt.newValue);
             section.Add(modeField);
 
             var promptToggle = new Toggle("Show the prompt on screen") { value = _addPrompt };

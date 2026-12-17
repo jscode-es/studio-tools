@@ -23,7 +23,7 @@ namespace Studio.Editor.Modules.InteractionSystem
             public string Message { get; }
         }
 
-        public static Result Apply(GameObject player, InteractionMode mode, bool addPrompt)
+        public static Result Apply(GameObject player, DetectionMode mode, bool addPrompt)
         {
             if (player == null)
             {
@@ -71,13 +71,13 @@ namespace Studio.Editor.Modules.InteractionSystem
             return new Result(true, notes.ToString().TrimEnd());
         }
 
-        private static void ConfigureInteractor(Interactor interactor, InteractionMode mode, GameObject player)
+        private static void ConfigureInteractor(Interactor interactor, DetectionMode mode, GameObject player)
         {
             var serialized = new SerializedObject(interactor);
             serialized.FindProperty("_mode").enumValueIndex = (int)mode;
 
             var origin = serialized.FindProperty("_origin");
-            if (mode == InteractionMode.Look)
+            if (mode == DetectionMode.Look)
             {
                 var camera = Camera.main;
                 if (camera == null)
