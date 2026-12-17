@@ -1,9 +1,10 @@
 # Studio Level Design
 
-Módulo de Studio para diseño de niveles. Incluye el **Blockout Kit**.
+Módulo de Studio para diseño de niveles. Incluye el **Blockout Kit** y el **Prefab Painter**.
 
 - Paquete UPM: `com.studio.leveldesign` (requiere el núcleo `com.studio.tools` 0.3.0 o superior y URP)
 - Menú: **Studio > Level Design > Blockout Kit**
+- Menú: **Studio > Level Design > Prefab Painter**
 - Ajustes: **Project Settings > Studio > Blockout Kit**
 
 ## Blockout Kit
@@ -54,3 +55,39 @@ Selecciona piezas, elige un prefab en **Replace with final art** y pulsa **Repla
 - No usa ProBuilder: las formas libres se hacen con una malla propia. Si más adelante hace falta, se integra como paso aparte.
 - Las piezas no son *static*: la malla se regenera al activarse, así que no entran en el batching estático ni en el baking de luz.
 - Ya existe un blockout propio de Laila en `F:\game\packages\level_design`; este módulo es independiente y no lo sustituye ni lo modifica.
+
+## Prefab Painter
+
+Sirve para **vestir el nivel**: colocar rápido y con aspecto natural rocas, vegetación, props o enemigos, en lugar de uno a uno. Abre **Studio > Level Design > Prefab Painter**.
+
+### Paletas compartidas
+
+Una **paleta** (`PrefabPalette`) es un asset (`Studio > Prefab Palette` en el menú Create, o **New palette** en la ventana) con una lista de prefabs, cada uno con su **peso** (cuántas veces sale respecto a los demás; 0 no sale nunca), el **contenedor** donde se guarda lo pintado y las reglas del pincel que mejor le van (las de unas rocas no son las de la hierba). Como es un asset, se versiona y lo usa todo el equipo; la paleta que usaste por última vez se recuerda por usuario y proyecto.
+
+Añade prefabs **arrastrándolos desde la ventana Project** (también carpetas enteras) a la lista, o selecciónalos y pulsa **Add selected prefabs**. Cada prefab es una tarjeta con su miniatura; un clic lo **deja fuera o dentro** del pintado, el número es su peso y la **x** lo quita. La lista tiene **buscador** (nombre o carpeta) y **paginación** de 12 como el Blockout Kit.
+
+### Pintar
+
+Elige el modo en **Paint** (con una paleta que tenga prefabs):
+
+- **Brush:** arrastra en la vista de escena sobre cualquier superficie. Ves un disco del tamaño del pincel y, al pintar, se reparten prefabs dentro de él. **Shift** borra, **Ctrl + rueda** cambia el tamaño del pincel y **Esc** sale.
+- **Place:** colocación pieza a pieza. Un contorno muestra dónde y cómo caerá (con la rotación y la escala que tendrá de verdad); un clic la coloca, ajustada a la rejilla del Blockout Kit si lo activas. **R** la gira 90 grados.
+
+Cada trazo (o colocación, o borrado) es **un solo paso de Undo** (Ctrl+Z). Mientras el modo está activo, un clic en la escena no selecciona objetos.
+
+### Reglas del pincel (por paleta)
+
+- **Radius**, **Density** (prefabs por m²) y **Min distance**: volver a pintar la misma zona no la satura, porque se tienen en cuenta los prefabs que ya hay.
+- **Scale min/max:** escala uniforme aleatoria entre los dos valores (nunca deforma). **Random turn:** giro aleatorio sobre el eje vertical. **Max tilt:** inclinación aleatoria máxima.
+- **Align to surface:** 0 los deja verticales (árboles), 1 los pone perpendiculares a la superficie (musgo, hierba en una pared).
+- **Vertical offset:** mueve el prefab a lo largo de la normal; negativo, lo hunde (rocas).
+
+### Orden en la escena
+
+Lo pintado va a un **contenedor** por capa, con la ruta que definas en la paleta (por ejemplo `Env/Rocks`); se crea solo, con Undo. Borrar con Shift solo afecta a los prefabs de ese contenedor, nunca al resto de la escena, y el pincel no se apoya en lo que ya pintó.
+
+### Límites de esta versión
+
+- Se pinta sobre colliders, sobre mallas sin collider (con la misma precisión que el resto de herramientas del editor) y, si no hay nada, sobre el plano del suelo (y = 0). No hay máscaras por pendiente ni por altura.
+- Existe un `Scatter Brush` más completo en `F:\game\packages\level_design` (con máscaras, pinceles predefinidos y favoritos). Este módulo es independiente y no lo sustituye ni lo modifica.
+- Los ajustes del pincel se guardan en la paleta: cambiarlos modifica el asset compartido.

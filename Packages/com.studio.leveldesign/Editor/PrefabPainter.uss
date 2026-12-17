@@ -1,0 +1,87 @@
+.pp-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.pp-row > Button {
+    margin-left: 0;
+    margin-right: 4px;
+}
+
+.pp-mode {
+    flex-grow: 1;
+    height: 26px;
+}
+
+.pp-mode--active {
+    color: rgb(255, 255, 255);
+    background-color: rgb(35, 100, 190);
+}
+
+.pp-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.pp-card {
+    width: 30%;
+    min-width: 92px;
+    flex-grow: 1;
+    margin: 2px;
+    padding: 4px;
+    border-width: 1px;
+    border-radius: 4px;
+    border-color: var(--unity-colors-default-border);
+}
+
+.pp-card:hover {
+    border-color: rgb(50, 120, 215);
+}
+
+.pp-card--off {
+    opacity: 0.4;
+}
+
+.pp-card__thumb {
+    height: 64px;
+}
+
+.pp-card__name {
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+    white-space: normal;
+}
+
+.pp-card__footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.pp-card__weight {
+    flex-grow: 1;
+    min-width: 40px;
+}
+
+.pp-card__remove {
+    width: 22px;
+    margin: 0 0 0 4px;
+    padding: 0;
+}
+
+.pp-pager {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4px;
+}
+
+.pp-pager__label {
+    margin: 0 8px;
+    opacity: 0.8;
+}
+
+.pp-message {
+    margin-bottom: 6px;
+}

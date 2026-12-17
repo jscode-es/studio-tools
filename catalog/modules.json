@@ -36,8 +36,8 @@
         },
         {
             "packageName": "com.studio.leveldesign",
-            "displayName": "Blockout Kit",
-            "description": "Greybox levels at real scale: sized pieces on a world-space grid, colour per piece, art swap and player measures.",
+            "displayName": "Level Design",
+            "description": "Blockout Kit (greybox levels at real scale) and Prefab Painter (paint or place prefabs with shared palettes).",
             "category": "LevelDesign",
             "version": "0.1.0",
             "minCoreVersion": "0.3.0"

@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [Unreleased]
 
 ### Added
+- Prefab Painter (`Studio/Level Design/Prefab Painter`): paints or places prefabs on any surface.
+- `PrefabPalette` asset (`Studio > Prefab Palette`): a shared list of weighted prefabs plus the brush rules that suit them (radius, density, minimum distance, uniform scale range, random turn, maximum tilt, alignment to the surface, vertical offset, grid snap) and the scene container for what is painted.
+- Brush mode: scatters prefabs inside a disc that follows the mouse (Shift erases, Ctrl and the mouse wheel resize, Esc exits). Painting again over an area never crowds it. Place mode: one prefab per click with an outline that shows the exact rotation and scale it will get (R turns it 90 degrees). Every stroke is one Undo step.
+- Prefabs land in a container per layer path (for example `Env/Rocks`), created on demand. Erasing only touches that container, and the brush ignores what is already painted.
+- Palette window with thumbnails, search, paging (12 per page), per-prefab weight, use or leave out with a click, and adding prefabs or whole folders by drag and drop or from the Project selection.
+- Editor tests for scattering, random rotation, scale and weighted choice, the palette, the search and the containers.
 - Search and paging in the Blockout Kit window: 12 pieces per page, with a search box that matches name, group and shape (every word must match, case is ignored).
 - The catalogue grows from 12 to 52 pieces in six groups: Structure, Openings, Circulation, Cover, Props and Volumes (wall variants, doors, windows, ramps, stairs, bridge, cover, crates, table, barrel, zones and triggers). Every preset passes the default player measures.
 - A wider palette: 24 colours (greys, warm, green, cool and violet) plus the base grey as the first swatch. A palette saved by an earlier version is replaced once.
