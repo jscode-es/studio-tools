@@ -3,6 +3,16 @@ using UnityEngine.UIElements;
 
 namespace Studio.Runtime.Interaction
 {
+    /// <summary>Where the prompt is drawn.</summary>
+    public enum PromptPlacement
+    {
+        /// <summary>A fixed place near the bottom of the screen.</summary>
+        Screen = 0,
+
+        /// <summary>Over the object, following it as the camera or the player moves.</summary>
+        World = 1
+    }
+
     /// <summary>
     /// The prompt on screen ("E · Open", with a bar while the button is held). It builds its own UI Toolkit elements,
     /// so it needs only a UIDocument next to it. Assign the Studio UI Kit style sheet in <c>Theme Sheet</c> to take
@@ -16,10 +26,18 @@ namespace Studio.Runtime.Interaction
         private const string BaseSheetPath = "StudioInteraction/PromptBase";
         private const string ThemedSheetPath = "StudioInteraction/PromptThemed";
         private const string LockedClass = "sip-card--locked";
+        private const string WorldLayerClass = "sip-layer--world";
+        private const string WorldCardClass = "sip-card--world";
 
         [SerializeField] private Interactor _interactor;
         [SerializeField] private PanelSettings _panelSettings;
         [SerializeField] private StyleSheet _themeSheet;
+
+        [Tooltip("Screen keeps the prompt at a fixed place. World puts it over the object being looked at.")]
+        [SerializeField] private PromptPlacement _placement = PromptPlacement.Screen;
+
+        [Tooltip("The camera used to place the prompt in World mode. Empty uses the main camera.")]
+        [SerializeField] private Camera _camera;
 
         private UIDocument _document;
         private PanelSettings _ownedSettings;
@@ -36,11 +54,24 @@ namespace Studio.Runtime.Interaction
         private float _lastProgress = -1f;
         private bool _lastBarVisible;
         private float _searchTimer;
+        private bool _lastWorld;
 
         public Interactor Interactor
         {
             get => _interactor;
             set => _interactor = value;
+        }
+
+        public PromptPlacement Placement
+        {
+            get => _placement;
+            set => _placement = value;
+        }
+
+        public Camera Camera
+        {
+            get => _camera;
+            set => _camera = value;
         }
 
         private void OnEnable()
@@ -120,7 +151,41 @@ namespace Studio.Runtime.Interaction
                 _fill.style.width = new Length(progress * 100f, LengthUnit.Percent);
             }
 
-            SetVisible(true);
+            SetVisible(ApplyPlacement(current));
+        }
+
+        /// <summary>Puts the card where it belongs. Returns false when there is nowhere to show it (behind the camera).</summary>
+        private bool ApplyPlacement(Interactable current)
+        {
+            var world = _placement == PromptPlacement.World;
+            if (world != _lastWorld)
+            {
+                _lastWorld = world;
+                _layer.EnableInClassList(WorldLayerClass, world);
+                _card.EnableInClassList(WorldCardClass, world);
+            }
+
+            if (!world)
+            {
+                return true;
+            }
+
+            var camera = _camera != null ? _camera : Camera.main;
+            if (camera == null || _card.panel == null)
+            {
+                return false;
+            }
+
+            var anchor = _interactor.CurrentAnchor + current.PromptOffset;
+            if (camera.WorldToViewportPoint(anchor).z <= 0f)
+            {
+                return false;
+            }
+
+            var position = RuntimePanelUtils.CameraTransformWorldToPanel(_card.panel, anchor, camera);
+            _card.style.left = position.x;
+            _card.style.top = position.y;
+            return true;
         }
 
         private bool EnsureBuilt()
@@ -195,6 +260,7 @@ namespace Studio.Runtime.Interaction
             _lastProgress = -1f;
             _lastBarVisible = true;
             _lastVisible = true;
+            _lastWorld = false;
             SetVisible(false);
             return true;
         }

@@ -33,6 +33,9 @@ namespace Studio.Runtime.Interaction
         [SerializeField] private string _pickupKey = string.Empty;
         [SerializeField] private bool _destroyOnPickup;
 
+        [Tooltip("Where the prompt sits relative to the interaction point (or the top of the object), in world space.")]
+        [SerializeField] private Vector3 _promptOffset = new Vector3(0f, 0.15f, 0f);
+
         [SerializeField] private bool _highlight = true;
         [SerializeField] private Color _highlightColor = new Color(1f, 0.85f, 0.3f, 1f);
         [SerializeField, Range(0f, 1f)] private float _highlightStrength = 0.5f;
@@ -51,8 +54,33 @@ namespace Studio.Runtime.Interaction
         private bool _usedUp;
         private bool _focused;
         private RendererTint _tint;
+        private InteractionPoint[] _points = new InteractionPoint[0];
+        private Collider[] _colliders = new Collider[0];
 
         public InteractionKind Kind => _kind;
+
+        /// <summary>Where the prompt sits relative to the point it is anchored to.</summary>
+        public Vector3 PromptOffset => _promptOffset;
+
+        /// <summary>The interaction points of this object, found among its children. Empty when it has none.</summary>
+        public System.Collections.Generic.IReadOnlyList<InteractionPoint> Points
+        {
+            get
+            {
+                EnsureInitialised();
+                return _points;
+            }
+        }
+
+        /// <summary>True when at least one interaction point is placed on it. Without points the whole object is the target.</summary>
+        public bool HasPoints
+        {
+            get
+            {
+                EnsureInitialised();
+                return _points.Length > 0;
+            }
+        }
 
         public string PromptOverride => _promptOverride;
 
@@ -313,6 +341,132 @@ namespace Studio.Runtime.Interaction
             _destroyOnPickup = destroy;
         }
 
+        /// <summary>Looks for interaction points and colliders again. Call it after adding or removing them at run time.</summary>
+        public void RefreshPoints()
+        {
+            _points = GetComponentsInChildren<InteractionPoint>(true);
+            _colliders = GetComponentsInChildren<Collider>(true);
+        }
+
+        /// <summary>
+        /// Finds the interaction point the player can use best from where they stand, with the context of that approach.
+        /// Returns false when there are no points, or none can be used from here (too far, wrong side, out of reach).
+        /// </summary>
+        public bool TryEvaluate(Interactor interactor, out InteractionEvaluation evaluation)
+        {
+            return TryEvaluate(interactor, 180f, out evaluation);
+        }
+
+        internal bool TryEvaluate(Interactor interactor, float maxAngle, out InteractionEvaluation evaluation)
+        {
+            EnsureInitialised();
+            evaluation = default;
+            if (interactor == null || _points.Length == 0)
+            {
+                return false;
+            }
+
+            var origin = interactor.OriginPosition;
+            var forward = Vector3.ProjectOnPlane(interactor.OriginForward, Vector3.up);
+            var found = false;
+            var bestScore = float.NegativeInfinity;
+            InteractionPoint bestPoint = null;
+            var bestContext = default(InteractionContext);
+
+            for (var i = 0; i < _points.Length; i++)
+            {
+                var point = _points[i];
+                if (point == null || !point.isActiveAndEnabled)
+                {
+                    continue;
+                }
+
+                var context = InteractionGeometry.Evaluate(interactor.FeetPosition, point.Position, point.Forward, interactor.BodyHeight, interactor.HeightThresholds);
+                if (!InteractionGeometry.IsApproachAllowed(context.AngleFromFront, point.ApproachAngle))
+                {
+                    continue;
+                }
+
+                var radius = Mathf.Min(point.Radius > 0f ? point.Radius : _maxDistance, interactor.Range);
+                var distance = Vector3.Distance(origin, point.Position);
+                var toPoint = Vector3.ProjectOnPlane(point.Position - origin, Vector3.up);
+                var angle = forward.sqrMagnitude < 0.0001f || toPoint.sqrMagnitude < 0.0001f ? 0f : Vector3.Angle(forward, toPoint);
+
+                if (!InteractionScoring.TryScore(distance, radius, angle, maxAngle, _priority, context.RelativeHeight, interactor.MinReachHeight, interactor.MaxReachHeight, out var score))
+                {
+                    continue;
+                }
+
+                if (score > bestScore)
+                {
+                    found = true;
+                    bestScore = score;
+                    bestPoint = point;
+                    bestContext = context;
+                }
+            }
+
+            if (!found)
+            {
+                return false;
+            }
+
+            evaluation = new InteractionEvaluation(bestContext, bestPoint, bestScore, ChooseAnchor(bestPoint));
+            return true;
+        }
+
+        /// <summary>Where the prompt goes when no point anchors it: above the object. Use <see cref="TryGetBounds"/> for its size.</summary>
+        public Vector3 GetFallbackAnchor()
+        {
+            return TryGetBounds(out var bounds) ? new Vector3(bounds.center.x, bounds.max.y, bounds.center.z) : transform.position;
+        }
+
+        /// <summary>The bounds of the enabled colliders of this object. False when it has none.</summary>
+        public bool TryGetBounds(out Bounds bounds)
+        {
+            EnsureInitialised();
+            bounds = default;
+            var any = false;
+            for (var i = 0; i < _colliders.Length; i++)
+            {
+                var collider = _colliders[i];
+                if (collider == null || !collider.enabled || !collider.gameObject.activeInHierarchy)
+                {
+                    continue;
+                }
+
+                if (any)
+                {
+                    bounds.Encapsulate(collider.bounds);
+                }
+                else
+                {
+                    bounds = collider.bounds;
+                    any = true;
+                }
+            }
+
+            return any;
+        }
+
+        private Vector3 ChooseAnchor(InteractionPoint best)
+        {
+            if (best != null && best.AnchorsPrompt)
+            {
+                return best.Position;
+            }
+
+            for (var i = 0; i < _points.Length; i++)
+            {
+                if (_points[i] != null && _points[i].isActiveAndEnabled && _points[i].AnchorsPrompt)
+                {
+                    return _points[i].Position;
+                }
+            }
+
+            return GetFallbackAnchor();
+        }
+
         private void EnsureInitialised()
         {
             if (_initialised)
@@ -327,6 +481,7 @@ namespace Studio.Runtime.Interaction
             }
 
             _tint = new RendererTint(GetComponentsInChildren<Renderer>(true));
+            RefreshPoints();
         }
 
         private void CaptureClosedPose()

@@ -36,6 +36,33 @@ La pose que tiene el objeto en la escena es la de **cerrado**; el giro o el desp
 - **Highlight**: tiñe el objeto mientras se apunta a él. No modifica los materiales (usa un `MaterialPropertyBlock`).
 - **Reglas propias**: hereda de `Interactable` y sobrescribe `CheckCustomCondition` para añadir tu condición (una misión, la hora del día...).
 
+## Puntos de interacción
+
+Un objeto puede tener uno o varios `InteractionPoint`: un hijo colocado donde va la mano (el pomo de una puerta, una palanca, una balda). Sin puntos, el objeto se usa entero y el aviso sale arriba, como antes; con puntos, cada uno aporta:
+
+- **Altura**: la del punto respecto a los pies del jugador. Se clasifica como `Low`, `Mid`, `High` u `Overhead` según la altura del cuerpo (*Body Height* del `Interactor`), así que un mismo punto es "alto" para un jugador bajo y "medio" para uno alto. Los umbrales se ajustan en *Height Thresholds*.
+- **Lado**: la flecha azul del punto marca por dónde se usa. *Approach Angle* limita desde qué lado puede acercarse el jugador (180 = cualquiera, 90 = solo la mitad de delante). El contexto distingue `Front`, `Back`, `Left` y `Right`.
+- **Alcance vertical**: el jugador solo puede usar puntos entre *Min Reach Height* y *Max Reach Height* respecto a sus pies (por defecto de -0,6 a 2,4 m). Un punto más alto o más bajo no se puede usar.
+- **Radio**: distancia máxima desde ese punto (0 usa *Max Distance* del interactuable).
+- **Aviso**: con *Anchors Prompt* el aviso se muestra sobre el punto. *Prompt Offset* del interactuable lo desplaza.
+
+Si hay varios candidatos con la misma prioridad, gana el que está más cerca, mejor centrado y a una altura más natural (cerca de la cintura).
+
+El `Interactor` expone lo que ve: `CurrentContext` (altura, banda, lado, distancia), `CurrentPoint` y `CurrentAnchor`. Son la base para animar al personaje según la altura (agacharse, estirar el brazo) y para que otros módulos reaccionen.
+
+Para añadir un punto: en el Inspector del `Interactable`, **Add interaction point**, o `GameObject > Studio > Interaction > Add Interaction Point`. Colócalo con el gizmo de movimiento; en la Scene view se ve como una esfera amarilla con una flecha azul.
+
+### Aviso sobre el objeto
+
+`InteractionPromptView` tiene dos modos en *Placement*:
+
+| Modo | Dónde sale |
+|---|---|
+| Screen | En un sitio fijo cerca del borde inferior de la pantalla (el comportamiento de siempre). |
+| World | Encima del objeto, siguiéndolo al mover la cámara. Usa la cámara de *Camera* o, si está vacía, la principal. Se oculta si el objeto queda detrás de la cámara. |
+
+*Set up the selected player* crea el aviso en modo World; los avisos que ya tenías siguen en Screen hasta que lo cambies.
+
 ## Detección
 
 | Modo | Para qué | Cómo |
