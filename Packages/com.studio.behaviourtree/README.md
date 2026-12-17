@@ -12,8 +12,8 @@ Módulo de Studio para IA. Define el comportamiento de los NPC (patrullar, perse
 
 Un **árbol de comportamiento** es un conjunto de nodos conectados. En cada tick se recorre desde la raíz, y cada nodo devuelve **Success**, **Failure** o **Running** (todavía está trabajando). Los nodos pueden ser:
 
-- **Composites** (varios hijos): *Sequence* (hace todo en orden y falla al primer fallo), *Selector* (prueba hasta que uno funcione) y *Parallel* (todos a la vez).
-- **Decorators** (un hijo): *Inverter*, *Succeeder*, *Repeater* y *Cooldown*.
+- **Composites** (varios hijos): *Sequence* (hace todo en orden y falla al primer fallo), *Selector* (prueba hasta que uno funcione), *Random Selector* (igual, en orden aleatorio) y *Parallel* (todos a la vez).
+- **Decorators** (un hijo): *Inverter*, *Succeeder*, *Repeater*, *Cooldown*, *Timeout* y *Retry*.
 - **Condition** y **Action** (sin hijos): comprueban algo o hacen algo.
 
 El **blackboard** es la memoria compartida del NPC: valores con nombre (el objetivo, un destino, una bandera) que los nodos leen y escriben.
@@ -49,6 +49,40 @@ Añade el componente **Behaviour Tree Runner** (*Studio > AI*) al objeto y asíg
 | Detect Target | Condition | Busca en un cono de visión con capas y línea de visión; guarda el objetivo |
 | Check Distance | Condition | Éxito si el objetivo está más cerca (o más lejos) que una distancia |
 | Has Value / Check Flag | Condition | Comprueba una clave del blackboard |
+| Can See Target | Condition | Éxito mientras el objetivo del blackboard sigue dentro del cono de visión y sin obstáculos |
+| Hear Noise | Condition | Éxito al oír un ruido nuevo; guarda su posición (y quién lo hizo) |
+| Remember Target | Action | Guarda la última posición conocida del objetivo un tiempo después de perderlo |
+| Chance | Condition | Éxito con una probabilidad (variedad en lo que hace el NPC) |
+| Compare Number | Condition | Compara un número del blackboard (vida, munición) con un valor |
+| Timeout | Decorator | Da un tiempo máximo al hijo; si se pasa, lo detiene y falla |
+| Retry | Decorator | Vuelve a ejecutar el hijo cuando falla, hasta un número de intentos |
+| Random Selector | Composite | Prueba los hijos en orden aleatorio |
+
+### Sensores: vista y oído
+
+- **Vista:** *Detect Target* busca en un cono con capas y línea de visión. *Can See Target* comprueba si un objetivo que ya conoces sigue a la vista (cono de visión y capas que lo tapan): sirve para saber cuándo se pierde una persecución. *Remember Target* guarda su **última posición conocida** (`lastKnownPosition`) durante unos segundos y después la olvida: envía al NPC allí con *Move To* y, si no encuentra nada, vuelve a patrullar.
+- **Oído:** cualquier cosa del juego puede hacer ruido con un componente **Noise Emitter** (`Studio > AI > Noise Emitter` en Add Component) llamando a `Emit()` desde un evento de animación, un UnityEvent o código (`NoiseBus.Emit(posición, radio, objeto)`). El radio es hasta dónde se oye con oído normal. El nodo *Hear Noise* oye cada ruido **una sola vez**, guarda su posición en `noisePosition` y puede guardar quién lo hizo. Con **Hearing** se hace al NPC sordo (menos de 1) o muy atento (más de 1), y con las capas de **Obstacle Layers** los muros apagan el sonido (un ruido tras un muro cuenta como si estuviera *Muffling* veces más lejos). Un ruido propio no lo oye el mismo objeto.
+
+Ejemplo de guardia que investiga ruidos:
+
+```
+Selector
+ ├─ Sequence
+ │   ├─ Detect Target
+ │   └─ ...persigue y ataca...
+ ├─ Sequence
+ │   ├─ Hear Noise
+ │   ├─ Move To (noisePosition)
+ │   └─ Wait 2
+ └─ ...patrulla...
+```
+
+### Utilidades
+
+- **Timeout:** una persecución o un camino que se atasca no dura para siempre.
+- **Retry:** intentar abrir una puerta o encontrar un camino varias veces antes de rendirse.
+- **Chance** y **Random Selector:** que dos guardias no hagan siempre lo mismo.
+- **Compare Number:** huir con poca vida (`health` menor que 25) sin escribir código.
 
 ### Ejemplo: guardia que patrulla, persigue y ataca
 
@@ -119,3 +153,5 @@ En Play Mode, abre el árbol con el NPC seleccionado (o cualquier NPC que lo use
 - El doble clic sobre el asset no abre el editor: usa el botón de su Inspector o el menú.
 - Si cambias el árbol en Play Mode, los NPC que ya están en marcha siguen con su copia: reiníciales (`StartTree()`).
 - Sin tests de PlayMode: el movimiento, la visión y el editor visual hay que comprobarlos en Unity.
+- El oído no tiene en cuenta las rutas por el NavMesh: usa la distancia en línea recta, con el muro como penalización.
+- Los ruidos viven en un registro global de 64 entradas: en una escena muy ruidosa los más antiguos se descartan antes.
