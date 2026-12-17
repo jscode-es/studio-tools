@@ -1,0 +1,25 @@
+{
+    "name": "Studio.Editor.Modules.LightingRendering.Tests",
+    "rootNamespace": "Studio.Editor.Modules.LightingRendering.Tests",
+    "references": [
+        "Studio.Editor.Modules.LightingRendering",
+        "Studio.Runtime.LightingRendering",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
