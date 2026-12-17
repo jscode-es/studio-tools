@@ -1,0 +1,104 @@
+.sloc-tabs {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.sloc-tabs > Button {
+    margin-right: 4px;
+    margin-bottom: 2px;
+}
+
+.sloc-tab--active {
+    background-color: rgba(70, 130, 220, 0.45);
+}
+
+.sloc-row {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+}
+
+.sloc-row > * {
+    margin-right: 6px;
+    margin-bottom: 2px;
+}
+
+.sloc-grow {
+    flex-grow: 1;
+}
+
+.sloc-notice {
+    white-space: normal;
+    margin-bottom: 8px;
+    opacity: 0.85;
+}
+
+.sloc-section-title {
+    -unity-font-style: bold;
+    margin-top: 8px;
+    margin-bottom: 4px;
+}
+
+.sloc-language {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.sloc-language__code {
+    width: 64px;
+    flex-shrink: 0;
+    -unity-font-style: bold;
+}
+
+.sloc-language__bar {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 80px;
+    margin-right: 8px;
+}
+
+.sloc-language__detail {
+    flex-shrink: 1;
+    min-width: 0;
+    white-space: normal;
+    opacity: 0.8;
+}
+
+.sloc-item {
+    flex-direction: row;
+    align-items: center;
+    padding: 3px 6px;
+    margin-bottom: 2px;
+    border-radius: 4px;
+    background-color: rgba(128, 128, 128, 0.12);
+}
+
+.sloc-item:hover {
+    background-color: rgba(128, 128, 128, 0.28);
+}
+
+.sloc-item__main {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sloc-item__side {
+    flex-shrink: 1;
+    min-width: 0;
+    margin-left: 8px;
+    opacity: 0.7;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sloc-problem {
+    color: rgb(230, 160, 60);
+}

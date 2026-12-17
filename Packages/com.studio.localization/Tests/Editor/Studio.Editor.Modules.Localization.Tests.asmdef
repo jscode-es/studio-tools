@@ -1,0 +1,28 @@
+{
+    "name": "Studio.Editor.Modules.Localization.Tests",
+    "rootNamespace": "Studio.Editor.Modules.Localization.Tests",
+    "references": [
+        "Studio.Editor.Modules.Localization",
+        "Studio.Runtime.Localization",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "Unity.Localization",
+        "Unity.Localization.Editor",
+        "Unity.ResourceManager"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
