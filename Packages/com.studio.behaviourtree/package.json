@@ -1,8 +1,8 @@
 {
   "name": "com.studio.behaviourtree",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "displayName": "Studio Behaviour Tree",
-  "description": "Studio module for AI: visual behaviour trees for NPCs (sequences, selectors, decorators, conditions and actions), a blackboard, live debugging in Play Mode and a set of ready-made NavMesh and sight actions.",
+  "description": "Studio module for AI: visual behaviour trees for NPCs (sequences, selectors, decorators, conditions and actions), a blackboard, live debugging in Play Mode and a set of ready-made NavMesh, sight and hearing nodes, plus utility nodes (timeout, retry, chance, compare, random selector).",
   "unity": "6000.0",
   "documentationUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.behaviourtree/README.md",
   "changelogUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.behaviourtree/CHANGELOG.md",

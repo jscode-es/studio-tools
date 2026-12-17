@@ -3,6 +3,15 @@
 All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+## [0.2.0] - 2026-12-17
+
+### Added
+- Sensors: **Hear Noise** (with `NoiseEmitter`, `NoiseBus` and a bounded `NoiseLog`; each noise is heard once, hearing and wall muffling are adjustable), **Can See Target** and **Remember Target** (last known position that is forgotten after a while).
+- Utility nodes: **Timeout**, **Retry**, **Chance**, **Compare Number** and **Random Selector**.
+- Plain C# helpers (`SightMath`, `TargetMemory`, `BtUtilityMath`) with tests.
+
 ## [0.1.2] - 2026-12-17
 
 ### Added

@@ -69,9 +69,9 @@
         {
             "packageName": "com.studio.behaviourtree",
             "displayName": "Behaviour Tree",
-            "description": "Visual behaviour trees for NPCs with a blackboard, ready-made NavMesh and sight actions, and live debugging in Play Mode.",
+            "description": "Visual behaviour trees for NPCs with a blackboard, ready-made NavMesh, sight and hearing nodes, utility nodes, and live debugging in Play Mode.",
             "category": "AI",
-            "version": "0.1.2",
+            "version": "0.2.0",
             "minCoreVersion": "0.4.0"
         },
         {
