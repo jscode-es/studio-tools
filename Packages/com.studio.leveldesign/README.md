@@ -85,6 +85,8 @@ Cada trazo (o colocación, o borrado) es **un solo paso de Undo** (Ctrl+Z). Mien
 - **Scale min/max:** escala uniforme aleatoria entre los dos valores (nunca deforma). **Random turn:** giro aleatorio sobre el eje vertical. **Max tilt:** inclinación aleatoria máxima.
 - **Align to surface:** 0 los deja verticales (árboles), 1 los pone perpendiculares a la superficie (musgo, hierba en una pared).
 - **Vertical offset:** mueve el prefab a lo largo de la normal; negativo, lo hunde (rocas).
+- **Min slope / Max slope** (grados): solo se coloca donde el suelo tiene esa inclinación. 0 a 90 lo permite todo; baja el máximo para mantener los árboles fuera de las laderas y sube el mínimo para poner musgo o rocas solo en paredes.
+- **Limit by height** con **Lowest height / Highest height** (metros, Y del mundo): solo se coloca entre esas dos alturas, por ejemplo la nieve por encima de 200 m.
 
 ### A lo largo de un camino
 
@@ -112,7 +114,7 @@ Lo pintado va a un **contenedor** por capa, con la ruta que definas en la paleta
 
 ### Límites de esta versión
 
-- Se pinta sobre colliders, sobre mallas sin collider (con la misma precisión que el resto de herramientas del editor) y, si no hay nada, sobre el plano del suelo (y = 0). No hay máscaras por pendiente ni por altura.
+- Se pinta sobre colliders, sobre mallas sin collider (con la misma precisión que el resto de herramientas del editor) y, si no hay nada, sobre el plano del suelo (y = 0). Las máscaras de pendiente y de altura valen para el pincel y para un camino (en un camino, la pendiente solo cuenta con **Drop onto surface**, y el mensaje dice cuántos prefabs dejó fuera). **Place**, que coloca de uno en uno, no las aplica: ahí decides tú.
 - Existe un `Scatter Brush` más completo en `F:\game\packages\level_design` (con máscaras, pinceles predefinidos y favoritos). Este módulo es independiente y no lo sustituye ni lo modifica.
 - Los ajustes del pincel y del camino se guardan en la paleta: cambiarlos modifica el asset compartido.
 - A lo largo de un camino se usa solo la primera spline del contenedor, y cada pulsación coloca un juego completo de prefabs: para repetir encima, deshaz primero.

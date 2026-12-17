@@ -106,6 +106,28 @@ namespace Studio.Editor.Modules.LevelDesign
         [SerializeField]
         private bool _pathClosed;
 
+        [Tooltip("Gentlest slope that gets prefabs, in degrees. 0 allows flat ground; raise it for cliffs and rock faces.")]
+        [Range(0f, 90f)]
+        [SerializeField]
+        private float _minSlope;
+
+        [Tooltip("Steepest slope that gets prefabs, in degrees. 90 allows any surface; lower it to keep trees off steep hills.")]
+        [Range(0f, 90f)]
+        [SerializeField]
+        private float _maxSlope = 90f;
+
+        [Tooltip("Only place prefabs between the two heights below (world Y).")]
+        [SerializeField]
+        private bool _useHeightRange;
+
+        [Tooltip("Lowest world height that gets prefabs, in metres.")]
+        [SerializeField]
+        private float _minHeight;
+
+        [Tooltip("Highest world height that gets prefabs, in metres.")]
+        [SerializeField]
+        private float _maxHeight = 100f;
+
         public string ContainerPath => _containerPath;
 
         public IReadOnlyList<Item> Items => _items;
@@ -143,6 +165,8 @@ namespace Studio.Editor.Modules.LevelDesign
         public bool PathSnapToSurface => _pathSnapToSurface;
 
         public bool PathClosed => _pathClosed;
+
+        public PlacementMask Mask => new PlacementMask(_minSlope, _maxSlope, _useHeightRange, _minHeight, _maxHeight);
 
         public void SetRadius(float radius)
         {

@@ -226,6 +226,11 @@ namespace Studio.Editor.Modules.LevelDesign
                 _brushHost.Add(Field("_alignToNormal", "Align to surface"));
                 _brushHost.Add(Field("_verticalOffset", "Vertical offset (m)"));
                 _brushHost.Add(Field("_snapToGrid", "Snap to grid (Place)"));
+                _brushHost.Add(Field("_minSlope", "Min slope (degrees)"));
+                _brushHost.Add(Field("_maxSlope", "Max slope (degrees)"));
+                _brushHost.Add(Field("_useHeightRange", "Limit by height"));
+                _brushHost.Add(Field("_minHeight", "Lowest height (m)"));
+                _brushHost.Add(Field("_maxHeight", "Highest height (m)"));
                 _pathHost.Add(Field("_pathSpacing", "Spacing (m)"));
                 _pathHost.Add(Field("_pathSideOffset", "Side offset (m)"));
                 _pathHost.Add(Field("_pathJitter", "Random side shift (m)"));

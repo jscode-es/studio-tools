@@ -91,6 +91,10 @@ Los ajustes son **opcionales**. Sin ellos se usan 32 voces, 1,5 s de crossfade, 
 
 Los volúmenes guardados con `SaveVolumes()` usan `PlayerPrefs` (claves `Studio.Audio.*`) y tienen prioridad sobre el volumen por defecto del asset hasta que llames a `ResetVolumes()`.
 
+## Avisos en el Inspector
+
+**Sound Emitter** avisa cuando no tiene Sound Event (Play no haría nada) o cuando el Volume Scale es 0. Se actualiza solo. Necesita el núcleo 0.7.0 (`StudioInspector`).
+
 ## Limitaciones conocidas
 
 - No hay pausa por bus ni reverb/zonas de ambiente: el ambiente se resuelve con eventos en loop del bus Ambience.

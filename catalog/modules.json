@@ -39,7 +39,7 @@
             "displayName": "Level Design",
             "description": "Blockout Kit (greybox levels at real scale) and Prefab Painter (paint or place prefabs with shared palettes, or along a path or spline).",
             "category": "LevelDesign",
-            "version": "0.3.0",
+            "version": "0.4.0",
             "minCoreVersion": "0.4.0"
         },
         {
@@ -55,8 +55,8 @@
             "displayName": "Audio Manager",
             "description": "Sound Events with random variations and mixing buses, music crossfades, and a window to audition and validate them.",
             "category": "Audio",
-            "version": "0.1.2",
-            "minCoreVersion": "0.4.0"
+            "version": "0.1.3",
+            "minCoreVersion": "0.7.0"
         },
         {
             "packageName": "com.studio.uikit",
@@ -87,7 +87,7 @@
             "displayName": "Terrain Toolkit",
             "description": "Creates terrains with a standard size, shapes them with seeded noise or a heightmap, sculpts with rules (flatten, smooth, erosion, paths) and paints the layers automatically by height and slope.",
             "category": "WorldBuilding",
-            "version": "0.1.2",
+            "version": "0.2.0",
             "minCoreVersion": "0.4.0"
         },
         {
@@ -143,8 +143,8 @@
             "displayName": "Lighting & Rendering",
             "description": "Lighting and render tools on the native RenderSettings and Lightmapping APIs: lighting presets as assets (skybox, ambient light, fog, main light and an optional post-processing volume) that apply to a scene with Undo for the lights or blend at runtime, a background bake manager for several scenes, and a render validator for broken or Built-in shaders, empty material slots, extra realtime lights and static meshes without lightmap UVs. Pre-build check and optional Debug Console commands.",
             "category": "LightingRendering",
-            "version": "0.1.0",
-            "minCoreVersion": "0.4.0"
+            "version": "0.1.1",
+            "minCoreVersion": "0.7.0"
         },
         {
             "packageName": "com.studio.physics",
@@ -159,16 +159,16 @@
             "displayName": "Scenes",
             "description": "Scene loading on the native SceneManager: asynchronous loads with progress events and a fade or a UI Kit loading screen, scene groups as assets (a main scene plus additive scenes loaded and unloaded together), a Bootstrap scene that always starts first, a scenes window with Build Settings sync, and a validator for scenes missing from the project or the build. Pre-build check and optional Debug Console commands (scene, load).",
             "category": "Project",
-            "version": "0.1.2",
-            "minCoreVersion": "0.6.0"
+            "version": "0.1.3",
+            "minCoreVersion": "0.7.0"
         },
         {
             "packageName": "com.studio.streaming",
             "displayName": "World Streaming",
             "description": "World streaming for big maps on the native SceneManager: the world is a grid of cells, each one an additive scene, loaded around the player and unloaded further out (with hysteresis), nearest and in the direction of travel first, with a limit of simultaneous loads, layers per cell with their own distances and an optional floating origin. Splits a scene or a terrain into cells with a preview, shows a cell map and validates the cells. Connects with Scene Loader, Save System and the Debug Console.",
             "category": "WorldBuilding",
-            "version": "0.1.1",
-            "minCoreVersion": "0.6.0"
+            "version": "0.1.2",
+            "minCoreVersion": "0.7.0"
         }
     ]
 }

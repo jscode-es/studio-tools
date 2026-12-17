@@ -180,10 +180,16 @@ namespace Studio.Editor.Modules.LevelDesign
             }
 
             var reach = Mathf.Max(palette.Radius, 1f);
+            var mask = palette.Mask;
             foreach (var offset in points)
             {
                 var from = centre + first * offset.x + second * offset.y + normal * reach;
                 if (!PrefabSurface.TryHit(new Ray(from, -normal), container, out var hitPoint, out var hitNormal))
+                {
+                    continue;
+                }
+
+                if (!mask.Allows(hitPoint, hitNormal))
                 {
                     continue;
                 }

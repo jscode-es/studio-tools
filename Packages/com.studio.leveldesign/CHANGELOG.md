@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-17
+
+### Added
+- Prefab Painter: **slope and height limits** in the palette (Min slope, Max slope, Limit by height, Lowest height, Highest height). The brush and the path placement leave out the spots where the ground is too flat, too steep, too low or too high. Along a path the slope only counts with Drop onto surface on, and the result says how many prefabs were left out.
+- `PlacementMask`: the rule behind the limits, plain C# with tests.
+
 ## [0.3.0] - 2026-12-17
 
 ### Added

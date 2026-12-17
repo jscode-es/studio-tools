@@ -93,6 +93,10 @@ Con `com.studio.debug` instalado:
 - `scene`: escenas cargadas, escena activa, grupo actual y grupos disponibles.
 - `load <idOrScene> [reload]`: carga un grupo por id, o una escena por ruta o nombre.
 
+## Avisos en el Inspector
+
+**Scene Load Trigger** avisa cuando no tiene Group asignado (Load Group no haría nada, aunque Load y Reload siguen valiendo). Se actualiza solo. Necesita el núcleo 0.7.0 (`StudioInspector`).
+
 ## Qué no hace
 
 - No usa Addressables ni AssetBundles: las escenas están en las Build Settings.

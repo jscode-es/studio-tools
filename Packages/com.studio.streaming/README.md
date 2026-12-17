@@ -98,6 +98,10 @@ Pestaña **Validator**: ver [validator-rules.md](Documentation~/validator-rules.
 
 Con el **Build Manager** instalado, la comprobación `studio.streaming` ejecuta el validador antes de cada build: una celda sin escena, con una escena que no existe o que no está en las Build Settings la bloquea, porque fallaría al cargarse en el juego. Los avisos no bloquean. Se puede apagar en **Project Settings > Studio > World Streaming**.
 
+## Avisos en el Inspector
+
+El componente **World Streamer** muestra encima de sus campos lo que le falta o no encaja: sin Streaming World (error), sin Focus (aviso), Floating Origin sin objetos que desplazar, o más de un World Streamer en la escena. Los avisos se actualizan solos al arreglar el problema. Necesita el núcleo 0.7.0 (`StudioInspector`).
+
 ## Qué no hace
 
 - Es 2D en planta (X y Z): no divide el mundo en altura.

@@ -98,6 +98,10 @@ Con `com.studio.debug` instalado, y solo en el editor y en builds de desarrollo:
 | `lighting-set <preset> [segundos]` | Mezcla a un preset. Sin segundos usa el valor por defecto del controlador; `0` es inmediato. |
 | `render-stats` | Muestra pipeline, calidad, luces, renderers y tiempo del último frame. La primera vez arranca las mediciones; **desde la segunda llamada** añade draw calls, SetPass calls y triángulos (en el editor son los del editor). |
 
+## Avisos en el Inspector
+
+**Lighting Preset Controller** avisa de una lista de presets vacía, de un Start Preset que no está en la lista y de Apply On Start sin Start Preset. Se actualiza solo. Necesita el núcleo 0.7.0 (`StudioInspector`).
+
 ## Qué no hace
 
 - No sustituye a la ventana Lighting de Unity: edita los ajustes de la escena, no los de bake (resolución de lightmaps, samples...).
