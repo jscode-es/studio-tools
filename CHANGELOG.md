@@ -8,7 +8,7 @@ Núcleo 0.5.0: visor `Studio > Help > Documentation` y botón **?** en cada vent
 
 | Paquete | Versión | Tag |
 | --- | --- | --- |
-| `com.studio.animation` | 0.1.0 | `com.studio.animation-v0.1.0` |
+| `com.studio.animation` | 0.1.1 | `com.studio.animation-v0.1.1` |
 | `com.studio.assets` | 0.2.3 | `com.studio.assets-v0.2.3` |
 | `com.studio.behaviourtree` | 0.1.2 | `com.studio.behaviourtree-v0.1.2` |
 | `com.studio.build` | 0.1.2 | `com.studio.build-v0.1.2` |
@@ -28,7 +28,7 @@ Núcleo 0.5.0: visor `Studio > Help > Documentation` y botón **?** en cada vent
 | `com.studio.uikit` | 0.1.2 | `com.studio.uikit-v0.1.2` |
 
 - Los módulos nuevos (`com.studio.localization`, `com.studio.animation`) y todos los demás exigen el núcleo 0.4.0 o superior (`minCoreVersion`).
-- Los tags publicados antes no se mueven.
+- `com.studio.animation-v0.1.0` salió sin los `.meta` del paquete: usa `com.studio.animation-v0.1.1`. Los tags publicados no se mueven.
 
 ## 2026-12-17: primera publicación
 

@@ -3,6 +3,11 @@
 All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-17
+
+### Fixed
+- Added the Unity `.meta` files that were missing, so the package works when it is installed from Git (a read-only package cannot generate them). `0.1.0` was published without them: use `0.1.1` or newer.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added
