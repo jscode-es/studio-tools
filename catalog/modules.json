@@ -5,7 +5,7 @@
         {
             "packageName": "com.studio.project",
             "displayName": "Project Setup",
-            "description": "Creates and validates the studio's standard folder structure.",
+            "description": "Creates and validates the studio's standard folder structure, and adds a Workspace to jump between scenes and mark the Hierarchy.",
             "category": "Project",
             "version": "0.1.2",
             "minCoreVersion": "0.4.0"

@@ -1,9 +1,10 @@
 # Studio Project
 
-Módulo de Studio para preparar proyectos. Incluye **Project Setup**.
+Módulo de Studio para preparar proyectos y moverse por ellos. Incluye **Project Setup** y **Workspace**.
 
-- Paquete UPM: `com.studio.project` (requiere el núcleo `com.studio.tools` 0.1.0 o superior)
-- Menú: **Studio > Project > Project Setup**
+- Paquete UPM: `com.studio.project` (requiere el núcleo `com.studio.tools` 0.6.0 o superior)
+- Menú: **Studio > Project > Project Setup** y **Studio > Project > Workspace**
+- Ajustes de Workspace: **Project Settings > Studio > Workspace**
 
 ![Ventana Project Setup](Documentation~/images/project-setup.png)
 
@@ -63,9 +64,41 @@ Un proyecto nuevo de Unity (plantilla URP) trae restos que no necesitamos. Como 
 - No toca ningún otro asset de la raíz de `Assets`.
 - Si hay una escena abierta con cambios, pide guardarla antes. No funciona en Play Mode.
 
+## Workspace
+
+Una ventana para moverte por el proyecto sin buscar en el Project, y unas marcas en la Hierarchy para que una escena grande se lea de un vistazo.
+
+![Ventana Workspace](Documentation~/images/workspace.png)
+
+### Escenas
+
+La pestaña **Scenes** lista todas las escenas de `Assets/` por nombre, con un buscador (todas las palabras tienen que estar en la ruta). Arriba salen las **Recent** (las últimas 8 que abriste desde aquí). Cada fila dice si la escena está en Build Settings (y su número) y se marca si está abierta. **Open** pregunta si guardar los cambios de las escenas abiertas y la abre; **Add** la añade a las abiertas sin cerrar nada; **Ping** la selecciona en el Project. No funciona en Play Mode.
+
+### Favoritos
+
+La pestaña **Favorites** guarda los assets que más usas: arrástralos a la ventana, pulsa **Add selection**, o haz clic derecho en un asset y elige **Studio > Toggle Favorite**. Cada favorito se abre (una escena se abre como arriba), se selecciona, sube, baja o se quita. Los favoritos y las escenas recientes son **personales**: viven en `UserSettings/StudioWorkspace.asset` y no se versionan.
+
+### Marcas en la Hierarchy
+
+- **Separadores.** Un objeto cuyo nombre empieza con dos o más de `-`, `=`, `_`, `#`, `*` o `~` (por ejemplo `--- Environment ---`) se dibuja como una cabecera de sección a todo el ancho. Créalos con **GameObject > Studio > Hierarchy Separator**: son objetos vacíos con el tag `EditorOnly`, así que Unity los deja fuera de las builds.
+- **Reglas.** Cada regla busca por prefijo del nombre, parte del nombre, tag, layer o componente (por el nombre de su tipo, como `Camera`) y colorea la fila y añade un icono de Unity (por ejemplo `Camera Icon`). Gana la primera regla activa que coincide. De partida hay cuatro: cámaras, luces, fuentes de audio y canvas.
+- Las reglas y los separadores son del proyecto y se versionan en `ProjectSettings/StudioWorkspace.asset`. Se editan en la pestaña **Hierarchy rules** o en **Project Settings > Studio > Workspace**.
+
+### Búsqueda de Studio
+
+Las escenas y los favoritos aparecen en la búsqueda global de Studio (**Open scene: …** y **Favorite: …**).
+
+### Límites
+
+- Solo las marcas visuales: Workspace nunca modifica ni guarda una escena por sí mismo, salvo crear el separador que pides.
+- La Hierarchy se dibuja con la API de Unity de cada versión: `hierarchyWindowItemByEntityIdOnGUI` desde Unity 6000.5 y `hierarchyWindowItemOnGUI` antes.
+- Solo se listan escenas de `Assets/`, no las de paquetes.
+- Las reglas por componente leen los componentes de cada fila visible (se guardan medio segundo); si una jerarquía enorme se nota lenta, usa reglas de nombre, tag o layer.
+
 ## Estructura del paquete
 
 ```
-Editor/        Lógica (definición, análisis, creación) y ventana UI Toolkit
-Tests/Editor/  Tests de la definición, el análisis y la creación de carpetas
+Editor/            Lógica (definición, análisis, creación) y ventana UI Toolkit de Project Setup
+Editor/Workspace/  Workspace: separadores, reglas, listas, ajustes, marcas de la Hierarchy y ventana
+Tests/Editor/  Tests de la definición, el análisis y la creación de carpetas, y de Workspace
 ```
