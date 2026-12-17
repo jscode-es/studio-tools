@@ -14,6 +14,7 @@ namespace Studio.Runtime.SceneLoading
         /// <summary>Key of the editor session value that remembers the scene Play was pressed from.</summary>
         public const string EditorStartKey = "Studio.SceneLoading.StartedFrom";
 
+        private static readonly Dictionary<string, int> s_kept = new Dictionary<string, int>();
         private static SceneLoader s_loader;
         private static SceneLoaderSettings s_settings;
         private static ISceneTransition s_transition;
@@ -59,6 +60,42 @@ namespace Studio.Runtime.SceneLoading
             get => s_transition;
             set => s_transition = value;
         }
+
+        /// <summary>
+        /// Keeps a scene loaded when a group changes, the way a persistent scene is. Other modules use it for scenes they
+        /// load themselves (the cells of World Streaming, for example). Calls are counted: release it as many times as you
+        /// kept it.
+        /// </summary>
+        public static void KeepLoaded(string scenePath)
+        {
+            if (string.IsNullOrEmpty(scenePath))
+            {
+                return;
+            }
+
+            s_kept.TryGetValue(scenePath, out var count);
+            s_kept[scenePath] = count + 1;
+        }
+
+        /// <summary>Lets a scene kept with <see cref="KeepLoaded"/> be unloaded by the next group load again.</summary>
+        public static void ReleaseKept(string scenePath)
+        {
+            if (string.IsNullOrEmpty(scenePath) || !s_kept.TryGetValue(scenePath, out var count))
+            {
+                return;
+            }
+
+            if (count <= 1)
+            {
+                s_kept.Remove(scenePath);
+            }
+            else
+            {
+                s_kept[scenePath] = count - 1;
+            }
+        }
+
+        internal static IEnumerable<string> KeptScenes => s_kept.Keys;
 
         /// <summary>Loads a group: its scenes are loaded together and the scenes of the previous group are unloaded.</summary>
         /// <returns>False when the request was refused (a load is running, or the group is not valid); the reason is logged.</returns>
@@ -167,6 +204,7 @@ namespace Studio.Runtime.SceneLoading
             s_loader = null;
             s_settings = null;
             s_transition = null;
+            s_kept.Clear();
             Current = string.Empty;
             LoadStarted = null;
             ProgressChanged = null;

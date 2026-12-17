@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- `StudioScenes.KeepLoaded` and `StudioScenes.ReleaseKept`, so scenes that other modules load by themselves (World Streaming cells) survive a group change.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added

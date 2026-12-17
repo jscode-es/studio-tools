@@ -1,0 +1,25 @@
+{
+    "name": "Studio.Runtime.Streaming.SceneLoader",
+    "rootNamespace": "Studio.Runtime.Streaming.SceneLoader",
+    "references": [
+        "Studio.Runtime.Streaming",
+        "Studio.Runtime.SceneLoading"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "STUDIO_SCENES_KEEP"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.studio.scenes",
+            "expression": "0.1.1",
+            "define": "STUDIO_SCENES_KEEP"
+        }
+    ],
+    "noEngineReferences": false
+}
