@@ -1,0 +1,20 @@
+{
+  "name": "com.studio.physics",
+  "version": "0.1.0",
+  "displayName": "Studio Physics",
+  "description": "Studio module for Physics: layer names and the collision matrix saved as a preset you can apply to any project (with a preview), a validator that finds Rigidbodies without colliders, concave mesh colliders on dynamic objects, bad scales, moving static colliders and extreme masses, physics material presets (ice, rubber, metal...), and a collider debugger that draws colliders, contacts, active triggers and raycasts with a layer filter. It uses the native Unity physics (PhysX).",
+  "unity": "6000.0",
+  "documentationUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.physics/README.md",
+  "changelogUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.physics/CHANGELOG.md",
+  "keywords": [
+    "studio",
+    "physics",
+    "collision",
+    "layers",
+    "debug"
+  ],
+  "author": {
+    "name": "JSCode",
+    "url": "https://github.com/jscode-es"
+  }
+}

@@ -145,6 +145,14 @@
             "category": "LightingRendering",
             "version": "0.1.0",
             "minCoreVersion": "0.4.0"
+        },
+        {
+            "packageName": "com.studio.physics",
+            "displayName": "Physics",
+            "description": "Physics tools on the native 3D PhysX APIs: layer and collision-matrix presets as assets with preview, confirmation and revert, a validator for concave mesh colliders on moving bodies, Rigidbodies without colliders, bad scales, animated static colliders, triggers that never fire and extreme masses, physics material presets, and a collider debugger that draws colliders, contacts and queries. Pre-build check and optional Debug Console commands (physics, timescale, colliders).",
+            "category": "Physics",
+            "version": "0.1.0",
+            "minCoreVersion": "0.4.0"
         }
     ]
 }

@@ -1,0 +1,118 @@
+.sphys-tabs {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.sphys-tabs > Button {
+    margin-right: 4px;
+    margin-bottom: 2px;
+}
+
+.sphys-tab--active {
+    background-color: rgba(70, 130, 220, 0.45);
+}
+
+.sphys-row {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+}
+
+.sphys-row > * {
+    margin-right: 6px;
+    margin-bottom: 2px;
+}
+
+.sphys-grow {
+    flex-grow: 1;
+}
+
+.sphys-notice {
+    white-space: normal;
+    margin-bottom: 8px;
+    opacity: 0.85;
+}
+
+.sphys-message {
+    white-space: normal;
+    margin-top: 4px;
+    margin-bottom: 6px;
+}
+
+.sphys-section-title {
+    -unity-font-style: bold;
+    margin-top: 8px;
+    margin-bottom: 4px;
+}
+
+.sphys-item {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 3px 6px;
+    margin-bottom: 2px;
+    border-radius: 4px;
+    background-color: rgba(128, 128, 128, 0.12);
+}
+
+.sphys-item:hover {
+    background-color: rgba(128, 128, 128, 0.28);
+}
+
+.sphys-item__main {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    white-space: normal;
+}
+
+.sphys-item__side {
+    flex-shrink: 1;
+    min-width: 0;
+    margin-left: 8px;
+    opacity: 0.7;
+    white-space: normal;
+}
+
+.sphys-item > Button {
+    margin-left: 4px;
+}
+
+.sphys-error {
+    color: rgb(235, 90, 80);
+}
+
+.sphys-warning {
+    color: rgb(230, 160, 60);
+}
+
+.sphys-info {
+    opacity: 0.7;
+}
+
+.sphys-done {
+    color: rgb(90, 190, 110);
+}
+
+.sphys-plan {
+    white-space: normal;
+    padding: 6px;
+    margin-bottom: 6px;
+    border-radius: 4px;
+    background-color: rgba(128, 128, 128, 0.12);
+}
+
+.sphys-legend {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 2px;
+}
+
+.sphys-swatch {
+    width: 14px;
+    height: 14px;
+    margin-right: 8px;
+    border-radius: 3px;
+}
