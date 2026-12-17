@@ -62,11 +62,10 @@ namespace Studio.Runtime.Controller
                 follow.VerticalArmLength = 0f;
                 follow.CameraSide = 1f;
 
-                // Top-down, isometric and side-scroller cameras must not be pushed in by roofs and walls.
-                if (kind != PlayerKind.ThirdPerson)
-                {
-                    follow.CameraCollisionFilter = 0;
-                }
+                // Only the third-person camera avoids walls. Top-down, isometric and side-scroller cameras must not
+                // be pushed in by roofs and walls, and Cinemachine leaves the avoidance off until it is enabled.
+                follow.AvoidObstacles.Enabled = kind == PlayerKind.ThirdPerson;
+                follow.AvoidObstacles.CameraRadius = Mathf.Max(0.001f, settings.CollisionRadius);
             }
 
             rigObject.AddComponent<CinemachineRotateWithFollowTarget>();

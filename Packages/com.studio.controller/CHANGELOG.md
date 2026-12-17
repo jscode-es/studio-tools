@@ -10,6 +10,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - `PlayerCamera.SetDrivesCamera` and `PlayerCamera.LookRotation` so another system can place the camera.
 - Without Cinemachine nothing changes: the bridge assembly only compiles when the package is installed, and the window disables the option.
 
+### Fixed
+- The Cinemachine bridge used a collision setting that does not exist in Cinemachine 3 (`CameraCollisionFilter`). The third-person camera now turns on Cinemachine's own `AvoidObstacles` with the profile's collision radius.
+
 ## [0.1.0]
 
 ### Added
