@@ -53,7 +53,7 @@ namespace Studio.Runtime.Diagnostics
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void CreateScreen()
         {
-            if (s_service == null || Object.FindFirstObjectByType<DebugConsoleBehaviour>() != null)
+            if (s_service == null || Object.FindAnyObjectByType<DebugConsoleBehaviour>() != null)
             {
                 return;
             }
