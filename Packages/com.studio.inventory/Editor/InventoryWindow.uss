@@ -11,10 +11,12 @@
     flex-direction: row;
     align-items: center;
     margin-bottom: 4px;
+    flex-wrap: wrap;
 }
 
 .sinv-row > * {
     margin-right: 6px;
+    margin-bottom: 2px;
 }
 
 .sinv-grow {
@@ -44,22 +46,28 @@
     width: 24px;
     height: 24px;
     margin-right: 8px;
+    flex-shrink: 0;
 }
 
 .sinv-item__name {
     flex-grow: 1;
     overflow: hidden;
     text-overflow: ellipsis;
+    flex-shrink: 1;
+    min-width: 0;
+    white-space: normal;
 }
 
 .sinv-item__id {
     opacity: 0.6;
     margin-left: 8px;
+    flex-shrink: 0;
 }
 
 .sinv-item__kind {
     opacity: 0.7;
     margin-left: 8px;
+    flex-shrink: 0;
 }
 
 .sinv-item__badge {
@@ -69,6 +77,7 @@
     border-radius: 9px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
+    flex-shrink: 0;
 }
 
 .sinv-item__badge--warning {
@@ -89,4 +98,18 @@
     margin: 0 0 4px 32px;
     white-space: normal;
     opacity: 0.85;
+}
+
+/* Responsive layout: rules for .studio-narrow / .studio-compact (set by the core) */
+
+.studio-narrow .sinv-item__id {
+    display: none;
+}
+
+.studio-compact .sinv-item__kind {
+    display: none;
+}
+
+.studio-narrow .sinv-problems {
+    margin-left: 4px;
 }
