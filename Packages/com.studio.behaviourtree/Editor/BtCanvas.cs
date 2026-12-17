@@ -224,8 +224,9 @@ namespace Studio.Editor.Modules.BehaviourTree
 
         private void ApplyTransform()
         {
-            _content.transform.position = _pan;
-            _content.transform.scale = new Vector3(_zoom, _zoom, 1f);
+            _content.style.transformOrigin = new TransformOrigin(0f, 0f);
+            _content.style.translate = new Translate(_pan.x, _pan.y);
+            _content.style.scale = new Scale(new Vector3(_zoom, _zoom, 1f));
             _edges.MarkDirtyRepaint();
         }
 
