@@ -15,6 +15,7 @@ namespace Studio.Editor.Modules.InteractionSystem
         private VisualElement _motion;
         private VisualElement _pickup;
         private VisualElement _optional;
+        private VisualElement _points;
 
         public override VisualElement CreateInspectorGUI()
         {
@@ -22,7 +23,10 @@ namespace Studio.Editor.Modules.InteractionSystem
             _issues = new VisualElement();
             root.Add(_issues);
 
-            root.Add(Group("Interaction", "_kind", "_promptOverride", "_holdDuration", "_priority", "_maxDistance"));
+            root.Add(Group("Interaction", "_kind", "_promptOverride", "_holdDuration", "_priority", "_maxDistance", "_promptOffset"));
+
+            _points = new VisualElement();
+            root.Add(_points);
             root.Add(Group("Conditions", "_requiredKeys", "_consumeKeys", "_lockedMessage", "_oneShot"));
 
             _motion = Group("Motion", "_motionTarget", "_motionStyle", "_motionRotation", "_motionOffset", "_motionDuration");
@@ -76,7 +80,44 @@ namespace Studio.Editor.Modules.InteractionSystem
                 _issues.Add(new HelpBox(issues[i].Message, ToMessageType(issues[i].Severity)));
             }
 
+            RefreshPoints(interactable);
             RefreshOptional(interactable);
+        }
+
+        private void RefreshPoints(Interactable interactable)
+        {
+            _points.Clear();
+
+            var foldout = new Foldout { text = "Interaction points", value = true };
+            var points = interactable.GetComponentsInChildren<InteractionPoint>(true);
+            if (points.Length == 0)
+            {
+                foldout.Add(new HelpBox(
+                    "No points: the whole object is used, from the middle of its colliders. Add a point where the hand goes (a handle, a lever) to give it a height, a side and a place for the prompt.",
+                    HelpBoxMessageType.Info));
+            }
+
+            for (var i = 0; i < points.Length; i++)
+            {
+                var point = points[i];
+                var title = string.IsNullOrEmpty(point.Label) ? point.name : point.Label;
+                var row = new VisualElement { style = { flexDirection = FlexDirection.Row } };
+                var select = new Button(() => Selection.activeGameObject = point.gameObject) { text = title };
+                select.style.flexGrow = 1f;
+                row.Add(select);
+                foldout.Add(row);
+            }
+
+            foldout.Add(new Button(() =>
+            {
+                InteractionPointFactory.AddTo(interactable);
+                Refresh();
+            })
+            {
+                text = "Add interaction point"
+            });
+
+            _points.Add(foldout);
         }
 
         private void RefreshOptional(Interactable interactable)

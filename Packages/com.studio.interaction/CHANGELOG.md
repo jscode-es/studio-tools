@@ -3,6 +3,24 @@
 All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+## [0.2.0] - 2026-12-17
+
+### Added
+- `InteractionPoint`: marks where the hand goes on an interactable. It gives a height, a side from which it can be used (`Approach Angle`), its own radius and the place where the prompt is shown. An object can have several; without any it behaves as before.
+- `InteractionContext` and `InteractionGeometry`: height of a point above the player's feet, its height band (`Low`, `Mid`, `High`, `Overhead`, relative to the body height), the side the player approaches from (`Front`, `Back`, `Left`, `Right`), the angle and the distance. Pure functions with tests.
+- `Interactor.BodyHeight`, `HeightThresholds`, `MinReachHeight` and `MaxReachHeight`, and `CurrentContext`, `CurrentPoint` and `CurrentAnchor` to read what the player is looking at.
+- Scoring takes height into account: a point outside the vertical reach cannot be used, and among equals the one nearest the natural height wins.
+- `InteractionPromptView.Placement`: `World` shows the prompt over the object it belongs to and follows it as the camera moves; `Screen` keeps the fixed prompt.
+- `Interactable.PromptOffset`, `Points`, `HasPoints`, `TryEvaluate` and `GetFallbackAnchor`.
+- Inspector: an Interaction points section with an Add button, and `GameObject > Studio > Interaction > Add Interaction Point`.
+- Check: every point of an interactable is disabled.
+
+### Changed
+- *Set up the selected player* creates the prompt in World mode. Existing prompts keep their placement.
+- The Interactor draws the vertical band it can reach when selected.
+
 ## [0.1.2] - 2026-12-17
 
 ### Added

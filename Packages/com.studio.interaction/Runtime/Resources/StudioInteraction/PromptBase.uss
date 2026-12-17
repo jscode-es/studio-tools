@@ -60,3 +60,15 @@
     background-color: rgb(250, 204, 21);
     border-radius: 2px;
 }
+
+/* World placement: the layer stops centring the card and the card is placed by code over the object. */
+.sip-layer--world {
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding-bottom: 0;
+}
+
+.sip-card--world {
+    position: absolute;
+    translate: -50% -100%;
+}
