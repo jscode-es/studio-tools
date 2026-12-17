@@ -41,6 +41,14 @@
             "category": "LevelDesign",
             "version": "0.1.0",
             "minCoreVersion": "0.3.0"
+        },
+        {
+            "packageName": "com.studio.optimization",
+            "displayName": "Scene Auditor",
+            "description": "Shows what makes a scene heavy and compares it with per-platform budgets, without the Profiler.",
+            "category": "Optimization",
+            "version": "0.1.0",
+            "minCoreVersion": "0.3.0"
         }
     ]
 }

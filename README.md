@@ -10,7 +10,8 @@ Monorepo de las herramientas de Unity del estudio. Cada paquete vive en `Package
 | [`com.studio.build`](Packages/com.studio.build/README.md) | Build Manager: perfiles de build, numeración automática e informe. Se instala desde el Module Manager. |
 | [`com.studio.debug`](Packages/com.studio.debug/README.md) | Debug Console: consola dentro del juego con logs, FPS, memoria y comandos. Solo en el Editor y en builds de desarrollo. Se instala desde el Module Manager. |
 | [`com.studio.leveldesign`](Packages/com.studio.leveldesign/README.md) | Level Design: Blockout Kit (blockout a escala real con rejilla infinita, color y medidas del jugador) y Prefab Painter (pintar o colocar prefabs con paletas compartidas). Se instala desde el Module Manager. |
-| `com.studio.<módulo>` | Otros módulos (optimización, iluminación...). Se instalan desde el Module Manager. |
+| [`com.studio.optimization`](Packages/com.studio.optimization/README.md) | Scene Auditor: qué hace pesada una escena (triángulos, draw calls, memoria, luces) frente a presupuestos por plataforma. Se instala desde el Module Manager. |
+| `com.studio.<módulo>` | Otros módulos (iluminación, audio...). Se instalan desde el Module Manager. |
 
 `catalog/modules.json` es el catálogo de módulos disponibles, que lee el Module Manager.
 

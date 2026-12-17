@@ -1,0 +1,29 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <Style src="SceneAuditor.uss" />
+    <ui:VisualElement class="studio-root">
+        <ui:Label text="Scene Auditor" class="studio-title" />
+        <ui:Label text="Shows what makes the open scene heavy and compares it with the budget of a platform. It only reads: nothing is modified." class="studio-subtitle" />
+        <ui:VisualElement class="scene-auditor-actions">
+            <ui:Button name="analyze-button" text="Analyze open scene" class="scene-auditor-primary" />
+            <ui:DropdownField name="platform-dropdown" label="Platform" class="scene-auditor-platform" />
+            <ui:Button name="settings-button" text="Budgets" />
+        </ui:VisualElement>
+        <ui:VisualElement name="progress-area" class="scene-auditor-progress">
+            <ui:ProgressBar name="progress-bar" style="flex-grow: 1;" />
+            <ui:Button name="cancel-button" text="Cancel" />
+        </ui:VisualElement>
+        <ui:VisualElement name="empty-area" style="flex-grow: 1;" />
+        <ui:ScrollView name="results-area" style="flex-grow: 1;">
+            <ui:Label name="summary-label" class="scene-auditor-summary" />
+            <ui:Label name="stale-label" text="Analyze again after changing the scene: this report is a snapshot." class="scene-auditor-hint" />
+            <ui:VisualElement name="metrics-area" class="scene-auditor-metrics" />
+            <ui:Foldout name="findings-foldout" text="Suggestions" value="true">
+                <ui:VisualElement name="findings-area" />
+            </ui:Foldout>
+            <ui:Foldout name="top-foldout" text="Most expensive objects" value="true">
+                <ui:DropdownField name="sort-dropdown" label="Order by" class="scene-auditor-sort" />
+                <ui:ListView name="top-list" class="scene-auditor-top" />
+            </ui:Foldout>
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>
