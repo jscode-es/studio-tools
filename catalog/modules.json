@@ -15,8 +15,16 @@
             "displayName": "Asset Validator",
             "description": "Finds naming, import-setting and reference problems before they reach a build.",
             "category": "Assets",
+            "version": "0.2.0",
+            "minCoreVersion": "0.3.0"
+        },
+        {
+            "packageName": "com.studio.build",
+            "displayName": "Build Manager",
+            "description": "Builds the game from named profiles, numbers every build and leaves a report.",
+            "category": "BuildDeploy",
             "version": "0.1.0",
-            "minCoreVersion": "0.2.0"
+            "minCoreVersion": "0.3.0"
         }
     ]
 }

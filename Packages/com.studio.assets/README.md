@@ -2,7 +2,7 @@
 
 Módulo de Studio para assets. Incluye el **Asset Validator**.
 
-- Paquete UPM: `com.studio.assets` (requiere el núcleo `com.studio.tools` 0.2.0 o superior)
+- Paquete UPM: `com.studio.assets` (requiere el núcleo `com.studio.tools` 0.3.0 o superior)
 - Menú: **Studio > Assets > Asset Validator**
 - Ajustes: **Project Settings > Studio > Asset Validator**
 
@@ -44,6 +44,10 @@ Los componentes de un GameObject, y los objetos con scripts del proyecto, se com
 Los ajustes viven en `ProjectSettings/StudioAssetValidator.asset`, así se versionan con el proyecto y los comparte todo el equipo. Se editan en **Project Settings > Studio**: prefijos por tipo, nombres seguros, tamaño máximo de textura, avisos de compresión y Read/Write, carpetas raíz permitidas y carpetas ignoradas.
 
 Las carpetas ignoradas (por defecto `Assets/ThirdParty`) se saltan las reglas de nombres e importación, pero sus referencias rotas se siguen avisando.
+
+## Comprobación previa a la build
+
+Si el [Build Manager](../com.studio.build/README.md) está instalado, valida todo el proyecto antes de cada build de un perfil con **Run pre-build checks** activado. Los errores (referencias rotas y componentes sin script) detienen la build; los avisos y la información solo se cuentan en el informe. No necesita configuración: se activa al instalar el módulo y usa los mismos ajustes que la ventana.
 
 ## Estructura del paquete
 

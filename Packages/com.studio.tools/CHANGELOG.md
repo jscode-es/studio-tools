@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-17
+
+### Added
+- `IStudioPreflightCheck` and `StudioPreflightResult`: checks that run before a build and can stop it. Modules contribute them without referencing the Build Manager; `StudioPreflightChecks.Discover()` finds them with `TypeCache`.
+- Editor tests for the pre-build check ordering and result.
+
 ## [0.2.0] - 2026-12-17
 
 ### Added

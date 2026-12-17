@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to this package are documented in this file.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-17
+
+### Added
+- Build Manager window (`Studio/Build and Deploy/Build Manager`): pick a profile, bump the version and build with one click.
+- Build profiles stored in `ProjectSettings/StudioBuildManager.asset` (platform, scenes, extra scripting defines, development and debugging options), shared through Git. Two starter profiles: Windows Dev and Windows Release.
+- Automatic build numbering and the standard output layout `Builds/<Platform>/<version>-b<number>`. A build never overwrites an existing folder.
+- Pre-build checks: runs every `IStudioPreflightCheck` found (for example the Asset Validator) and stops the build on errors. Requires core 0.3.0.
+- Build report (`studio-build-report.json` next to each build) with size, duration, warnings and pre-build results, plus a local history of the last 20 builds.
+- Command-line entry point `Studio.Editor.Modules.BuildManager.BuildCommandLine.Build` with `-studioProfile "<name>"` and exit codes 0, 1 and 2.
+- Settings section in `Project Settings > Studio` (output folder and next build number).
+- Editor tests for versions, the build planner, the runner, reports, history, profiles and command-line arguments.

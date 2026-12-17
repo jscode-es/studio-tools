@@ -1,0 +1,32 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <Style src="BuildManager.uss" />
+    <ui:ScrollView class="studio-root">
+        <ui:Label text="Build Manager" class="studio-title" />
+        <ui:Label text="Builds the game from named profiles, numbers every build and leaves a report." class="studio-subtitle" />
+        <ui:VisualElement class="build-manager-row">
+            <ui:DropdownField name="profile-dropdown" label="Profile" class="build-manager-grow" />
+            <ui:Button name="new-button" text="New" />
+            <ui:Button name="duplicate-button" text="Duplicate" />
+            <ui:Button name="delete-button" text="Delete" />
+        </ui:VisualElement>
+        <ui:VisualElement class="build-manager-version">
+            <ui:Label name="version-label" class="build-manager-grow" />
+            <ui:Button name="bump-patch-button" text="Patch +1" />
+            <ui:Button name="bump-minor-button" text="Minor +1" />
+            <ui:Button name="bump-major-button" text="Major +1" />
+        </ui:VisualElement>
+        <ui:Foldout name="profile-foldout" text="Profile settings" value="true">
+            <ui:VisualElement name="profile-fields" />
+        </ui:Foldout>
+        <ui:Label name="platform-note" class="build-manager-note" />
+        <ui:VisualElement class="build-manager-row build-manager-actions">
+            <ui:Button name="build-button" text="Build" class="build-manager-primary" />
+            <ui:Button name="open-folder-button" text="Show last build" />
+            <ui:Button name="settings-button" text="Settings" />
+        </ui:VisualElement>
+        <ui:VisualElement name="result-area" class="build-manager-result" />
+        <ui:Foldout name="history-foldout" text="Recent builds" value="false">
+            <ui:VisualElement name="history-list" />
+        </ui:Foldout>
+    </ui:ScrollView>
+</ui:UXML>

@@ -43,3 +43,11 @@ Como el descubrimiento recorre todos los assemblies cargados, un módulo puede v
 **Dónde se guardan.** Cada módulo decide el almacenamiento de lo suyo. La opción recomendada para ajustes por proyecto es un `ScriptableSingleton` con `[FilePath("ProjectSettings/<Módulo>.asset", ...)]`: queda en `ProjectSettings/`, se versiona con el proyecto y lo comparte todo el equipo. El módulo se encarga de guardar al cambiar.
 
 **Por qué.** Una sola página evita que cada herramienta tenga su propia ventana de configuración, y mantiene el desacoplamiento: instalar o quitar un módulo añade o quita su sección sin tocar el núcleo.
+
+### ADR-005: comprobaciones previas a la build como punto de extensión del núcleo
+
+**Decisión.** El núcleo define `IStudioPreflightCheck` (y su resultado `StudioPreflightResult`). Cualquier módulo puede aportar una comprobación; se descubren con `TypeCache` igual que los módulos y las secciones de ajustes. El Build Manager las ejecuta antes de compilar y detiene la build si alguna devuelve errores.
+
+**Por qué.** Un paquete UPM no puede declarar dependencias de Git, y no queremos que el Asset Validator dependa del Build Manager ni al revés. Con la interfaz en el núcleo, `com.studio.assets` aporta su comprobación sin conocer el Build Manager, y el Build Manager ejecuta lo que haya instalado sin conocer ningún módulo. Si el Asset Validator no está instalado, simplemente no hay comprobación.
+
+**Consecuencias.** Una comprobación se ejecuta en el hilo principal mientras se prepara la build, así que debe ser rápida y avisar del progreso. Compatibilidad: los módulos que aportan comprobaciones requieren el núcleo 0.3.0 o superior (`minCoreVersion` del catálogo).

@@ -164,8 +164,8 @@ namespace Studio.Editor.Modules.AssetValidator
             {
                 var projectRoot = Directory.GetParent(Application.dataPath).FullName;
                 var folder = scopeFolder ?? "Assets";
-                var paths = EnumerateAssets(projectRoot, folder);
-                var rootEntries = scopeFolder == null ? GetVisibleEntryNames(Path.Combine(projectRoot, "Assets")) : null;
+                var paths = ProjectAssetEnumerator.EnumerateAssets(projectRoot, folder);
+                var rootEntries = scopeFolder == null ? ProjectAssetEnumerator.GetVisibleEntryNames(Path.Combine(projectRoot, "Assets")) : null;
 
                 _run = new AssetValidationRun(paths, rootEntries, AssetValidatorSettings.instance.ToRules(), new UnityAssetSource());
                 _lastScope = scopeFolder;
@@ -213,65 +213,6 @@ namespace Studio.Editor.Modules.AssetValidator
             _run = null;
             _hasResults = false;
             RefreshView();
-        }
-
-        private static List<string> EnumerateAssets(string projectRoot, string folderAssetPath)
-        {
-            var result = new List<string>();
-            var pending = new Stack<string>();
-            pending.Push(folderAssetPath);
-
-            while (pending.Count > 0)
-            {
-                var current = pending.Pop();
-                var absolute = Path.Combine(projectRoot, current);
-
-                foreach (var directory in Directory.GetDirectories(absolute))
-                {
-                    var name = Path.GetFileName(directory);
-                    if (IsHiddenByUnity(name))
-                    {
-                        continue;
-                    }
-
-                    pending.Push(current + "/" + name);
-                }
-
-                foreach (var file in Directory.GetFiles(absolute))
-                {
-                    var name = Path.GetFileName(file);
-                    if (IsHiddenByUnity(name) || name.EndsWith(".meta", System.StringComparison.OrdinalIgnoreCase))
-                    {
-                        continue;
-                    }
-
-                    result.Add(current + "/" + name);
-                }
-            }
-
-            result.Sort(System.StringComparer.OrdinalIgnoreCase);
-            return result;
-        }
-
-        private static List<string> GetVisibleEntryNames(string absoluteFolder)
-        {
-            var names = new List<string>();
-            foreach (var entry in Directory.GetFileSystemEntries(absoluteFolder))
-            {
-                var name = Path.GetFileName(entry);
-                if (!IsHiddenByUnity(name) && !name.EndsWith(".meta", System.StringComparison.OrdinalIgnoreCase))
-                {
-                    names.Add(name);
-                }
-            }
-
-            return names;
-        }
-
-        // Unity ignores hidden entries and names ending with '~'.
-        private static bool IsHiddenByUnity(string name)
-        {
-            return name.StartsWith(".", System.StringComparison.Ordinal) || name.EndsWith("~", System.StringComparison.Ordinal);
         }
 
         private static string GetSelectedFolder()

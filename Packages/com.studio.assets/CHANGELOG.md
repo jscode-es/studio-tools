@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
+### Added
+- Pre-build check (`AssetValidatorPreflightCheck`): validates the whole project before a build and stops it when there are errors. Warnings and info findings are only counted. Requires core 0.3.0.
+
+### Changed
+- Asset listing moved to `ProjectAssetEnumerator`, shared by the window and the pre-build check.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added
