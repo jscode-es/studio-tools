@@ -5,6 +5,12 @@
       "menu": "Studio/Project/Project Setup",
       "width": 860,
       "height": 680
+    },
+    {
+      "image": "Documentation~/images/workspace.png",
+      "menu": "Studio/Project/Workspace",
+      "width": 820,
+      "height": 640
     }
   ]
 }

@@ -1,0 +1,116 @@
+.sdq-section__title {
+    -unity-font-style: bold;
+    margin: 8px 0 4px 0;
+}
+
+.sdq-row {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+
+.sdq-row > * {
+    margin-right: 6px;
+    margin-bottom: 2px;
+}
+
+.sdq-grow {
+    flex-grow: 1;
+}
+
+.sdq-notice {
+    white-space: normal;
+    margin-bottom: 8px;
+    opacity: 0.85;
+}
+
+.sdq-tab {
+    padding: 4px 12px;
+    border-radius: 4px;
+}
+
+.sdq-tab--active {
+    -unity-font-style: bold;
+    background-color: rgba(59, 130, 246, 0.35);
+}
+
+.sdq-item {
+    flex-direction: row;
+    align-items: center;
+    padding: 4px 6px;
+    margin-bottom: 2px;
+    border-radius: 4px;
+    background-color: rgba(128, 128, 128, 0.12);
+}
+
+.sdq-item:hover {
+    background-color: rgba(128, 128, 128, 0.28);
+}
+
+.sdq-item__name {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal;
+}
+
+.sdq-item__meta {
+    opacity: 0.7;
+    margin-left: 8px;
+    flex-shrink: 0;
+}
+
+.sdq-badge {
+    min-width: 18px;
+    margin-left: 8px;
+    padding: 0 5px;
+    border-radius: 9px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    flex-shrink: 0;
+    background-color: rgb(245, 158, 11);
+    color: rgb(20, 20, 20);
+}
+
+.sdq-finding {
+    padding: 4px 8px;
+    margin-bottom: 3px;
+    border-left-width: 3px;
+    border-radius: 3px;
+    background-color: rgba(128, 128, 128, 0.12);
+}
+
+.sdq-finding:hover {
+    background-color: rgba(128, 128, 128, 0.28);
+}
+
+.sdq-finding--error {
+    border-left-color: rgb(220, 38, 38);
+}
+
+.sdq-finding--warning {
+    border-left-color: rgb(245, 158, 11);
+}
+
+.sdq-finding--info {
+    border-left-color: rgba(128, 128, 128, 0.7);
+}
+
+.sdq-finding__title {
+    -unity-font-style: bold;
+    white-space: normal;
+}
+
+.sdq-finding__message {
+    white-space: normal;
+    opacity: 0.9;
+}
+
+/* Responsive layout: rules for .studio-narrow / .studio-compact (set by the core) */
+
+.studio-narrow .sdq-item__meta {
+    display: none;
+}

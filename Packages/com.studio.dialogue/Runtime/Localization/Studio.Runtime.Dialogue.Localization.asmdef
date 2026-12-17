@@ -1,0 +1,26 @@
+{
+    "name": "Studio.Runtime.Dialogue.Localization",
+    "rootNamespace": "Studio.Runtime.Dialogue",
+    "references": [
+        "Studio.Runtime.Dialogue",
+        "Unity.Localization",
+        "Unity.ResourceManager"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "STUDIO_UNITY_LOCALIZATION"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.localization",
+            "expression": "1.0.0",
+            "define": "STUDIO_UNITY_LOCALIZATION"
+        }
+    ],
+    "noEngineReferences": false
+}
