@@ -2,6 +2,17 @@
 
 Cambios del monorepo. Cada paquete lleva además su propio `CHANGELOG.md` con el detalle.
 
+## 2026-12-17: World Streaming
+
+Módulo nuevo `com.studio.streaming` 0.1.0 (World Streaming, con los `.meta` incluidos) y `com.studio.scenes` 0.1.1, que añade `StudioScenes.KeepLoaded` y `ReleaseKept` para el streaming.
+
+| Paquete | Versión | Tag |
+| --- | --- | --- |
+| `com.studio.scenes` | 0.1.1 | `com.studio.scenes-v0.1.1` |
+| `com.studio.streaming` | 0.1.0 | `com.studio.streaming-v0.1.0` |
+
+- Exigen el núcleo 0.4.0 o superior (`minCoreVersion`). No cambia ningún otro paquete.
+
 ## 2026-12-17: Scenes
 
 Módulo nuevo `com.studio.scenes` 0.1.0 (carga de escenas sobre el `SceneManager` nativo), con los `.meta` incluidos.
