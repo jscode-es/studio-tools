@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+- `StudioResponsive` and `StudioWidthClass`: `StudioTheme.Apply` now marks the window root with `studio-window`, plus `studio-narrow` below 560 px and `studio-compact` below 380 px. Modules use these classes to adapt their layout.
+- Shared responsive style classes: `studio-row` (a row that wraps), `studio-grow`, `studio-text`, `studio-ellipsis`, `studio-fixed` and `studio-hide-narrow`.
+- Editor tests for the width breakpoints and the vertical-only scroll views.
+
 ## [0.3.0] - 2026-12-17
 
 ### Added

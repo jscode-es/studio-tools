@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 
 namespace Studio.Editor.UI
 {
-    /// <summary>Applies the shared Studio style sheet to a window.</summary>
+    /// <summary>Applies the shared Studio style sheet to a window and makes it adapt to its size.</summary>
     public static class StudioTheme
     {
         private const string StyleSheetPath = StudioPaths.PackageRoot + "/Editor/UI/Styles/StudioTheme.uss";
@@ -19,6 +19,7 @@ namespace Studio.Editor.UI
             }
 
             root.styleSheets.Add(styleSheet);
+            StudioResponsive.Install(root);
         }
     }
 }

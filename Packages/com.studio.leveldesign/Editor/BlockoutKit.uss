@@ -46,10 +46,12 @@
 .blockout-row > Button {
     margin-left: 0;
     margin-right: 4px;
+    margin-bottom: 2px;
 }
 
 .blockout-message {
     margin-bottom: 6px;
+    white-space: normal;
 }
 
 .blockout-pager {
@@ -57,6 +59,7 @@
     align-items: center;
     justify-content: center;
     margin-top: 4px;
+    flex-wrap: wrap;
 }
 
 .blockout-pager__label {

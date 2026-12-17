@@ -2,12 +2,14 @@
     flex-direction: row;
     align-items: center;
     margin-bottom: 6px;
+    flex-wrap: wrap;
 }
 
 .save-tab {
     margin-left: 0;
     margin-right: 4px;
     min-width: 72px;
+    margin-bottom: 2px;
 }
 
 .save-tab--active {
@@ -20,11 +22,13 @@
     flex-direction: row;
     align-items: center;
     margin-bottom: 6px;
+    flex-wrap: wrap;
 }
 
 .save-toolbar > Button {
     margin-left: 0;
     margin-right: 4px;
+    margin-bottom: 2px;
 }
 
 .save-folder {
@@ -56,6 +60,7 @@
     flex-grow: 1;
     flex-shrink: 1;
     overflow: hidden;
+    min-width: 0;
 }
 
 .save-row__title {
@@ -65,14 +70,15 @@
 .save-row__detail {
     opacity: 0.7;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    text-overflow: clip;
+    white-space: normal;
 }
 
 .save-row__status {
     min-width: 90px;
     -unity-text-align: middle-right;
     -unity-font-style: bold;
+    flex-shrink: 0;
 }
 
 .save-status--ok {
@@ -110,10 +116,12 @@
     flex-direction: row;
     align-items: center;
     margin-top: 4px;
+    flex-wrap: wrap;
 }
 
 .save-details__row > Button {
     margin-left: 4px;
+    margin-bottom: 2px;
 }
 
 .save-json {
@@ -134,4 +142,10 @@
 
 .save-danger {
     color: rgb(220, 80, 70);
+}
+
+/* Responsive layout: rules for .studio-narrow / .studio-compact (set by the core) */
+
+.studio-narrow .save-row__status {
+    min-width: 60px;
 }

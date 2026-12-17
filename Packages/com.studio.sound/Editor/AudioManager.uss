@@ -2,11 +2,13 @@
     flex-direction: row;
     align-items: center;
     margin-bottom: 8px;
+    flex-wrap: wrap;
 }
 
 .audio-actions > Button {
     margin-left: 0;
     margin-right: 4px;
+    margin-bottom: 2px;
 }
 
 .audio-tab {
@@ -47,6 +49,7 @@
 .audio-right {
     flex-grow: 1;
     flex-shrink: 1;
+    min-width: 0;
 }
 
 .audio-bus-filter {
@@ -62,12 +65,14 @@
 .audio-preview {
     flex-direction: row;
     margin-bottom: 6px;
+    flex-wrap: wrap;
 }
 
 .audio-preview > Button {
     margin-left: 0;
     margin-right: 4px;
     min-width: 70px;
+    margin-bottom: 2px;
 }
 
 .audio-row {
@@ -93,8 +98,8 @@
 
 .audio-row__meta {
     opacity: 0.65;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    white-space: normal;
+    text-overflow: clip;
     overflow: hidden;
 }
 
@@ -119,8 +124,27 @@
 .audio-mixer-row {
     flex-direction: row;
     align-items: center;
+    flex-wrap: wrap;
 }
 
 .audio-mixer-row > Slider {
     flex-grow: 1;
+}
+
+/* Responsive layout: rules for .studio-narrow / .studio-compact (set by the core) */
+
+.studio-narrow .audio-split {
+    flex-direction: column;
+}
+
+.studio-narrow .audio-left {
+    width: auto;
+    min-width: 0;
+    flex-shrink: 1;
+    margin-right: 0;
+    margin-bottom: 8px;
+}
+
+.studio-narrow .audio-tab {
+    min-width: 80px;
 }

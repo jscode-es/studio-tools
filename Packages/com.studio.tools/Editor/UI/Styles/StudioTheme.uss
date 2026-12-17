@@ -26,6 +26,7 @@
 
 .studio-card {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     padding: 8px;
     margin-bottom: 4px;
@@ -37,11 +38,14 @@
 .studio-card__text {
     flex-grow: 1;
     flex-shrink: 1;
+    flex-basis: 0;
+    min-width: 160px;
     margin-right: 8px;
 }
 
 .studio-card__title {
     -unity-font-style: bold;
+    white-space: normal;
 }
 
 .studio-card__description {
@@ -66,4 +70,95 @@
     opacity: 0.7;
     white-space: normal;
     -unity-text-align: upper-center;
+}
+
+/*
+ * Responsive building blocks.
+ *
+ * StudioTheme.Apply marks the window root with .studio-window, plus .studio-narrow below
+ * 560 px and .studio-compact below 380 px. Modules reuse these classes and add their own
+ * narrow rules with ".studio-narrow .their-class". Rules for wide windows must not depend
+ * on them, so a module still lays out well when it is newer than the core.
+ */
+
+/* Windows only scroll vertically. A scroll view that needs both adds .studio-scroll-both. */
+.studio-window .unity-scroll-view__horizontal-scroller {
+    display: none;
+}
+
+.studio-window .studio-scroll-both .unity-scroll-view__horizontal-scroller {
+    display: flex;
+}
+
+/* A row of buttons or fields that goes onto several lines when it runs out of room. */
+.studio-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.studio-row > Button {
+    margin-left: 0;
+    margin-right: 4px;
+    margin-bottom: 2px;
+}
+
+/* A child that takes the free room of a row and may shrink below its content. */
+.studio-grow {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+/* Text that wraps. */
+.studio-text {
+    white-space: normal;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+/* A single line that ends in an ellipsis instead of pushing its neighbours away. */
+.studio-ellipsis {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+/* A small fixed piece, such as a badge or a status, that must keep its size. */
+.studio-fixed {
+    flex-shrink: 0;
+}
+
+/* Hidden when the window is narrow. */
+.studio-narrow .studio-hide-narrow {
+    display: none;
+}
+
+.studio-narrow .studio-root {
+    padding: 8px;
+}
+
+.studio-compact .studio-root {
+    padding: 4px;
+}
+
+.studio-narrow .studio-title {
+    font-size: 16px;
+}
+
+/* Field labels give up room so the value stays usable. */
+.studio-narrow .unity-base-field > .unity-base-field__label {
+    min-width: 72px;
+    max-width: 40%;
+    flex-shrink: 1;
+}
+
+.studio-narrow .unity-base-field > .unity-base-field__input {
+    min-width: 40px;
+}
+
+.studio-narrow .studio-empty-state {
+    padding: 12px;
 }

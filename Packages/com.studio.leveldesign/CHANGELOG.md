@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+- Responsive layout: rows of buttons and fields wrap onto several lines, text wraps instead of being cut, and the window never needs a horizontal scroll bar.
+- Blockout Kit and Prefab Painter: pagers and messages wrap.
+
 ## [0.2.0] - 2026-12-17
 
 ### Added

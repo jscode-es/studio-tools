@@ -15,6 +15,7 @@ namespace Studio.Editor.Modules.BehaviourTree
         {
             var root = new VisualElement();
             root.style.flexDirection = FlexDirection.Row;
+            root.style.flexWrap = Wrap.Wrap;
             root.style.alignItems = Align.Center;
 
             var name = new PropertyField(property.FindPropertyRelative("Name"), string.Empty);
@@ -32,6 +33,7 @@ namespace Studio.Editor.Modules.BehaviourTree
                 var field = new PropertyField(property.FindPropertyRelative(s_valueFields[i]), string.Empty);
                 field.style.flexGrow = 1;
                 field.style.flexShrink = 1;
+                field.style.minWidth = 90;
                 values[i] = field;
             }
 
