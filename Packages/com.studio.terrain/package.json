@@ -1,0 +1,20 @@
+{
+  "name": "com.studio.terrain",
+  "version": "0.1.0",
+  "displayName": "Studio Terrain Toolkit",
+  "description": "Studio module for World Building: creates terrains with a standard size and resolution, shapes them with seeded noise or an imported heightmap, sculpts with rules (flatten, smooth, erosion, paths) and paints the layers automatically by height and slope.",
+  "unity": "6000.0",
+  "documentationUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.terrain/README.md",
+  "changelogUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.terrain/CHANGELOG.md",
+  "keywords": [
+    "studio",
+    "terrain",
+    "heightmap",
+    "world building",
+    "noise"
+  ],
+  "author": {
+    "name": "JSCode",
+    "url": "https://github.com/jscode-es"
+  }
+}

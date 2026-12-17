@@ -81,6 +81,14 @@
             "category": "Gameplay",
             "version": "0.1.0",
             "minCoreVersion": "0.3.0"
+        },
+        {
+            "packageName": "com.studio.terrain",
+            "displayName": "Terrain Toolkit",
+            "description": "Creates terrains with a standard size, shapes them with seeded noise or a heightmap, sculpts with rules (flatten, smooth, erosion, paths) and paints the layers automatically by height and slope.",
+            "category": "WorldBuilding",
+            "version": "0.1.0",
+            "minCoreVersion": "0.3.0"
         }
     ]
 }
