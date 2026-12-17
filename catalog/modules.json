@@ -21,9 +21,9 @@
         {
             "packageName": "com.studio.build",
             "displayName": "Build Manager",
-            "description": "Builds the game from named profiles, numbers every build and leaves a report.",
+            "description": "Builds the game from named profiles, numbers every build, leaves a report and shows what makes a build big.",
             "category": "BuildDeploy",
-            "version": "0.1.2",
+            "version": "0.2.0",
             "minCoreVersion": "0.4.0"
         },
         {

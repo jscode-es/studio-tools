@@ -32,7 +32,8 @@ namespace Studio.Editor.Modules.BuildManager
             else
             {
                 var checks = profile.RunPreflightChecks ? StudioPreflightChecks.Discover() : new List<IStudioPreflightCheck>();
-                var runner = new BuildRunner(new UnityBuildBackend(), checks, () => DateTime.UtcNow);
+                var backend = new UnityBuildBackend();
+                var runner = new BuildRunner(backend, checks, () => DateTime.UtcNow);
 
                 Action<string, float> progress = null;
                 if (showProgress)
@@ -53,6 +54,7 @@ namespace Studio.Editor.Modules.BuildManager
                 }
 
                 WriteReportFile(planned.Plan, report);
+                SaveSizeReport(backend.LastSizeReport, report, planned.Plan);
 
                 if (report.Succeeded && profile.AutoIncrementBuildNumber)
                 {
@@ -90,6 +92,31 @@ namespace Studio.Editor.Modules.BuildManager
                 PathExists = path => Directory.Exists(path) || File.Exists(path),
                 SceneExists = path => File.Exists(Path.Combine(projectRoot, path)),
             };
+        }
+
+        private static void SaveSizeReport(BuildSizeReport size, BuildReportData report, BuildPlan plan)
+        {
+            if (size == null || !report.Succeeded)
+            {
+                return;
+            }
+
+            size.profileName = report.profileName;
+            size.platform = report.platform;
+            size.version = report.version;
+            size.buildNumber = report.buildNumber;
+            size.finishedUtc = report.finishedUtc;
+
+            var previous = BuildSizeStore.FindPrevious(size.profileName, size.platform);
+            BuildSizeStore.Save(size, plan.OutputDirectory);
+
+            if (previous != null)
+            {
+                var comparison = BuildSizeComparer.Compare(previous, size);
+                StudioLog.Info(
+                    $"Build size: {BuildSizeText.Delta(comparison.TotalDelta)} ({BuildSizeText.Percent(comparison.TotalDeltaPercent)}) since build {previous.buildNumber}. " +
+                    "Details in Studio > Build and Deploy > Build Size.");
+            }
         }
 
         private static void WriteReportFile(BuildPlan plan, BuildReportData report)

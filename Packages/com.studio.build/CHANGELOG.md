@@ -3,6 +3,14 @@
 All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Build Size window (`Studio/Build and Deploy/Build Size`): what makes a build big, by category, folder, asset and output file, with a bar per row and a search box. Pick another build to compare with and see what grew, shrank, appeared or disappeared, by category and by asset. Export to CSV.
+- Every successful build made with the Build Manager now saves its sizes in `Library/StudioBuildSize/` (last 30 builds) and a copy next to the build (`studio-build-size.json`).
+- The Console shows how much the build grew or shrank compared with the previous build of the same profile and platform.
+- Editor tests for the size analysis, comparison, categories and CSV export.
+
 ## [0.1.2] - 2026-12-17
 
 ### Added
