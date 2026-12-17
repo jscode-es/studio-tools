@@ -28,7 +28,8 @@ namespace Studio.Editor.Modules.AssetValidator
                 EvaluateTexture(asset, rules, issues);
             }
 
-            if (asset.Kind == AssetKind.Model && asset.Model != null && rules.FlagReadWriteEnabled && asset.Model.IsReadable)
+            if (asset.Kind == AssetKind.Model && asset.Model != null && rules.FlagReadWriteEnabled && asset.Model.IsReadable
+                && !ImportTemplateRules.IsRequiredByTemplate(rules, asset.Path, asset.Kind, ImportSetting.ModelReadable))
             {
                 issues.Add(new AssetIssue(
                     asset.Path,
@@ -36,6 +37,8 @@ namespace Studio.Editor.Modules.AssetValidator
                     IssueSeverity.Warning,
                     "Read/Write is enabled, which keeps a second copy of the mesh in memory. Disable it unless scripts read the mesh."));
             }
+
+            ImportTemplateRules.Evaluate(asset, rules, issues);
         }
 
         /// <summary>Flags the entries of the Assets root that are not one of the allowed folders.</summary>
@@ -164,7 +167,8 @@ namespace Studio.Editor.Modules.AssetValidator
         {
             var texture = asset.Texture;
 
-            if (rules.MaxTextureSize > 0 && texture.MaxSize > rules.MaxTextureSize)
+            if (rules.MaxTextureSize > 0 && texture.MaxSize > rules.MaxTextureSize
+                && !ImportTemplateRules.IsRequiredByTemplate(rules, asset.Path, asset.Kind, ImportSetting.TextureMaxSize))
             {
                 issues.Add(new AssetIssue(
                     asset.Path,
@@ -174,7 +178,8 @@ namespace Studio.Editor.Modules.AssetValidator
                     AssetFix.TextureMaxSize(ClampTextureSize(rules.MaxTextureSize))));
             }
 
-            if (rules.FlagUncompressedTextures && texture.CompressionOff && !texture.CompressionExempt)
+            if (rules.FlagUncompressedTextures && texture.CompressionOff && !texture.CompressionExempt
+                && !ImportTemplateRules.IsRequiredByTemplate(rules, asset.Path, asset.Kind, ImportSetting.TextureCompression))
             {
                 issues.Add(new AssetIssue(
                     asset.Path,
@@ -184,7 +189,8 @@ namespace Studio.Editor.Modules.AssetValidator
                     AssetFix.TextureCompressed()));
             }
 
-            if (rules.FlagReadWriteEnabled && texture.IsReadable)
+            if (rules.FlagReadWriteEnabled && texture.IsReadable
+                && !ImportTemplateRules.IsRequiredByTemplate(rules, asset.Path, asset.Kind, ImportSetting.TextureReadable))
             {
                 issues.Add(new AssetIssue(
                     asset.Path,

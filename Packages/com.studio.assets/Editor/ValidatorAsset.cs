@@ -56,5 +56,8 @@ namespace Studio.Editor.Modules.AssetValidator
         public TextureData Texture { get; set; }
 
         public ModelData Model { get; set; }
+
+        /// <summary>The import settings import templates can check. Null when the asset has no importer of a supported kind.</summary>
+        public ImportSnapshot Import { get; set; }
     }
 }

@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [Unreleased]
 
 ### Added
+- **Import templates** for the Asset Validator: import settings every texture, model or audio asset under a folder must have (for example sprites without mip maps, or models without generated colliders). Edited in `Project Settings > Studio > Asset Validator > Import templates`; the most specific folder wins. A difference is a warning with a **Fix** button, and all the settings of one asset are applied with a single reimport. Texture type, mip maps, sRGB, Read/Write, max size, compression and filter mode; model Read/Write, mesh compression, colliders, cameras and lights; audio force to mono, load type and compression format.
+- A setting a template requires replaces the general rule for the same setting (max size, compression and Read/Write), so a template can allow what the general rule forbids.
+- **Add example import templates** button (UI sprites, models, sound effects, using the folders of the standard project structure).
+- `ImportSetting`, `ImportSettingInfo`, `ImportTemplate`, `ImportTemplateRules` and `ImportSnapshot`: the rule engine is plain C# with tests; `UnityImportSettings` reads and writes the real importers.
+- `IAssetFixOperations.SetImportSettings` and `AssetFixKind.SetImportSetting` (implementations of the interface outside this package must add the method).
 - Project Explorer (`Studio/Assets/Project Explorer`): scans `Assets/` a few assets per editor tick (with a cancel button) and answers three questions. **Used by** shows what uses the selected asset and what it uses. **Unused** lists the assets that no scene reaches, with sizes, a filter and a move-to-trash button that asks for confirmation. **Duplicates** lists files with exactly the same content, how much they waste and which copy is used the most.
 - Settings in `Project Settings > Studio > Project Explorer`: ignored extensions and folders (scripts, plugins, Editor and Settings folders by default), assets that are always in use, whether every scene counts as used, and the smallest file compared for duplicates. Resources and StreamingAssets count as used.
 - Editor tests for the reference graph, the filters, the unused finder and the duplicate scan.

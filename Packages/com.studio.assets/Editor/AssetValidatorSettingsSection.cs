@@ -26,6 +26,22 @@ namespace Studio.Editor.Modules.AssetValidator
             container.Add(new PropertyField(serialized.FindProperty("_flagReadWriteEnabled"), "Flag Read/Write enabled"));
             container.Add(new PropertyField(serialized.FindProperty("_allowedRootFolders"), "Allowed root folders"));
             container.Add(new PropertyField(serialized.FindProperty("_ignoredFolders"), "Ignored folders"));
+            container.Add(new PropertyField(serialized.FindProperty("_importTemplates"), "Import templates"));
+
+            var examples = new Button(() =>
+            {
+                var added = AssetValidatorSettings.instance.AddExampleTemplates();
+                serialized.Update();
+                AssetValidatorSettings.instance.SaveSettings();
+                StudioLog.Info(added == 0
+                    ? "The example import templates are already in the list."
+                    : "Added " + added + " example import template(s). Adapt their folders and settings to the project.");
+            })
+            {
+                text = "Add example import templates",
+                tooltip = "Adds templates for UI sprites, models and sound effects, using the folders of the standard project structure.",
+            };
+            container.Add(examples);
 
             container.Bind(serialized);
             container.TrackSerializedObjectValue(serialized, _ => AssetValidatorSettings.instance.SaveSettings());

@@ -121,9 +121,24 @@ En `Application.persistentDataPath/<carpeta>/` (carpeta `Saves` por defecto), ar
 
 Aporta una comprobación al Build Manager: error si el cifrado está activo con la contraseña vacía o si los ajustes están fuera de `Resources` con el cifrado activo (el juego guardaría sin cifrar), y error por cada `Saveable` sin ID o con ID repetido en las escenas abiertas.
 
+## Qué protege el cifrado y qué no
+
+El cifrado de las partidas (**AES-256 con HMAC**) sirve para dos cosas:
+
+- **Frenar la edición casual.** Un jugador que abre el archivo con un editor de texto o de hexadecimal no ve el JSON ni puede cambiar un número a mano.
+- **Detectar archivos dañados o alterados.** Si un solo byte cambia, la partida se rechaza en lugar de cargarse a medias.
+
+**No protege frente a un jugador decidido.** La contraseña tiene que estar dentro del juego para poder abrir las partidas, así que quien desmonta el juego puede sacarla y cifrar o descifrar partidas a su gusto. Eso es así con cualquier cifrado de una partida local, no es un fallo de esta implementación.
+
+Por eso:
+
+- No guardes en una partida nada que no puedas permitirte que el jugador cambie, y no confíes en ella para decidir compras ni progresos de un juego con servidor: valídalos en el servidor.
+- Usa una contraseña larga y propia de cada juego (la comprobación previa avisa si está vacía o es corta), pero no la trates como un secreto.
+- Si el juego tiene partidas compartidas o competitivas, el cifrado local no basta: hace falta validación en el servidor.
+
 ## Límites conocidos
 
-- El cifrado solo frena la edición casual de partidas.
+- El cifrado solo frena la edición casual de partidas (ver la sección «Qué protege el cifrado y qué no»).
 - Solo se restauran los objetos que existen en la escena con el mismo ID. Los ID ausentes se avisan como *warnings* al cargar.
 - Una carga no recarga escenas: cargar la escena correcta antes de `Load` es cosa del juego (la ranura guarda el nombre de la escena para que puedas hacerlo).
 - Los datos de cada objeto usan `JsonUtility`: sin diccionarios ni tipos polimórficos.

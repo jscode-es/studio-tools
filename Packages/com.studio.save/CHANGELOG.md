@@ -3,6 +3,11 @@
 All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- Documentation: a section explains what the encryption protects (casual editing, damaged or altered files) and what it does not (a determined player, because the passphrase ships inside the game), and what that means for the game's design.
+
 ## [0.1.2] - 2026-12-17
 
 ### Fixed

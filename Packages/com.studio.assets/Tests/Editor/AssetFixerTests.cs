@@ -28,6 +28,18 @@ namespace Studio.Editor.Modules.AssetValidator.Tests
                 Log.Add("compress " + assetPath);
                 return ImportSucceeds;
             }
+
+            public bool SetImportSettings(string assetPath, IReadOnlyList<KeyValuePair<ImportSetting, int>> settings)
+            {
+                var parts = new List<string>();
+                foreach (var setting in settings)
+                {
+                    parts.Add(setting.Key + "=" + setting.Value);
+                }
+
+                Log.Add("import " + assetPath + " " + string.Join(",", parts));
+                return ImportSucceeds;
+            }
         }
 
         private static AssetIssue Issue(string path, AssetFix fix)
