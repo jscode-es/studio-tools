@@ -1,10 +1,10 @@
 # Studio Assets
 
-Módulo de Studio para assets. Incluye el **Asset Validator**.
+Módulo de Studio para assets. Incluye el **Asset Validator** y el **Project Explorer**.
 
 - Paquete UPM: `com.studio.assets` (requiere el núcleo `com.studio.tools` 0.4.0 o superior)
-- Menú: **Studio > Assets > Asset Validator**
-- Ajustes: **Project Settings > Studio > Asset Validator**
+- Menú: **Studio > Assets > Asset Validator** y **Studio > Assets > Project Explorer**
+- Ajustes: **Project Settings > Studio > Asset Validator** y **Project Settings > Studio > Project Explorer**
 
 ![Ventana Asset Validator](Documentation~/images/asset-validator.png)
 
@@ -46,6 +46,32 @@ Los componentes de un GameObject, y los objetos con scripts del proyecto, se com
 Los ajustes viven en `ProjectSettings/StudioAssetValidator.asset`, así se versionan con el proyecto y los comparte todo el equipo. Se editan en **Project Settings > Studio**: prefijos por tipo, nombres seguros, tamaño máximo de textura, avisos de compresión y Read/Write, carpetas raíz permitidas y carpetas ignoradas.
 
 Las carpetas ignoradas (por defecto `Assets/ThirdParty`) se saltan las reglas de nombres e importación, pero sus referencias rotas se siguen avisando.
+
+## Project Explorer
+
+Responde a tres preguntas sobre los assets de `Assets/`: ¿dónde se usa este?, ¿cuáles no usa nadie? y ¿qué archivos están repetidos?
+
+![Ventana Project Explorer](Documentation~/images/project-explorer.png)
+
+Pulsa **Scan project** una vez: lee las referencias de cada asset (`AssetDatabase.GetDependencies`) y compara el contenido de los archivos que pesan lo mismo. Lo hace unos milisegundos por tick del editor, con barra de progreso y botón **Cancel**, así que puedes seguir trabajando. Si cambias assets, vuelve a escanear.
+
+- **Used by.** Selecciona un asset en la ventana Project y verás qué assets lo usan y qué usa él (referencias directas). Cada fila tiene **Ping**.
+- **Unused.** Los assets que ninguna escena alcanza siguiendo referencias, con su tamaño y un buscador. **Trash** mueve uno (o **Move all N to the trash**, todos los de la lista) a la papelera del sistema, siempre con confirmación; no se puede deshacer con Ctrl+Z, pero se recupera de la papelera.
+- **Duplicates.** Grupos de archivos con exactamente el mismo contenido, cuánto espacio sobra y qué copia usan más assets (la sugerida para conservar). Studio no las fusiona: cambiaría tus escenas y prefabs. Conserva una, reapunta las referencias a mano y manda las otras a la papelera.
+
+### Qué cuenta como "en uso"
+
+- Todo lo que alcanzan las escenas de partida: por defecto **todas** las escenas del proyecto, o solo las activas en Build Settings si desmarcas *Every scene counts as used* en los ajustes.
+- Todo lo que está en una carpeta `Resources` o en `StreamingAssets`, porque se carga por nombre.
+- Lo que añadas en **Always in use** (por ejemplo la carpeta de la que carga Addressables).
+- No se informa de scripts, plugins ni de carpetas `Editor`, `Plugins`, `Gizmos`, `Editor Default Resources` y `Settings` (los assets de URP de `_Project/Settings` los usa Unity desde los ajustes del proyecto, sin una referencia que se vea). Se cambia en **Project Settings > Studio > Project Explorer**.
+
+### Límites
+
+- Solo se siguen referencias que Unity ve. Un asset cargado por nombre desde código, o por Addressables, parece sin uso salvo que esté en `Resources` o en **Always in use**. Revisa la lista antes de borrar.
+- Solo se escanea `Assets/`; los paquetes se ven como destino de referencias, no como candidatos.
+- Los duplicados se comparan por contenido del archivo (SHA-256). Dos assets visualmente iguales pero con archivos distintos (otra compresión, otro `.meta`) no cuentan.
+- Los archivos menores de 1 KB (configurable) no se comparan.
 
 ## Comprobación previa a la build
 

@@ -21,6 +21,7 @@ namespace Studio.Editor.Modules.InteractionSystem
             CheckCollider(interactable, issues);
             CheckKeys(interactable, issues);
             CheckKind(interactable, issues);
+            CheckPoints(interactable, issues);
 
             if (interactable.HoldDuration > LongHoldSeconds)
             {
@@ -69,6 +70,30 @@ namespace Studio.Editor.Modules.InteractionSystem
             if (interactable.gameObject.layer == IgnoreRaycastLayer && collider.gameObject == interactable.gameObject)
             {
                 issues.Add(new InteractionIssue(IssueSeverity.Warning, "It is on the Ignore Raycast layer. Aiming at it may not work."));
+            }
+        }
+
+        private static void CheckPoints(Interactable interactable, List<InteractionIssue> issues)
+        {
+            var points = interactable.GetComponentsInChildren<InteractionPoint>(true);
+            if (points.Length == 0)
+            {
+                return;
+            }
+
+            var anyEnabled = false;
+            for (var i = 0; i < points.Length; i++)
+            {
+                if (points[i].isActiveAndEnabled)
+                {
+                    anyEnabled = true;
+                    break;
+                }
+            }
+
+            if (!anyEnabled && interactable.isActiveAndEnabled)
+            {
+                issues.Add(new InteractionIssue(IssueSeverity.Warning, "Every interaction point is disabled, so the player can never use this object."));
             }
         }
 

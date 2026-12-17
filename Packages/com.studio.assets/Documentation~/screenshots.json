@@ -5,6 +5,12 @@
       "menu": "Studio/Assets/Asset Validator",
       "width": 900,
       "height": 680
+    },
+    {
+      "image": "Documentation~/images/project-explorer.png",
+      "menu": "Studio/Assets/Project Explorer",
+      "width": 860,
+      "height": 660
     }
   ]
 }
