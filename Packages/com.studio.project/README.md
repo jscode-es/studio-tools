@@ -5,6 +5,8 @@ Módulo de Studio para preparar proyectos. Incluye **Project Setup**.
 - Paquete UPM: `com.studio.project` (requiere el núcleo `com.studio.tools` 0.1.0 o superior)
 - Menú: **Studio > Project > Project Setup**
 
+![Ventana Project Setup](Documentation~/images/project-setup.png)
+
 ## Project Setup
 
 Prepara un proyecto nuevo con **un solo botón**, **Set up project**, que:

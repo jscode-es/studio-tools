@@ -3,6 +3,15 @@
 All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- `Studio > Help > Documentation`: a window with a list of sections on the left (one per installed package, grouped by category, with a search field) and the page on the right, with its screenshots. It reads the `README.md`, the `Documentation~/*.md` pages and the `CHANGELOG.md` of every installed `com.studio.*` package.
+- A **?** button in the corner of every Studio window that opens the documentation of its package. `StudioTheme.Apply` adds it, so a module needs no code.
+- **Capture screenshots**: opens every tool that lists a screenshot in `Documentation~/screenshots.json` and saves a picture of its window into the package.
+- `MarkdownParser`, `MarkdownInline`, `DocIndex`, `DocPackages` and `StudioDocumentationRequest` in the core, with editor tests, including a test that fails when an installed package has no README or a screenshot that is not declared.
+- Documentation page `writing-documentation.md`: what a package must document and how to capture its windows.
+
 ## [0.4.0] - 2026-12-17
 
 ### Changed

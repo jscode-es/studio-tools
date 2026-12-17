@@ -1,0 +1,10 @@
+{
+  "shots": [
+    {
+      "image": "Documentation~/images/inventory.png",
+      "menu": "Studio/Gameplay/Inventory",
+      "width": 900,
+      "height": 720
+    }
+  ]
+}

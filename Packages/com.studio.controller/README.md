@@ -6,6 +6,8 @@ Módulo de Studio para Gameplay. Crea un jugador que ya anda, salta y tiene su c
 - Menú: **Studio > Gameplay > Character Controller**
 - Tiene **runtime**: los componentes del jugador van a las builds. La ventana y el inspector son solo de editor.
 
+![Ventana Character Controller](Documentation~/images/character-controller.png)
+
 ## Qué hace
 
 Una ventana crea el jugador completo en la escena abierta, en un solo paso de Undo:

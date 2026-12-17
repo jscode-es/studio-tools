@@ -7,6 +7,8 @@ Módulo de Studio para diseño de niveles. Incluye el **Blockout Kit** y el **Pr
 - Menú: **Studio > Level Design > Prefab Painter**
 - Ajustes: **Project Settings > Studio > Blockout Kit**
 
+![Ventana Blockout Kit](Documentation~/images/blockout-kit.png)
+
 ## Blockout Kit
 
 Sirve para montar rápido la **versión gris del nivel** y probar escala, recorridos y jugabilidad antes de invertir en arte.
@@ -59,6 +61,8 @@ Selecciona piezas, elige un prefab en **Replace with final art** y pulsa **Repla
 ## Prefab Painter
 
 Sirve para **vestir el nivel**: colocar rápido y con aspecto natural rocas, vegetación, props o enemigos, en lugar de uno a uno. Abre **Studio > Level Design > Prefab Painter**.
+
+![Ventana Prefab Painter](Documentation~/images/prefab-painter.png)
 
 ### Paletas compartidas
 

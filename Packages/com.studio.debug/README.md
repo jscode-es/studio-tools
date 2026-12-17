@@ -6,6 +6,8 @@ Módulo de Studio para QA y depuración. Incluye la **Debug Console**.
 - Menú: **Studio > QA and Debug > Debug Console**
 - Ajustes: **Project Settings > Studio > Debug Console**
 
+![Ventana Debug Console](Documentation~/images/debug-console.png)
+
 ## Debug Console
 
 Una consola que funciona **dentro del juego** para probar y diagnosticar sin tocar código. Está disponible en el Editor (Play Mode) y en las **builds de desarrollo**. En las builds de producción no existe.

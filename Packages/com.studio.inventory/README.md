@@ -6,6 +6,8 @@ Módulo de Studio para Gameplay. Un inventario estándar para todos los juegos: 
 - Menú: **Studio > Gameplay > Inventory**
 - Su código de juego se incluye en las builds.
 
+![Ventana Inventory](Documentation~/images/inventory.png)
+
 ## Primeros pasos
 
 1. Abre **Studio > Gameplay > Inventory**.

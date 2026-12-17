@@ -6,6 +6,8 @@ Módulo de Studio para Gameplay. El jugador usa el mundo de la misma forma en to
 - Menú: **Studio > Gameplay > Interaction System**
 - Su código de juego se incluye en las builds.
 
+![Ventana Interaction System](Documentation~/images/interaction-system.png)
+
 ## Primeros pasos
 
 1. Abre **Studio > Gameplay > Interaction System**.

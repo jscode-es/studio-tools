@@ -1,0 +1,16 @@
+{
+  "shots": [
+    {
+      "image": "Documentation~/images/blockout-kit.png",
+      "menu": "Studio/Level Design/Blockout Kit",
+      "width": 900,
+      "height": 760
+    },
+    {
+      "image": "Documentation~/images/prefab-painter.png",
+      "menu": "Studio/Level Design/Prefab Painter",
+      "width": 900,
+      "height": 760
+    }
+  ]
+}

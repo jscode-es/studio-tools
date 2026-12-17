@@ -6,6 +6,8 @@ Módulo de Studio para UI/UX. Da a todos los juegos la misma base de interfaz co
 - Menú: **Studio > UI and UX > UI Kit**
 - Es **independiente**: su código de juego vive en el ensamblado `Studio.Runtime.UIKit` y se incluye en las builds.
 
+![Ventana UI Kit](Documentation~/images/ui-kit.png)
+
 ## Qué trae
 
 - **Tema** (`Runtime/Styles/StudioKit.uss`): colores, espaciados, radios, alto de botón y tamaños de letra como variables `--sk-*`.
