@@ -2,7 +2,7 @@
 
 Módulo de Studio para optimización. Incluye el **Scene Auditor**.
 
-- Paquete UPM: `com.studio.optimization` (requiere el núcleo `com.studio.tools` 0.3.0 o superior)
+- Paquete UPM: `com.studio.optimization` (requiere el núcleo `com.studio.tools` 0.4.0 o superior)
 - Menú: **Studio > Optimization > Scene Auditor**
 - Ajustes: **Project Settings > Studio > Scene Auditor**
 

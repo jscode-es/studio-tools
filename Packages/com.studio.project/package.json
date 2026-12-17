@@ -1,6 +1,6 @@
 {
   "name": "com.studio.project",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "Studio Project",
   "description": "Studio module for project setup: creates and validates the studio's standard Unity folder structure.",
   "unity": "6000.0",

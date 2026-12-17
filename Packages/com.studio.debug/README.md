@@ -2,7 +2,7 @@
 
 Módulo de Studio para QA y depuración. Incluye la **Debug Console**.
 
-- Paquete UPM: `com.studio.debug` (requiere el núcleo `com.studio.tools` 0.3.0 o superior)
+- Paquete UPM: `com.studio.debug` (requiere el núcleo `com.studio.tools` 0.4.0 o superior)
 - Menú: **Studio > QA and Debug > Debug Console**
 - Ajustes: **Project Settings > Studio > Debug Console**
 

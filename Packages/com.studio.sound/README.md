@@ -2,7 +2,7 @@
 
 Módulo de Studio para audio. Incluye el **Audio Manager**.
 
-- Paquete UPM: `com.studio.sound` (requiere el núcleo `com.studio.tools` 0.3.0 o superior)
+- Paquete UPM: `com.studio.sound` (requiere el núcleo `com.studio.tools` 0.4.0 o superior)
 - Menú: **Studio > Audio > Audio Manager**
 - Ajustes: **Project Settings > Studio > Audio Manager**
 - Es **independiente**: no depende de ningún otro paquete. Su código de juego vive en el ensamblado `Studio.Runtime.Sound` y se incluye en las builds.

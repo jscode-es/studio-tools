@@ -1,6 +1,6 @@
 {
   "name": "com.studio.controller",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "displayName": "Studio Character Controller",
   "description": "Studio module for Gameplay: ready-to-use player controllers (first person, third person, top-down, isometric and side-scroller) with a shared movement model, a camera for each type (optionally placed by Cinemachine) and the new Input System, configured with profile assets.",
   "unity": "6000.0",

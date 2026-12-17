@@ -7,112 +7,112 @@
             "displayName": "Project Setup",
             "description": "Creates and validates the studio's standard folder structure.",
             "category": "Project",
-            "version": "0.1.0",
-            "minCoreVersion": "0.1.0"
+            "version": "0.1.1",
+            "minCoreVersion": "0.4.0"
         },
         {
             "packageName": "com.studio.assets",
             "displayName": "Asset Validator",
             "description": "Finds naming, import-setting and reference problems before they reach a build.",
             "category": "Assets",
-            "version": "0.2.1",
-            "minCoreVersion": "0.3.0"
+            "version": "0.2.2",
+            "minCoreVersion": "0.4.0"
         },
         {
             "packageName": "com.studio.build",
             "displayName": "Build Manager",
             "description": "Builds the game from named profiles, numbers every build and leaves a report.",
             "category": "BuildDeploy",
-            "version": "0.1.0",
-            "minCoreVersion": "0.3.0"
+            "version": "0.1.1",
+            "minCoreVersion": "0.4.0"
         },
         {
             "packageName": "com.studio.debug",
             "displayName": "Debug Console",
             "description": "In-game console with logs, performance stats and commands, for the Editor and development builds.",
             "category": "QADebug",
-            "version": "0.1.0",
-            "minCoreVersion": "0.3.0"
+            "version": "0.1.1",
+            "minCoreVersion": "0.4.0"
         },
         {
             "packageName": "com.studio.leveldesign",
             "displayName": "Level Design",
             "description": "Blockout Kit (greybox levels at real scale) and Prefab Painter (paint or place prefabs with shared palettes).",
             "category": "LevelDesign",
-            "version": "0.2.0",
-            "minCoreVersion": "0.3.0"
+            "version": "0.2.1",
+            "minCoreVersion": "0.4.0"
         },
         {
             "packageName": "com.studio.optimization",
             "displayName": "Scene Auditor",
             "description": "Shows what makes a scene heavy and compares it with per-platform budgets, without the Profiler.",
             "category": "Optimization",
-            "version": "0.1.0",
-            "minCoreVersion": "0.3.0"
+            "version": "0.1.1",
+            "minCoreVersion": "0.4.0"
         },
         {
             "packageName": "com.studio.sound",
             "displayName": "Audio Manager",
             "description": "Sound Events with random variations and mixing buses, music crossfades, and a window to audition and validate them.",
             "category": "Audio",
-            "version": "0.1.0",
-            "minCoreVersion": "0.3.0"
+            "version": "0.1.1",
+            "minCoreVersion": "0.4.0"
         },
         {
             "packageName": "com.studio.uikit",
             "displayName": "UI Kit",
             "description": "A shared UI Toolkit theme, ready-made components and screen templates (main menu, pause, options, loading) with keyboard and gamepad navigation.",
             "category": "UIUX",
-            "version": "0.1.0",
-            "minCoreVersion": "0.3.0"
+            "version": "0.1.1",
+            "minCoreVersion": "0.4.0"
         },
         {
             "packageName": "com.studio.behaviourtree",
             "displayName": "Behaviour Tree",
             "description": "Visual behaviour trees for NPCs with a blackboard, ready-made NavMesh and sight actions, and live debugging in Play Mode.",
             "category": "AI",
-            "version": "0.1.0",
-            "minCoreVersion": "0.3.0"
+            "version": "0.1.1",
+            "minCoreVersion": "0.4.0"
         },
         {
             "packageName": "com.studio.save",
             "displayName": "Save System",
             "description": "Save slots, autosave, versioned JSON saves with migrations and optional encryption, a Saveable component, and a window to inspect, edit, duplicate and delete saves.",
             "category": "Gameplay",
-            "version": "0.1.0",
-            "minCoreVersion": "0.3.0"
+            "version": "0.1.1",
+            "minCoreVersion": "0.4.0"
         },
         {
             "packageName": "com.studio.terrain",
             "displayName": "Terrain Toolkit",
             "description": "Creates terrains with a standard size, shapes them with seeded noise or a heightmap, sculpts with rules (flatten, smooth, erosion, paths) and paints the layers automatically by height and slope.",
             "category": "WorldBuilding",
-            "version": "0.1.0",
-            "minCoreVersion": "0.3.0"
+            "version": "0.1.1",
+            "minCoreVersion": "0.4.0"
         },
         {
             "packageName": "com.studio.controller",
             "displayName": "Character Controller",
             "description": "Ready-to-use players (first person, third person, top-down, isometric and side-scroller) with their cameras and movement profiles.",
             "category": "Gameplay",
-            "version": "0.2.0",
-            "minCoreVersion": "0.3.0"
+            "version": "0.2.1",
+            "minCoreVersion": "0.4.0"
         },
         {
             "packageName": "com.studio.characters",
             "displayName": "Character Setup",
             "description": "Imports a character with the studio's rules, builds its Animator Controller from a template, creates its prefab for a player or an NPC and validates it.",
             "category": "Characters",
-            "version": "0.1.0",
-            "minCoreVersion": "0.3.0"
+            "version": "0.1.1",
+            "minCoreVersion": "0.4.0"
         },
         {
             "packageName": "com.studio.interaction",
             "displayName": "Interaction System",
             "description": "One way to use doors, pickups, levers and conversations in every game, with keys, hold-to-use, highlight and an on-screen prompt. Audio and Save integrations are optional.",
             "category": "Gameplay",
-            "version": "0.1.0",
-            "minCoreVersion": "0.3.0"
+            "version": "0.1.1",
+            "minCoreVersion": "0.4.0"
         },
         {
             "packageName": "com.studio.inventory",
@@ -120,7 +120,7 @@
             "description": "One inventory for every game: items as assets, a bag limited by slots or weight, stacking, equipment and an on-screen view. Interaction, Save and Debug Console integrations are optional.",
             "category": "Gameplay",
             "version": "0.1.0",
-            "minCoreVersion": "0.3.0"
+            "minCoreVersion": "0.4.0"
         }
     ]
 }

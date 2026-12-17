@@ -2,7 +2,7 @@
 
 Módulo de Studio para assets. Incluye el **Asset Validator**.
 
-- Paquete UPM: `com.studio.assets` (requiere el núcleo `com.studio.tools` 0.3.0 o superior)
+- Paquete UPM: `com.studio.assets` (requiere el núcleo `com.studio.tools` 0.4.0 o superior)
 - Menú: **Studio > Assets > Asset Validator**
 - Ajustes: **Project Settings > Studio > Asset Validator**
 

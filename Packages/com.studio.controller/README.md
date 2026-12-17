@@ -2,7 +2,7 @@
 
 Módulo de Studio para Gameplay. Crea un jugador que ya anda, salta y tiene su cámara, en un clic, para cinco tipos de juego, y deja ajustar cómo se siente con un asset compartido.
 
-- Paquete UPM: `com.studio.controller` (requiere el núcleo `com.studio.tools` 0.3.0 o superior y `com.unity.inputsystem`)
+- Paquete UPM: `com.studio.controller` (requiere el núcleo `com.studio.tools` 0.4.0 o superior y `com.unity.inputsystem`)
 - Menú: **Studio > Gameplay > Character Controller**
 - Tiene **runtime**: los componentes del jugador van a las builds. La ventana y el inspector son solo de editor.
 

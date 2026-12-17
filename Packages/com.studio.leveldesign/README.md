@@ -2,7 +2,7 @@
 
 Módulo de Studio para diseño de niveles. Incluye el **Blockout Kit** y el **Prefab Painter**.
 
-- Paquete UPM: `com.studio.leveldesign` (requiere el núcleo `com.studio.tools` 0.3.0 o superior y URP)
+- Paquete UPM: `com.studio.leveldesign` (requiere el núcleo `com.studio.tools` 0.4.0 o superior y URP)
 - Menú: **Studio > Level Design > Blockout Kit**
 - Menú: **Studio > Level Design > Prefab Painter**
 - Ajustes: **Project Settings > Studio > Blockout Kit**

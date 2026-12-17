@@ -2,7 +2,7 @@
 
 Módulo de Studio para World Building. Crea la base de los escenarios exteriores rápido y siempre igual: el terreno, su forma y sus capas de material.
 
-- Paquete UPM: `com.studio.terrain` (requiere el núcleo `com.studio.tools` 0.3.0 o superior)
+- Paquete UPM: `com.studio.terrain` (requiere el núcleo `com.studio.tools` 0.4.0 o superior)
 - Menú: **Studio > World Building > Terrain Toolkit**
 - Es solo de **editor**: no añade nada a las builds. El terreno resultante es un `Terrain` normal de Unity.
 

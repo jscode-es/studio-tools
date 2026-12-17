@@ -12,6 +12,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - `MarkdownParser`, `MarkdownInline`, `DocIndex`, `DocPackages` and `StudioDocumentationRequest` in the core, with editor tests, including a test that fails when an installed package has no README or a screenshot that is not declared.
 - Documentation page `writing-documentation.md`: what a package must document and how to capture its windows.
 
+## [0.4.0] - 2026-12-17
+
 ### Changed
 - `StudioResponsive` and `StudioWidthClass`: `StudioTheme.Apply` now marks the window root with `studio-window`, plus `studio-narrow` below 560 px and `studio-compact` below 380 px. Modules use these classes to adapt their layout.
 - Shared responsive style classes: `studio-row` (a row that wraps), `studio-grow`, `studio-text`, `studio-ellipsis`, `studio-fixed` and `studio-hide-narrow`.
