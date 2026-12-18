@@ -12,8 +12,8 @@ using UnityEngine.UIElements;
 namespace Studio.Editor.Modules.TerrainToolkit
 {
     /// <summary>
-    /// One window for the whole terrain workflow: create a terrain, give it a shape, sculpt it with rules and paint
-    /// its layers by height and slope. Every change to the terrain is one Undo step.
+    /// One window for the whole terrain workflow: create a terrain, give it a shape, sculpt it with rules, paint
+    /// its layers by height and slope, and keep the shape as editable layers. Every change to the terrain is one Undo step.
     /// </summary>
     public sealed class TerrainToolkitWindow : EditorWindow
     {
@@ -76,6 +76,9 @@ namespace Studio.Editor.Modules.TerrainToolkit
         // Vegetation
         private TerrainVegetationRules _vegetationRules;
 
+        // Layers
+        private TerrainLayersPanel _layersPanel;
+
         [MenuItem(StudioMenuPaths.WorldBuilding + "Terrain Toolkit", false, StudioMenuPriority.WorldBuilding)]
         public static void Open()
         {
@@ -111,6 +114,8 @@ namespace Studio.Editor.Modules.TerrainToolkit
             BuildSculpt(page);
             BuildPaint(page);
             BuildVegetation(page);
+            _layersPanel?.Dispose();
+            _layersPanel = new TerrainLayersPanel(page, TryGetTarget, () => _terrain, SetNotice, Run, ProgressBar);
 
             if (_terrain == null)
             {
@@ -118,6 +123,12 @@ namespace Studio.Editor.Modules.TerrainToolkit
             }
 
             RefreshTarget();
+        }
+
+        private void OnDisable()
+        {
+            _layersPanel?.Dispose();
+            _layersPanel = null;
         }
 
         private void OnSelectionChange()
