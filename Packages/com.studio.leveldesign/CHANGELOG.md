@@ -10,6 +10,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - `DungeonBuilder` component: builds in the editor (one Undo step, prefab links kept) and in a running game, with `Build On Start` and `Random Seed On Start`; `TryGetStartPosition`, `TryGetExitPosition` and a `Built` event; Scene view preview of rooms and corridors before generating.
 - Create blockout kit: a ready-made grey `DungeonKit` made of Blockout pieces.
 - `DungeonGenerator`, `DungeonLayout` and `DungeonSettings` are plain C# with tests; the Inspector warns about a missing or incomplete kit, rooms that do not fit and very heavy dungeons.
+- **Decals** (`Studio > Level Design > Decals`, only with URP 14.0.0 or later): checks that the Decal Renderer Feature is on and enables it on every Universal Renderer that lacks it (one Undo step); warns about selected materials that cannot render as a decal; makes one prefab per decal material that the Prefab Painter paints flat on any surface (the projector sits under a root that the brush aligns to the normal, and inherits its scale); adds them to a palette with Align to Normal at 1; places a single decal in the Scene view lying on the surface under the centre.
+- `DecalGeometry` (where a projector goes so its box reaches over bumps) and `DecalChecks` are plain C# with tests; the part that talks to URP lives in its own assembly, `Studio.Editor.Modules.LevelDesign.Decals`, which only compiles when the URP package is present.
 - The tests assembly now references `Studio.Editor.Core`.
 
 ## [0.4.0] - 2026-12-17

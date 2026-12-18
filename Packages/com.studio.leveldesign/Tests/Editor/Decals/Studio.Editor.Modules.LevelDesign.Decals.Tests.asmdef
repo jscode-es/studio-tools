@@ -1,0 +1,33 @@
+{
+    "name": "Studio.Editor.Modules.LevelDesign.Decals.Tests",
+    "rootNamespace": "Studio.Editor.Modules.LevelDesign.Tests",
+    "references": [
+        "Studio.Editor.Modules.LevelDesign",
+        "Studio.Editor.Modules.LevelDesign.Decals",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS",
+        "STUDIO_URP_DECALS"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.render-pipelines.universal",
+            "expression": "14.0.0",
+            "define": "STUDIO_URP_DECALS"
+        }
+    ],
+    "noEngineReferences": false
+}
