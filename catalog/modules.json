@@ -177,14 +177,6 @@
             "category": "WorldBuilding",
             "version": "0.1.2",
             "minCoreVersion": "0.7.0"
-        },
-        {
-            "packageName": "com.studio.gamefeel",
-            "displayName": "Game Feel",
-            "description": "Camera shake with the trauma model, applied only while the camera renders so it works with any camera script or Cinemachine, plus hit-stop and slow motion that never leave the game stuck. Presets as assets, a trigger for UnityEvents, one call from code and optional Debug Console commands (shake, hitstop).",
-            "category": "Gameplay",
-            "version": "0.1.0",
-            "minCoreVersion": "0.7.0"
         }
     ]
 }
