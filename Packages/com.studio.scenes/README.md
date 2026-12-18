@@ -91,7 +91,7 @@ Con el **Build Manager** instalado, la comprobación `studio.scenes` ejecuta el 
 Con `com.studio.debug` instalado:
 
 - `scene`: escenas cargadas, escena activa, grupo actual y grupos disponibles.
-- `load <idOrScene> [reload]`: carga un grupo por id, o una escena por ruta o nombre.
+- `loadscene <idOrScene> [reload]`: carga un grupo por id, o una escena por ruta o nombre.
 
 ## Avisos en el Inspector
 

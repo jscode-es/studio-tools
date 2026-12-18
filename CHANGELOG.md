@@ -2,6 +2,27 @@
 
 Cambios del monorepo. Cada paquete lleva además su propio `CHANGELOG.md` con el detalle.
 
+## 2026-12-18: el Module Manager solo ofrece versiones con tag
+
+Núcleo 0.8.1. Instalar un módulo desde `Studio > Settings > Module Manager` fallaba con «Could not clone ... Make sure [tag] is a valid branch name, tag or full commit hash» cuando el catálogo (que se lee de `main`) anunciaba una versión cuyo tag aún no estaba subido (Scene Loader 0.1.4, Debug Console 0.2.1 y Physics 0.1.1 hasta esta release). Ahora el Module Manager consulta los tags del remoto (`git ls-remote --tags`) e instala la versión más reciente que tenga tag; si la del catálogo no la tiene, lo indica en la tarjeta. `scripts/check-catalog-tags.sh` comprueba lo mismo desde la línea de comandos. Un fallo temporal de GitHub (HTTP 503 en `Logs/upm.log`) se arregla esperando y pulsando Refresh.
+
+| Paquete | Versión | Tag |
+| --- | --- | --- |
+| `com.studio.tools` | 0.8.1 | `com.studio.tools-v0.8.1` |
+| `com.studio.debug` | 0.2.1 | `com.studio.debug-v0.2.1` |
+| `com.studio.physics` | 0.1.1 | `com.studio.physics-v0.1.1` |
+| `com.studio.scenes` | 0.1.4 | `com.studio.scenes-v0.1.4` |
+
+## 2026-12-18: comandos duplicados de la Debug Console
+
+Arreglo de la consola: al abrirse avisaba de dos comandos duplicados. `timescale` estaba en la Debug Console y en Physics (se quita el de Physics, que hacía lo mismo) y `load` estaba en el Save System y en el Scene Loader (el de escenas pasa a `loadscene`; `load [ranura]` sigue siendo del Save System). La consola abre también con el carácter `º` cuando el teclado no envía código de tecla. No hay más nombres repetidos en el monorepo.
+
+| Paquete | Versión | Tag |
+| --- | --- | --- |
+| `com.studio.debug` | 0.2.1 | `com.studio.debug-v0.2.1` |
+| `com.studio.physics` | 0.1.1 | `com.studio.physics-v0.1.1` |
+| `com.studio.scenes` | 0.1.4 | `com.studio.scenes-v0.1.4` |
+
 ## 2026-12-18: comandos y CLI, Game Feel, poses, capas de terreno, mazmorras y decals
 
 Núcleo 0.8.0: **Commands** (`Studio > QA and Debug > Commands`), operaciones de Studio que se ejecutan sin abrir sus ventanas, con `StudioBatch.Run` para la línea de comandos de Unity y un puente con la CLI de Unity (`unity command studio ...`, solo si `com.unity.pipeline` 1.0.0 o superior está instalado). Módulo nuevo `com.studio.gamefeel` 0.1.0 (Game Feel: temblor de cámara, hit-stop y cámara lenta). Interaction 0.3.0: poses, IK y agarre. Terrain 0.3.0: capas no destructivas, caminos y ríos. Level Design 0.5.0: generador de mazmorras y decals con URP. Debug Console 0.2.0: comandos `console.list` y `console.run`. Todos los paquetes llevan sus `.meta`.

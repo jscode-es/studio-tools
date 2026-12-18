@@ -64,7 +64,7 @@ namespace Studio.Runtime.SceneLoading.DebugCommands
         }
 
         [Preserve]
-        [StudioCommand("load", Description = "Loads a scene group by id, or a scene by path or name: load <idOrScene> [reload].")]
+        [StudioCommand("loadscene", Description = "Loads a scene group by id, or a scene by path or name: loadscene <idOrScene> [reload].")]
         private static string Load(string idOrScene, string option = "")
         {
             if (StudioScenes.IsLoading)

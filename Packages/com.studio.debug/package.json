@@ -1,6 +1,6 @@
 {
   "name": "com.studio.debug",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "displayName": "Studio Debug",
   "description": "Studio module for QA and debugging: the Debug Console is an in-game console with logs, performance stats and commands, available in the Editor and development builds only.",
   "unity": "6000.0",

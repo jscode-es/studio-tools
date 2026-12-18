@@ -31,7 +31,7 @@
             "displayName": "Debug Console",
             "description": "In-game console with logs, performance stats and commands, for the Editor and development builds.",
             "category": "QADebug",
-            "version": "0.2.0",
+            "version": "0.2.1",
             "minCoreVersion": "0.8.0"
         },
         {
@@ -167,7 +167,7 @@
             "displayName": "Physics",
             "description": "Physics tools on the native 3D PhysX APIs: layer and collision-matrix presets as assets with preview, confirmation and revert, a validator for concave mesh colliders on moving bodies, Rigidbodies without colliders, bad scales, animated static colliders, triggers that never fire and extreme masses, physics material presets, and a collider debugger that draws colliders, contacts and queries. Pre-build check and optional Debug Console commands (physics, timescale, colliders).",
             "category": "Physics",
-            "version": "0.1.0",
+            "version": "0.1.1",
             "minCoreVersion": "0.4.0"
         },
         {
@@ -175,7 +175,7 @@
             "displayName": "Scenes",
             "description": "Scene loading on the native SceneManager: asynchronous loads with progress events and a fade or a UI Kit loading screen, scene groups as assets (a main scene plus additive scenes loaded and unloaded together), a Bootstrap scene that always starts first, a scenes window with Build Settings sync, and a validator for scenes missing from the project or the build. Pre-build check and optional Debug Console commands (scene, load).",
             "category": "Project",
-            "version": "0.1.3",
+            "version": "0.1.4",
             "minCoreVersion": "0.7.0"
         },
         {

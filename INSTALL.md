@@ -11,13 +11,13 @@ Requisitos: Unity 6 (6000.0 o superior), Git instalado en el equipo y acceso al 
 3. Pega:
 
 ```
-https://github.com/jscode-es/studio-tools.git?path=/Packages/com.studio.tools#com.studio.tools-v0.8.0
+https://github.com/jscode-es/studio-tools.git?path=/Packages/com.studio.tools#com.studio.tools-v0.8.1
 ```
 
 También puedes añadir esta línea a `Packages/manifest.json`:
 
 ```json
-"com.studio.tools": "https://github.com/jscode-es/studio-tools.git?path=/Packages/com.studio.tools#com.studio.tools-v0.8.0"
+"com.studio.tools": "https://github.com/jscode-es/studio-tools.git?path=/Packages/com.studio.tools#com.studio.tools-v0.8.1"
 ```
 
 Aparece el menú **Studio** en la barra superior de Unity.

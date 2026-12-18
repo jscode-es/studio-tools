@@ -9,13 +9,12 @@ namespace Studio.Runtime.PhysicsTools.DebugCommands
 {
     /// <summary>
     /// Physics commands for the Debug Console (only present when the Studio Debug Console package is installed, and only
-    /// in the Editor and development builds): read the physics settings, change the time scale and switch the collider
-    /// debugger. The debugger draws with Gizmos, so it only shows in the Editor.
+    /// in the Editor and development builds): read the physics settings and switch the collider
+    /// debugger. The debugger draws with Gizmos, so it only shows in the Editor. The time scale is set by the Debug Console's own
+    /// <c>timescale</c> command.
     /// </summary>
     internal static class PhysicsCommands
     {
-        private const float MaxTimeScale = 100f;
-
         [Preserve]
         [StudioCommand("physics", Description = "Shows the physics settings and how many bodies and colliders the scene has: physics.")]
         private static string PhysicsInfo()
@@ -60,19 +59,6 @@ namespace Studio.Runtime.PhysicsTools.DebugCommands
             builder.Append("Rigidbodies: ").Append(bodies.Length).Append(" (").Append(kinematic).Append(" kinematic, ").Append(asleep).Append(" asleep)\n");
             builder.Append("Colliders: ").Append(colliders.Length).Append(" (").Append(triggers).Append(" triggers)");
             return builder.ToString();
-        }
-
-        [Preserve]
-        [StudioCommand("timescale", Description = "Shows or sets the time scale: timescale [value]. 0 pauses, 1 is normal; up to 100.")]
-        private static string TimeScale(float value = -1f)
-        {
-            if (value < 0f)
-            {
-                return "Time scale: " + Time.timeScale.ToString("0.##", CultureInfo.InvariantCulture);
-            }
-
-            Time.timeScale = Mathf.Min(value, MaxTimeScale);
-            return "Time scale set to " + Time.timeScale.ToString("0.##", CultureInfo.InvariantCulture) + ".";
         }
 
         [Preserve]
