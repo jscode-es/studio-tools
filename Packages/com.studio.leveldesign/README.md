@@ -1,10 +1,11 @@
 # Studio Level Design
 
-Módulo de Studio para diseño de niveles. Incluye el **Blockout Kit** y el **Prefab Painter**.
+Módulo de Studio para diseño de niveles. Incluye el **Blockout Kit**, el **Prefab Painter** y el **Dungeon Generator**.
 
 - Paquete UPM: `com.studio.leveldesign` (requiere el núcleo `com.studio.tools` 0.4.0 o superior y URP)
 - Menú: **Studio > Level Design > Blockout Kit**
 - Menú: **Studio > Level Design > Prefab Painter**
+- Menú: **Studio > Level Design > Dungeon Generator** (o **GameObject > Studio > Level Design > Dungeon Builder**)
 - Ajustes: **Project Settings > Studio > Blockout Kit**
 
 ![Ventana Blockout Kit](Documentation~/images/blockout-kit.png)
@@ -119,3 +120,45 @@ Lo pintado va a un **contenedor** por capa, con la ruta que definas en la paleta
 - Los ajustes del pincel y del camino se guardan en la paleta: cambiarlos modifica el asset compartido.
 - A lo largo de un camino se usa solo la primera spline del contenedor, y cada pulsación coloca un juego completo de prefabs: para repetir encima, deshaz primero.
 - El paquete Splines es opcional: sin él el camino se hace con objetos hijos.
+
+## Dungeon Generator
+
+Genera mazmorras de **salas unidas por pasillos**, con puertas, paredes, una salida, un punto de inicio, puntos de aparición de enemigos y atrezo, a partir de una **semilla**. La misma semilla y los mismos ajustes dan siempre la misma mazmorra, en el editor y en una build.
+
+### Cómo se usa
+
+1. **Studio > Level Design > Dungeon Generator** crea (o selecciona) un objeto con el componente **Dungeon Builder**.
+2. Asigna un **Dungeon Kit** (`Assets > Create > Studio > Dungeon Kit`), o pulsa **Create blockout kit** para obtener uno gris hecho con piezas del Blockout Kit en `Assets/_Project/Dungeons/BlockoutKit`. Sirve para probar el recorrido antes de tener arte.
+3. Ajusta el tamaño del mapa, el número y el tamaño de las salas, la separación, el ancho de los pasillos y la probabilidad de **bucles**, y pulsa **Generate**. **New seed and generate** prueba otra variante. Es un solo paso de Undo y los objetos conservan el enlace con sus prefabs.
+4. Con el objeto seleccionado, la Scene view dibuja las salas (azul), el inicio (verde), la salida (rojo) y los pasillos, aunque todavía no hayas generado nada.
+
+### El kit
+
+Cada pieza ocupa **una celda** (`Cell Size`, 4 m por defecto) y tiene el pivote en el centro de su base. **Floor** y **Wall** son obligatorios; el resto es opcional:
+
+| Pieza | Dónde va |
+|---|---|
+| **Floor** | Una por celda. |
+| **Wall** | En cada borde de una celda de suelo que da al vacío o a otra zona. Se extiende por su eje X y su espesor va en Z, centrado en el pivote; su **+Z mira hacia dentro** de la celda a la que pertenece. |
+| **Door** | En cada paso entre una sala y un pasillo, con la misma orientación que la pared. Sin ella, el paso queda abierto. |
+| **Ceiling** | Una por celda de suelo, a la altura `Wall Height`. |
+| **Start Marker / Exit Marker** | En el centro de la sala inicial y de la sala de salida (la más lejana al inicio contando salas). |
+| **Spawn Marker** | Puntos de aparición, según la densidad, en las salas que no son la inicial. |
+| **Props** | Pegados a las paredes de las salas, según la densidad. La semilla elige cuál y hacia dónde miran (giros de 90°). |
+
+### Cómo genera
+
+Coloca salas al azar sin que se toquen, las une todas con un árbol de expansión mínima (así **siempre se puede llegar a todas**) y añade algunos pasillos extra que forman bucles. Los pasillos son en L, de centro a centro de sala, y se abre una puerta donde cruzan el borde de una sala. Con **Loop Chance** en cero la mazmorra es un árbol: un único camino entre dos salas.
+
+### En el juego
+
+`DungeonBuilder.Build()` funciona también con el juego en marcha: marca **Build On Start** (y **Random Seed On Start**) o llámalo con tu propia semilla. `TryGetStartPosition` y `TryGetExitPosition` dan las posiciones en el mundo, y el evento `Built` entrega el `DungeonLayout` (celdas, salas, conexiones, puertas, paredes y marcadores) para colocar al jugador, enemigos o un minimapa. El generador (`DungeonGenerator.Generate(settings, seed)`) es C# puro sin escena.
+
+El Inspector avisa si falta el kit, si faltan suelo o pared, si con esos ajustes caben menos de dos salas (o menos de las pedidas) y si la mazmorra crearía demasiados objetos (más de 20000).
+
+### Límites de esta versión
+
+- Todo es una cuadrícula en planta: un solo piso, sin escaleras ni desniveles. Las salas son rectángulos y los pasillos van en L.
+- No hay habitaciones prefabricadas ni "plantillas" de sala, ni llaves y puertas cerradas: solo el inicio, la salida, los enemigos y el atrezo.
+- Cada celda, pared y puerta es un objeto: para mazmorras muy grandes conviene combinar mallas o usar *static batching* después de generar.
+- Las piezas del kit de bloqueo guardan su malla fuera del prefab (se regenera al activarse), igual que el resto del Blockout Kit.
