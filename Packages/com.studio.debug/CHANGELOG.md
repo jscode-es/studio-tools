@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-18
+
+### Fixed
+- The console also opens with the key typed as a character when the keyboard sends no key code (the `º` key of a Spanish keyboard, remote or virtual keyboards). The key code still works as before; with the default key the characters `º` and `` ` `` are accepted too. `ConsoleToggleKey.Matches` holds the rule, with tests.
+- Command names are unique again across packages: Physics no longer registers a second `timescale` and Scene Loader's `load` is now `loadscene` (the Save System keeps `load`). The console no longer warns about duplicate commands when it opens.
+
 ## [0.2.0] - 2026-12-18
 
 ### Added

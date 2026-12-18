@@ -14,7 +14,7 @@ Una consola que funciona **dentro del juego** para probar y diagnosticar sin toc
 
 ### Cómo se usa
 
-1. Pulsa **`º`** (la tecla a la izquierda del `1`, `BackQuote` en Unity) en la vista Game o en una build de desarrollo. En móvil, el botón **Debug** de la esquina abre la consola.
+1. Pulsa **`º`** (la tecla a la izquierda del `1`, `BackQuote` en Unity; también se acepta el carácter `º` o `` ` `` si el teclado no envía código de tecla) en la vista Game o en una build de desarrollo. En móvil, el botón **Debug** de la esquina abre la consola.
 2. Escribe un comando y pulsa **Enter**. **Tab** autocompleta, **Flecha arriba y abajo** recorren los comandos anteriores.
 3. La misma tecla, o **Close**, la cierra.
 

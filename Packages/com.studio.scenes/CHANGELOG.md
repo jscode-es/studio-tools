@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-18
+
+### Changed
+- The Debug Console command `load` is now `loadscene` (`loadscene <idOrScene> [reload]`): the Save System also had a `load` (load a slot) and the console warned about the duplicate name.
+
 ## [0.1.3] - 2026-12-17
 
 ### Added

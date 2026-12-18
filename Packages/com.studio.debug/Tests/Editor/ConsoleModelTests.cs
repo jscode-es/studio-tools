@@ -224,6 +224,30 @@ namespace Studio.Editor.Modules.DebugConsole.Tests
         }
 
         [Test]
+        public void ToggleKey_MatchesTheKeyCode()
+        {
+            Assert.IsTrue(ConsoleToggleKey.Matches(KeyCode.BackQuote, KeyCode.BackQuote, '\0'));
+            Assert.IsTrue(ConsoleToggleKey.Matches(KeyCode.F1, KeyCode.F1, '\0'));
+            Assert.IsFalse(ConsoleToggleKey.Matches(KeyCode.BackQuote, KeyCode.A, 'a'));
+        }
+
+        [Test]
+        public void ToggleKey_BackQuoteAlsoMatchesTheTypedCharacterWithoutAKeyCode()
+        {
+            Assert.IsTrue(ConsoleToggleKey.Matches(KeyCode.BackQuote, KeyCode.None, '\u00BA'));
+            Assert.IsTrue(ConsoleToggleKey.Matches(KeyCode.BackQuote, KeyCode.None, '`'));
+            Assert.IsFalse(ConsoleToggleKey.Matches(KeyCode.BackQuote, KeyCode.None, 'a'));
+        }
+
+        [Test]
+        public void ToggleKey_OtherKeysIgnoreTheCharacterAndNoneNeverMatches()
+        {
+            Assert.IsFalse(ConsoleToggleKey.Matches(KeyCode.F1, KeyCode.None, '\u00BA'));
+            Assert.IsFalse(ConsoleToggleKey.Matches(KeyCode.None, KeyCode.None, '\u00BA'));
+            Assert.IsFalse(ConsoleToggleKey.Matches(KeyCode.None, KeyCode.BackQuote, '`'));
+        }
+
+        [Test]
         public void FrameStats_RejectsAnEmptyWindow()
         {
             Assert.Throws<System.ArgumentOutOfRangeException>(() => new FrameStats(0));

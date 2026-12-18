@@ -92,16 +92,16 @@ namespace Studio.Runtime.Diagnostics
             var current = Event.current;
             if (current.type == EventType.KeyDown)
             {
-                if (_settings.ToggleKey != KeyCode.None && current.keyCode == _settings.ToggleKey)
+                // Some platforms send the typed character as a second event right after the key; do not type the toggle key.
+                if (current.keyCode == KeyCode.None && Time.frameCount == _toggleFrame)
                 {
-                    Toggle();
                     current.Use();
                     return;
                 }
 
-                // Some platforms send the typed character as a second event right after the key; do not type the toggle key.
-                if (current.keyCode == KeyCode.None && Time.frameCount == _toggleFrame)
+                if (ConsoleToggleKey.Matches(_settings.ToggleKey, current.keyCode, current.character))
                 {
+                    Toggle();
                     current.Use();
                     return;
                 }
