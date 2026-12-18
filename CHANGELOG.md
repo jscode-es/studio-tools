@@ -2,6 +2,14 @@
 
 Cambios del monorepo. Cada paquete lleva además su propio `CHANGELOG.md` con el detalle.
 
+## 2026-12-18: Project Settings > Studio sin secciones solapadas
+
+Núcleo 0.8.2. `Edit > Project Settings > Studio` dibujaba las secciones de los módulos unas sobre otras (campos, etiquetas y avisos montados, alturas colapsadas). Una página de Project Settings hecha con UI Toolkit tiene altura fija y Unity no la desplaza; con más de 15 módulos el contenido era más alto que la ventana y el layout lo encogía hasta que cabía. La página tiene ahora su propio scroll vertical y cada sección conserva su altura.
+
+| Paquete | Versión | Tag |
+| --- | --- | --- |
+| `com.studio.tools` | 0.8.2 | `com.studio.tools-v0.8.2` |
+
 ## 2026-12-18: el Module Manager solo ofrece versiones con tag
 
 Núcleo 0.8.1. Instalar un módulo desde `Studio > Settings > Module Manager` fallaba con «Could not clone ... Make sure [tag] is a valid branch name, tag or full commit hash» cuando el catálogo (que se lee de `main`) anunciaba una versión cuyo tag aún no estaba subido (Scene Loader 0.1.4, Debug Console 0.2.1 y Physics 0.1.1 hasta esta release). Ahora el Module Manager consulta los tags del remoto (`git ls-remote --tags`) e instala la versión más reciente que tenga tag; si la del catálogo no la tiene, lo indica en la tarjeta. `scripts/check-catalog-tags.sh` comprueba lo mismo desde la línea de comandos. Un fallo temporal de GitHub (HTTP 503 en `Logs/upm.log`) se arregla esperando y pulsando Refresh.
