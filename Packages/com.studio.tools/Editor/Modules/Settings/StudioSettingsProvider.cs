@@ -22,23 +22,30 @@ namespace Studio.Editor.Modules.Settings
             };
         }
 
+        // A page of Project Settings has a fixed height: the window does not scroll it. Without its own scroll view the
+        // sections shrink to fit that height and draw on top of each other, so the page scrolls itself.
         private static void BuildPage(VisualElement root)
         {
             StudioTheme.Apply(root);
             root.AddToClassList("studio-root");
 
+            var scroll = new ScrollView(ScrollViewMode.Vertical);
+            scroll.AddToClassList("studio-settings-scroll");
+            root.Add(scroll);
+            var page = scroll.contentContainer;
+
             var title = new Label("Studio");
             title.AddToClassList("studio-title");
-            root.Add(title);
+            page.Add(title);
 
             var subtitle = new Label($"Settings shared by Studio and its modules. Version {StudioPackage.Version}.");
             subtitle.AddToClassList("studio-subtitle");
-            root.Add(subtitle);
+            page.Add(subtitle);
 
             var sections = StudioSettingsSections.Discover();
             if (sections.Count == 0)
             {
-                root.Add(new StudioEmptyState(
+                page.Add(new StudioEmptyState(
                     "No settings yet",
                     "Modules that have settings add their own section here when they are installed."));
                 return;
@@ -54,7 +61,7 @@ namespace Studio.Editor.Modules.Settings
                 var shown = StudioSections.Filter(host, query);
                 noResults.style.display = shown == 0 ? DisplayStyle.Flex : DisplayStyle.None;
             });
-            root.Insert(root.IndexOf(subtitle) + 1, toolbar);
+            page.Insert(page.IndexOf(subtitle) + 1, toolbar);
 
             foreach (var section in sections)
             {
@@ -63,8 +70,8 @@ namespace Studio.Editor.Modules.Settings
                 host.Add(foldout);
             }
 
-            root.Add(host);
-            root.Add(noResults);
+            page.Add(host);
+            page.Add(noResults);
         }
 
         private static VisualElement CreateContent(IStudioSettingsSection section)

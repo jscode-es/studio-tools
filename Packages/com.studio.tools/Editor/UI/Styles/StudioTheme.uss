@@ -8,6 +8,15 @@
     padding: 12px;
 }
 
+/* Scrolls the whole Studio page of Project Settings; its content keeps its natural height. */
+.studio-settings-scroll {
+    flex-grow: 1;
+}
+
+.studio-settings-scroll > .unity-scroll-view__content-container > * {
+    flex-shrink: 0;
+}
+
 .studio-title {
     font-size: 18px;
     -unity-font-style: bold;

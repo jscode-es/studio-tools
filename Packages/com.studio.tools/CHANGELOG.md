@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Fixed
+- Project Settings > Studio: the sections of the modules were drawn on top of each other (fields, labels and notices overlapping, heights collapsed). The page now scrolls inside its own scroll view and its sections keep their natural height.
+
 ## [0.8.0] - 2026-12-18
 
 ### Added
