@@ -62,6 +62,19 @@ namespace Studio.Runtime.Interaction
 
             Gizmos.color = new Color(0.3f, 0.6f, 1f, selected ? 1f : 0.6f);
             Gizmos.DrawLine(position, position + transform.forward * 0.4f);
+
+            if (selected && _approachAngle < 180f)
+            {
+                // The edges of the cone the player may approach from, flat on the ground plane of the point.
+                var flatForward = Vector3.ProjectOnPlane(transform.forward, Vector3.up);
+                if (flatForward.sqrMagnitude > 0.0001f)
+                {
+                    flatForward.Normalize();
+                    var length = _radius > 0f ? _radius : 1f;
+                    Gizmos.DrawLine(position, position + Quaternion.AngleAxis(_approachAngle, Vector3.up) * flatForward * length);
+                    Gizmos.DrawLine(position, position + Quaternion.AngleAxis(-_approachAngle, Vector3.up) * flatForward * length);
+                }
+            }
         }
     }
 }
