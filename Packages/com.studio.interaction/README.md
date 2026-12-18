@@ -63,6 +63,29 @@ Para añadir un punto: en el Inspector del `Interactable`, **Add interaction poi
 
 *Set up the selected player* crea el aviso en modo World; los avisos que ya tenías siguen en Screen hasta que lo cambies.
 
+## Poses por altura y mano con IK
+
+Con `InteractionAnimator` el personaje reacciona a lo que usa: se agacha ante un punto bajo y estira el brazo ante uno alto, y la interacción **se aplica cuando la mano llega**, no al pulsar. Es opcional: sin él todo sigue ocurriendo al instante.
+
+Se añade con *Add a pose to the selected player* en la ventana, o `GameObject > Studio > Interaction > Add Interaction Animator`. Va en el objeto que tiene el `Animator` (el modelo), porque los eventos de animación y el IK solo llegan a ese objeto. El `Interactor` puede estar en ese objeto o en un padre.
+
+| Modo | Cómo elige la pose |
+|---|---|
+| Parameters | Activa el trigger `Interact` y pone los enteros `InteractBand` (0 Low, 1 Mid, 2 High, 3 Overhead) y `InteractSide` (0 Front, 1 Back, 2 Left, 3 Right). El Animator Controller decide con sus transiciones. |
+| States | Reproduce el estado de una lista (altura → nombre de estado). Si falta una altura se usa la más cercana. |
+
+**Tiempos.** La animación llama a `OnInteractionGrab` (evento de animación) cuando la mano toca el objeto, y a `OnInteractionEnd` al terminar. Si faltan, *Grab Timeout* (0,6 s) y *Max Duration* (2,5 s) lo resuelven solos: la interacción nunca se pierde ni deja al jugador bloqueado. Mientras suena la pose no se puede usar otra cosa.
+
+**IK de mano.** En personajes humanoides la mano más cercana se mueve al punto (`OnAnimatorIK`), con un fundido según la distancia al hombro (*Full Reach* / *Max Reach*) y, si quieres, la cabeza mira al punto. Hace falta activar **IK Pass** en la capa del Animator Controller. En un avatar no humanoide se ignora.
+
+**Ayudas.**
+- *Create an example Animator Controller* (Inspector del componente) crea el controlador con el trigger, los enteros, IK Pass y un estado por altura (`Interact Low/Mid/High/Overhead`). Los estados no traen clips: asigna tus animaciones. El módulo Animation avisará de los estados vacíos hasta entonces.
+- *Create a test room with a lever at each height* crea en la escena una sala con una palanca por altura y un jugador listo (o usa el seleccionado si ya tiene `Interactor`). La palanca se mueve en el momento del agarre, aunque no haya clips. Mueve al jugador en Play, arrastrándolo en la Scene view o con tu controlador.
+- Gizmos: al seleccionar el componente se ven las alturas de cada banda a los pies del jugador y las esferas de alcance de los hombros; al seleccionar un `InteractionPoint` se ven los límites de *Approach Angle*.
+- Eventos: `PoseStarted(InteractionContext)`, `Grabbed` y `PoseEnded`.
+
+No se incluye una escena de ejemplo escrita a mano: la sala de pruebas se genera con la API de Unity de tu versión, así que nunca queda desfasada.
+
 ## Detección
 
 | Modo | Para qué | Cómo |
@@ -94,7 +117,8 @@ interactor.Focused += interactable => Debug.Log(interactable.name);
 
 ## Arquitectura
 
-- Lógica pura y con tests: `HoldTracker`, `InteractionScoring`, `KeySet`, `InteractionPrompts`, `DoorMotion`.
+- Lógica pura y con tests: `HoldTracker`, `InteractionScoring`, `KeySet`, `InteractionPrompts`, `DoorMotion`, `InteractionPoseMath`, `InteractionPoseTimeline`.
+- Las poses entran por `IInteractionGate`: el `Interactor` pregunta a su puerta si aplaza la interacción y la puerta llama a `Interactor.Complete` cuando toca.
 - `Interactable` y `Interactor` son finos: deciden con esa lógica y usan Unity para detectar y mover.
 - El botón entra por `IInteractionInput`; `StudioInteractionInput` lo lee del Input System en un ensamblado aparte.
 - Audio y Save son ensamblados mínimos con `versionDefines`, sin referencias desde el núcleo del módulo.

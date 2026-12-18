@@ -23,6 +23,7 @@ namespace Studio.Editor.Modules.InteractionSystem
         private Label _selectionLabel;
         private Button _setupButton;
         private Button _addButton;
+        private Button _poseButton;
         private Label _notice;
         private Label _summary;
         private VisualElement _list;
@@ -61,6 +62,7 @@ namespace Studio.Editor.Modules.InteractionSystem
 
             page.Add(BuildPlayerSection());
             page.Add(BuildAddSection());
+            page.Add(BuildPoseSection());
             page.Add(BuildListSection());
 
             UpdateSelectionState();
@@ -122,9 +124,24 @@ namespace Studio.Editor.Modules.InteractionSystem
             return section;
         }
 
+        private VisualElement BuildPoseSection()
+        {
+            var section = Section("3. Poses (optional)");
+
+            var hint = new Label("The player plays a pose chosen by the height of what it uses (crouch for a low one, reach up for a high one), and the interaction takes effect when the hand grabs.");
+            hint.AddToClassList("si-notice");
+            section.Add(hint);
+
+            _poseButton = new Button(AddPoseToSelected) { text = "Add a pose to the selected player" };
+            section.Add(_poseButton);
+
+            section.Add(new Button(CreateTestRoom) { text = "Create a test room with a lever at each height" });
+            return section;
+        }
+
         private VisualElement BuildListSection()
         {
-            var section = Section("3. In the open scenes");
+            var section = Section("4. In the open scenes");
 
             var bar = new VisualElement();
             bar.AddToClassList("si-row");
@@ -156,6 +173,18 @@ namespace Studio.Editor.Modules.InteractionSystem
             _list = new VisualElement();
             section.Add(_list);
             return section;
+        }
+
+        private void AddPoseToSelected()
+        {
+            _notice.text = InteractionPoseSetup.AddAnimatorTo(Selection.activeGameObject);
+            Refresh();
+        }
+
+        private void CreateTestRoom()
+        {
+            _notice.text = InteractionPoseSetup.CreateTestRoom(Selection.activeGameObject);
+            Refresh();
         }
 
         private void SetUpPlayer()
@@ -198,6 +227,7 @@ namespace Studio.Editor.Modules.InteractionSystem
                 : "Select the player in the scene (the object that moves).";
             _setupButton.SetEnabled(inScene);
             _addButton.SetEnabled(Selection.gameObjects.Length > 0);
+            _poseButton.SetEnabled(inScene);
         }
 
         private void QueueRefresh()

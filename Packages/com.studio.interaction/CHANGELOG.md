@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- `InteractionAnimator`: poses chosen by the height of the interaction point (Parameters or States mode), interaction applied on the grab (`OnInteractionGrab` / `OnInteractionEnd` animation events, with timeouts so it never gets stuck), hand IK with reach fade and optional head look for humanoids, events and gizmos.
+- `IInteractionGate` and `Interactor.Gate`, `Interactor.Complete`: lets something delay when an interaction takes effect. Without a gate nothing changes.
+- `InteractionPoseMath` and `InteractionPoseTimeline`: pure logic with tests.
+- Editor: Inspector with checks, *Create an example Animator Controller*, *Add Interaction Animator*, *Create Pose Test Room* (also in the window, section 3).
+- `InteractionPoint` shows the limits of *Approach Angle* when selected.
+
 ## [0.2.0] - 2026-12-17
 
 ### Added

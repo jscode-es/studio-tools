@@ -55,6 +55,7 @@ namespace Studio.Runtime.Interaction
         private InteractionContext _context;
         private InteractionPoint _point;
         private Vector3 _anchor;
+        private IInteractionGate _gate;
 
         /// <summary>The keys the player carries.</summary>
         public KeySet Keys { get; } = new KeySet();
@@ -106,6 +107,15 @@ namespace Studio.Runtime.Interaction
         public Vector3 CurrentAnchor => _anchor;
 
         /// <summary>The label of the button for the prompt, like "E".</summary>
+        /// <summary>
+        /// Decides when an interaction takes effect, for example a pose that plays first. Null (the default) means at once.
+        /// </summary>
+        public IInteractionGate Gate
+        {
+            get => _gate;
+            set => _gate = value;
+        }
+
         public string PromptLabel => _input != null ? _input.PromptLabel : "E";
 
         public event Action<Interactable> Focused;
@@ -153,6 +163,13 @@ namespace Studio.Runtime.Interaction
 
             RefreshContext();
 
+            if (_gate != null && _gate.IsBusy)
+            {
+                // A pose is playing: a button that is still down must not use the next thing the moment it ends.
+                _hold.BlockUntilReleased();
+                return;
+            }
+
             if (_current == null)
             {
                 _hold.Reset();
@@ -173,6 +190,27 @@ namespace Studio.Runtime.Interaction
 
         /// <summary>Uses a specific interactable now, as if the player had pressed the button on it.</summary>
         public bool Use(Interactable interactable)
+        {
+            if (interactable == null)
+            {
+                return false;
+            }
+
+            if (_gate != null && interactable.CanInteract(this, out _) && _gate.TryDefer(this, interactable))
+            {
+                // The gate takes over and calls Complete when the interaction should take effect.
+                _timer = 0f;
+                return true;
+            }
+
+            return Complete(interactable);
+        }
+
+        /// <summary>
+        /// Makes the interaction take effect now: checks it, runs it and raises <see cref="Interacted"/> or <see cref="Denied"/>.
+        /// <see cref="Use"/> calls it, and so does a gate when its pose reaches the right moment.
+        /// </summary>
+        public bool Complete(Interactable interactable)
         {
             if (interactable == null)
             {

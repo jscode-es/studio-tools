@@ -55,7 +55,7 @@ namespace Studio.Editor.Modules.InteractionSystem
                 : null;
         }
 
-        private static void EnsureFolder(string assetPath)
+        internal static void EnsureFolder(string assetPath)
         {
             var parts = assetPath.Split('/');
             var current = parts[0];
