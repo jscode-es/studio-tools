@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-18
+
 ### Added
 - **Non-destructive layers** (section 6 of the window). A `TerrainLayerStack` asset keeps the terrain's base heightmap (a `.base.bytes` file next to it, 16 bits per cell) and an ordered list of layers; applying the stack rebuilds the terrain from the base, so any layer can be edited, reordered, disabled or removed without losing work. Layer types: Noise (add, max or replace; optional round area), Hill, Plateau, Smooth, Road and River. Each layer has an opacity. One Undo step per apply, a progress bar with Cancel, and an optional live update (heightmaps up to 1025).
 - **Rivers** (`RiverCarver`): a channel along a path whose bed never climbs, so it always flows in the direction it was drawn, with banks that blend into the ground. **Roads** reuse `PathCarver`.

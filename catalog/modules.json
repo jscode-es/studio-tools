@@ -31,15 +31,15 @@
             "displayName": "Debug Console",
             "description": "In-game console with logs, performance stats and commands, for the Editor and development builds.",
             "category": "QADebug",
-            "version": "0.1.2",
-            "minCoreVersion": "0.4.0"
+            "version": "0.2.0",
+            "minCoreVersion": "0.8.0"
         },
         {
             "packageName": "com.studio.leveldesign",
             "displayName": "Level Design",
             "description": "Blockout Kit (greybox levels at real scale) and Prefab Painter (paint or place prefabs with shared palettes, or along a path or spline).",
             "category": "LevelDesign",
-            "version": "0.4.0",
+            "version": "0.5.0",
             "minCoreVersion": "0.7.0"
         },
         {
@@ -87,7 +87,7 @@
             "displayName": "Terrain Toolkit",
             "description": "Creates terrains with a standard size, shapes them with seeded noise or a heightmap, sculpts with rules (flatten, smooth, erosion, paths) and paints the layers automatically by height and slope.",
             "category": "WorldBuilding",
-            "version": "0.2.0",
+            "version": "0.3.0",
             "minCoreVersion": "0.7.0"
         },
         {
@@ -111,13 +111,21 @@
             "displayName": "Interaction System",
             "description": "One way to use doors, pickups, levers and conversations in every game, with keys, hold-to-use, highlight and a prompt on screen or over the object. Interaction points give each object a height and a side. Audio and Save integrations are optional.",
             "category": "Gameplay",
-            "version": "0.2.0",
+            "version": "0.3.0",
             "minCoreVersion": "0.4.0"
         },
         {
             "packageName": "com.studio.dialogue",
             "displayName": "Dialogue and Quests",
             "description": "Branching conversations and a quest log for every game, as assets with conditions and actions. Runner, on-screen view and tracker work without code, plus a validator. Inventory, Localization, Save System, Interaction System and Debug Console integrations are optional.",
+            "category": "Gameplay",
+            "version": "0.1.0",
+            "minCoreVersion": "0.7.0"
+        },
+        {
+            "packageName": "com.studio.gamefeel",
+            "displayName": "Game Feel",
+            "description": "Camera shake with the trauma model, applied only while the camera renders so it works with any camera script or Cinemachine, plus hit-stop and slow motion that never leave the game stuck. Presets as assets, a trigger for UnityEvents, one call from code and optional Debug Console commands (shake, hitstop).",
             "category": "Gameplay",
             "version": "0.1.0",
             "minCoreVersion": "0.7.0"

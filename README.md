@@ -22,6 +22,7 @@ Para instalar Studio en un proyecto, lee [`INSTALL.md`](INSTALL.md). Los cambios
 | [`com.studio.characters`](Packages/com.studio.characters/README.md) | Character Setup: importa un personaje con las reglas del estudio, agrupa sus clips por rol, genera el Animator Controller desde una plantilla de locomoción, crea el prefab de jugador o de NPC y lo valida. Solo de editor, con un componente opcional que enlaza las animaciones con el Character Controller. Se instala desde el Module Manager. |
 | [`com.studio.interaction`](Packages/com.studio.interaction/README.md) | Interaction System: el jugador usa el mundo igual en todos los juegos. Un componente `Interactable` convierte cualquier objeto en puerta, recogida, palanca, conversación o evento propio, con llaves, mantener pulsado, resaltado y un aviso en pantalla («E · Abrir»). Puntos de interacción que dan a cada objeto una altura y un lado de uso, aviso en pantalla o sobre el objeto, detección por mirada (primera persona) o por proximidad, y una ventana que lista los interactuables de la escena con sus avisos. Integraciones opcionales con el Audio Manager y el Save System. Su código de juego se incluye en las builds. Se instala desde el Module Manager. |
 | [`com.studio.dialogue`](Packages/com.studio.dialogue/README.md) | Dialogue and Quests: conversaciones con ramas y un diario de misiones para todos los juegos. Diálogos y misiones son assets, con condiciones y acciones que los conectan con objetos, misiones y marcas de historia. Un runner, una vista en pantalla y un seguimiento de misiones funcionan sin código, y un validador encuentra enlaces rotos e ids desconocidos. Integraciones opcionales con Inventory, Localization, Save System, Interaction System y Debug Console. Su código de juego se incluye en las builds. Se instala desde el Module Manager. |
+| [`com.studio.gamefeel`](Packages/com.studio.gamefeel/README.md) | Game Feel: las cosas pequeñas que hacen que un golpe se sienta como un golpe. Temblor de cámara con el modelo de trauma (se aplica solo mientras la cámara se dibuja, así que funciona con cualquier script de cámara o Cinemachine), hit-stop y cámara lenta que nunca dejan el juego atascado, presets como assets, un disparador para UnityEvents y una llamada desde código. Comandos opcionales de la Debug Console (`shake`, `hitstop`). Su código de juego se incluye en las builds. Se instala desde el Module Manager. |
 | [`com.studio.inventory`](Packages/com.studio.inventory/README.md) | Inventory: objetos como assets (icono, peso, apilado, rareza, categoría), mochila limitada por huecos o por peso, equipamiento y una pantalla lista para usar, con una ventana para crear objetos y revisar la base de datos. Integraciones opcionales con el Interaction System (recogidas), el Save System y la Debug Console (`give`, `take`). Su código de juego se incluye en las builds. Se instala desde el Module Manager. |
 | [`com.studio.localization`](Packages/com.studio.localization/README.md) | Localization: herramientas sobre el paquete oficial de Unity (`com.unity.localization`): porcentaje traducido por idioma, importar y exportar CSV para traductores, buscador de claves y claves sin usar, detección de textos sin localizar en las escenas, un componente que conecta los textos de UI Toolkit con sus claves y un selector de idioma que se recuerda. Integraciones opcionales con el Save System y la Debug Console. Su código de juego se incluye en las builds. Se instala desde el Module Manager. |
 | [`com.studio.animation`](Packages/com.studio.animation/README.md) | Animation: herramientas sobre el Animator nativo de Unity: validador de Animator Controllers (estados sin clip, parámetros sin usar, transiciones imposibles, loops), editor de eventos de animación con buscador, importador por lotes de FBX con presets (rig, loop, root motion) y un componente que conecta eventos de animación con sonidos y efectos sin código. Comprobación previa de la build y comandos de consola. Integraciones opcionales con el Audio Manager y la Debug Console. Se instala desde el Module Manager. |
@@ -40,14 +41,14 @@ Añade solo el núcleo a `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.studio.tools": "https://github.com/jscode-es/studio-tools.git?path=/Packages/com.studio.tools#com.studio.tools-v0.7.0"
+    "com.studio.tools": "https://github.com/jscode-es/studio-tools.git?path=/Packages/com.studio.tools#com.studio.tools-v0.8.0"
   }
 }
 ```
 
 El repositorio es privado: cada miembro del equipo necesita Git instalado y acceso a `jscode-es/studio-tools` con sus credenciales. Después, el resto de módulos se instalan desde **Studio > Settings > Module Manager**.
 
-Mientras no exista el tag `com.studio.tools-v0.7.0`, usa `#main` para seguir la rama principal.
+Mientras no exista el tag `com.studio.tools-v0.8.0`, usa `#main` para seguir la rama principal.
 
 ## Desarrollo local
 
