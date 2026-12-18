@@ -49,3 +49,21 @@
     -unity-font-style: bold;
     margin-top: 8px;
 }
+
+.terrain-layer {
+    margin-top: 6px;
+    padding: 2px 4px;
+    border-width: 1px;
+    border-color: var(--unity-colors-default-border);
+    border-radius: 3px;
+}
+
+.terrain-layer-off {
+    opacity: 0.55;
+}
+
+.terrain-layer-title {
+    flex-grow: 1;
+    -unity-font-style: bold;
+    white-space: normal;
+}
