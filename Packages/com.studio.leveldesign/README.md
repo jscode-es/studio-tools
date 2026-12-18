@@ -1,11 +1,12 @@
 # Studio Level Design
 
-Módulo de Studio para diseño de niveles. Incluye el **Blockout Kit**, el **Prefab Painter** y el **Dungeon Generator**.
+Módulo de Studio para diseño de niveles. Incluye el **Blockout Kit**, el **Prefab Painter**, el **Dungeon Generator** y los **Decals**.
 
 - Paquete UPM: `com.studio.leveldesign` (requiere el núcleo `com.studio.tools` 0.4.0 o superior y URP)
 - Menú: **Studio > Level Design > Blockout Kit**
 - Menú: **Studio > Level Design > Prefab Painter**
 - Menú: **Studio > Level Design > Dungeon Generator** (o **GameObject > Studio > Level Design > Dungeon Builder**)
+- Menú: **Studio > Level Design > Decals** (solo si el proyecto tiene URP 14 o superior)
 - Ajustes: **Project Settings > Studio > Blockout Kit**
 
 ![Ventana Blockout Kit](Documentation~/images/blockout-kit.png)
@@ -162,3 +163,36 @@ El Inspector avisa si falta el kit, si faltan suelo o pared, si con esos ajustes
 - No hay habitaciones prefabricadas ni "plantillas" de sala, ni llaves y puertas cerradas: solo el inicio, la salida, los enemigos y el atrezo.
 - Cada celda, pared y puerta es un objeto: para mazmorras muy grandes conviene combinar mallas o usar *static batching* después de generar.
 - Las piezas del kit de bloqueo guardan su malla fuera del prefab (se regenera al activarse), igual que el resto del Blockout Kit.
+
+## Decals
+
+Suciedad, grietas, sangre o carteles proyectados sobre cualquier superficie con el **Decal Projector de URP**. Studio no trae un sistema propio: usa el de Unity y quita el trabajo repetitivo. Abre **Studio > Level Design > Decals**. El módulo solo existe si el proyecto tiene `com.unity.render-pipelines.universal` 14.0.0 o superior.
+
+### Qué comprueba
+
+La parte de arriba de la ventana dice si los decals van a verse:
+
+- **Decal Renderer Feature**: sin ella en el *Universal Renderer* los proyectores no dibujan nada. **Enable decals** la añade a todos los renderers de URP que no la tengan (con Undo), igual que el botón *Add Renderer Feature* del renderer.
+- **Materiales**: un decal necesita un material hecho con un **Decal Shader Graph** (`Create > Shader Graph > URP > Decal Shader Graph`). Si seleccionas un material que no sirve, la ventana avisa.
+
+### Prefabs de decal para el Prefab Painter
+
+1. Selecciona uno o varios materiales de decal en la ventana Project.
+2. Ajusta el tamaño (ancho, alto y **profundidad**), la distancia de dibujado, dónde empieza a desvanecerse y el desvanecimiento por ángulo.
+3. Pulsa **Create prefabs from selected materials**: crea un prefab por material en `Assets/_Project/Decals`. Si arrastras una paleta del Prefab Painter a **Palette**, los añade y deja su **Align to Normal** en 1 y su inclinación máxima en 0.
+
+Cada prefab es una raíz vacía con el proyector debajo, girado para proyectar hacia el `-Y` de la raíz. Con Align to Normal en 1 el pincel orienta la raíz según la normal de la superficie, así que el decal queda **plano sobre cualquier superficie**, con giro aleatorio y el tamaño aleatorio de la paleta (el proyector hereda la escala de la raíz). Se pintan con el pincel, con un clic o a lo largo de un camino, como cualquier otro prefab.
+
+### Un decal suelto
+
+Elige un material y pulsa **Place in the Scene view**: se coloca sobre la superficie del centro de la vista (o sobre el plano del suelo si no hay nada), mirando hacia dentro de ella y con un giro al azar. Después se mueve y se escala como cualquier objeto.
+
+### La profundidad
+
+La caja de proyección empieza justo encima de la superficie (un 25 % de la profundidad) y entra el resto. Una profundidad pequeña da decals nítidos sobre suelo plano; una mayor cubre baches y escalones, pero también "mancha" lo que haya detrás o debajo.
+
+### Límites de esta versión
+
+- No crea materiales de decal: hace falta un Shader Graph de decal (o un material de decal que ya tengas).
+- Los proyectores no se agrupan ni se limpian solos: un nivel con miles de decals cuesta rendimiento. Usa la distancia de dibujado y no los pegues en superficies que nadie ve.
+- Con el Prefab Painter, los decals pintados sobre superficies muy curvas se ven como placas planas: la proyección no se deforma con la malla.

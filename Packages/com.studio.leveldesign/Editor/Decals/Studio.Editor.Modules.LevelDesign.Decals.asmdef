@@ -1,0 +1,29 @@
+{
+    "name": "Studio.Editor.Modules.LevelDesign.Decals",
+    "rootNamespace": "Studio.Editor.Modules.LevelDesign",
+    "references": [
+        "Studio.Editor.Core",
+        "Studio.Editor.UI",
+        "Studio.Editor.Modules.LevelDesign",
+        "Unity.RenderPipelines.Universal.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "STUDIO_URP_DECALS"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.render-pipelines.universal",
+            "expression": "14.0.0",
+            "define": "STUDIO_URP_DECALS"
+        }
+    ],
+    "noEngineReferences": false
+}
