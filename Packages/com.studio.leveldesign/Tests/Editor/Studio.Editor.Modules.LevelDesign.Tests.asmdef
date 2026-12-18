@@ -2,6 +2,7 @@
     "name": "Studio.Editor.Modules.LevelDesign.Tests",
     "rootNamespace": "Studio.Editor.Modules.LevelDesign.Tests",
     "references": [
+        "Studio.Editor.Core",
         "Studio.Editor.Modules.LevelDesign",
         "Studio.Runtime.LevelDesign",
         "UnityEngine.TestRunner",

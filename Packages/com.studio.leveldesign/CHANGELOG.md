@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- **Dungeon Generator** (`Studio > Level Design > Dungeon Generator`): rooms joined by corridors, built from a seed and a `DungeonKit` of prefabs. A minimum spanning tree guarantees every room is reachable, extra corridors add loops, doors open where a corridor crosses a room, and walls close every open edge. The start room, the exit (the farthest room) and the enemy spawn points and props are placed as markers.
+- `DungeonBuilder` component: builds in the editor (one Undo step, prefab links kept) and in a running game, with `Build On Start` and `Random Seed On Start`; `TryGetStartPosition`, `TryGetExitPosition` and a `Built` event; Scene view preview of rooms and corridors before generating.
+- Create blockout kit: a ready-made grey `DungeonKit` made of Blockout pieces.
+- `DungeonGenerator`, `DungeonLayout` and `DungeonSettings` are plain C# with tests; the Inspector warns about a missing or incomplete kit, rooms that do not fit and very heavy dungeons.
+- The tests assembly now references `Studio.Editor.Core`.
+
 ## [0.4.0] - 2026-12-17
 
 ### Added
