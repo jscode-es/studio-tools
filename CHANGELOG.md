@@ -2,6 +2,21 @@
 
 Cambios del monorepo. Cada paquete lleva además su propio `CHANGELOG.md` con el detalle.
 
+## 2026-12-18: comandos y CLI, Game Feel, poses, capas de terreno, mazmorras y decals
+
+Núcleo 0.8.0: **Commands** (`Studio > QA and Debug > Commands`), operaciones de Studio que se ejecutan sin abrir sus ventanas, con `StudioBatch.Run` para la línea de comandos de Unity y un puente con la CLI de Unity (`unity command studio ...`, solo si `com.unity.pipeline` 1.0.0 o superior está instalado). Módulo nuevo `com.studio.gamefeel` 0.1.0 (Game Feel: temblor de cámara, hit-stop y cámara lenta). Interaction 0.3.0: poses, IK y agarre. Terrain 0.3.0: capas no destructivas, caminos y ríos. Level Design 0.5.0: generador de mazmorras y decals con URP. Debug Console 0.2.0: comandos `console.list` y `console.run`. Todos los paquetes llevan sus `.meta`.
+
+| Paquete | Versión | Tag |
+| --- | --- | --- |
+| `com.studio.tools` | 0.8.0 | `com.studio.tools-v0.8.0` |
+| `com.studio.debug` | 0.2.0 | `com.studio.debug-v0.2.0` |
+| `com.studio.interaction` | 0.3.0 | `com.studio.interaction-v0.3.0` |
+| `com.studio.gamefeel` | 0.1.0 | `com.studio.gamefeel-v0.1.0` |
+| `com.studio.terrain` | 0.3.0 | `com.studio.terrain-v0.3.0` |
+| `com.studio.leveldesign` | 0.5.0 | `com.studio.leveldesign-v0.5.0` |
+
+- Debug Console exige el núcleo 0.8.0 o superior (`minCoreVersion`); Game Feel, Terrain y Level Design exigen 0.7.0 o superior; Interaction mantiene 0.4.0. No cambia ningún otro paquete.
+
 ## 2026-12-17: núcleo 0.7.0 y mejoras de módulos
 
 Núcleo 0.7.0: avisos en el Inspector (`StudioInspector`), densidad de interfaz, estados de carga/vacío/error, barra de herramientas, filtro de secciones, recientes y presets por herramienta, y `Studio > Help > Shortcuts`. Módulo nuevo `com.studio.dialogue` 0.1.0 (Dialogue and Quests). Mejoras: Build Size (build), Workspace (project), Project Explorer y plantillas de importación (assets), puntos de interacción (interaction), menú de opciones (uikit), sensores y utilidad (behaviourtree), caminos, splines y límites de pendiente en el Prefab Painter (leveldesign), erosión por agua y vegetación (terrain), avisos en el Inspector (rendering, scenes, sound, streaming), correcciones CS0618 (dialogue, rendering) y nota sobre el cifrado (save). Todos los paquetes llevan sus `.meta`.

@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-18
+
 ### Added
 - `InteractionAnimator`: poses chosen by the height of the interaction point (Parameters or States mode), interaction applied on the grab (`OnInteractionGrab` / `OnInteractionEnd` animation events, with timeouts so it never gets stuck), hand IK with reach fade and optional head look for humanoids, events and gizmos.
 - `IInteractionGate` and `Interactor.Gate`, `Interactor.Complete`: lets something delay when an interaction takes effect. Without a gate nothing changes.

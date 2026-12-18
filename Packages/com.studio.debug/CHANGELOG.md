@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-18
+
 ### Added
 - Studio commands `console.list` and `console.run`: list and run Debug Console commands in the game that is running, from the Commands window, the Unity command line or an AI agent. Needs core 0.8.0 (`minCoreVersion` in the catalog).
 

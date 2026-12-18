@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-18
+
 ### Added
 - **Dungeon Generator** (`Studio > Level Design > Dungeon Generator`): rooms joined by corridors, built from a seed and a `DungeonKit` of prefabs. A minimum spanning tree guarantees every room is reachable, extra corridors add loops, doors open where a corridor crosses a room, and walls close every open edge. The start room, the exit (the farthest room) and the enemy spawn points and props are placed as markers.
 - `DungeonBuilder` component: builds in the editor (one Undo step, prefab links kept) and in a running game, with `Build On Start` and `Random Seed On Start`; `TryGetStartPosition`, `TryGetExitPosition` and a `Built` event; Scene view preview of rooms and corridors before generating.
