@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- **Commands** (`Studio > QA and Debug > Commands`): Studio operations that run without opening their windows. `IStudioCommand` (id, description, effect `ReadOnly`/`Additive`/`Destructive`, arguments) is discovered like a module; `StudioCommands.Run` checks the call (unknown or missing arguments, `confirm` for destructive commands, exceptions) before and after the command runs, and answers with a `StudioCommandResult` (status, message, JSON data). Plain C# with tests: `StudioCommandArgs`, `StudioCommandRequest`, `StudioJson`, `StudioRecord`.
+- Built-in commands: `commands.list`, `modules.list`, `health.run`, `health.fix` and `search`. Commands also appear in the global search.
+- **`StudioBatch.Run`**: runs a command from the Unity command line (`-executeMethod Studio.Editor.Core.StudioBatch.Run -studio-command <id> -studio-args "..." -studio-output <file>`), writes the JSON answer and exits with 0 (success), 1 (failed), 2 (wrong usage) or 3 (not found).
+- **Unity CLI bridge** (`Editor/Pipeline`, compiled only when `com.unity.pipeline` 1.0.0 or newer is installed): `unity command studio list|describe|run`, which `unity mcp` shows to AI agents as `studio_list`, `studio_describe` and `studio_run`.
+- Documentation page `commands-and-cli.md`.
+
 ## [0.7.0] - 2026-12-17
 
 ### Added

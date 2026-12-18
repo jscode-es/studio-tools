@@ -73,6 +73,10 @@ La consola funciona sin configurar nada. Para cambiar algo, pulsa **Create setti
 | **Height Percent** | Parte de la pantalla que ocupa (0.2 a 1). |
 | **Ui Scale** | Tamaño de la interfaz. 0 lo calcula según los DPI. |
 
+### Desde fuera del juego
+
+Con el núcleo 0.8.0 o superior, **Studio > QA and Debug > Commands** (y la línea de comandos o un agente de IA a través del Unity CLI) ofrece `console.list` y `console.run`: listan y ejecutan comandos de esta consola en el juego que está en Play Mode, por ejemplo `console.run --args "line=\"quest-start find-the-key\""`. La línea también se escribe en la consola del juego para que se vea qué se hizo. Fuera de Play Mode, o con la consola desactivada, responden con un error claro. Ver [Comandos, CLI y MCP](../com.studio.tools/Documentation~/commands-and-cli.md).
+
 ### Por qué no está en producción
 
 Todo el código de la consola está dentro de `#if UNITY_EDITOR || DEBUG`. En una build de producción el ensamblado `Studio.Runtime.Diagnostics` queda vacío, así que no hay nada que quitar a mano ni nada que ejecutar. Lo único con contenido que llega es el atributo y la clase de ajustes (unos pocos bytes), para que el código del juego compile igual en todas las builds. Detalles en la [arquitectura](../com.studio.tools/Documentation~/architecture.md) (ADR-006).

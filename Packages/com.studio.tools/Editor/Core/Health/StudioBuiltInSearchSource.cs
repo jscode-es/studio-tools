@@ -13,6 +13,9 @@ namespace Studio.Editor.Core
         /// <summary>The menu item of the Health window, invoked by path so the core does not reference that module.</summary>
         public const string HealthMenuPath = StudioMenuPaths.QADebug + "Health";
 
+        /// <summary>The menu item of the Commands window, invoked by path for the same reason.</summary>
+        public const string CommandsMenuPath = StudioMenuPaths.QADebug + "Commands";
+
         public IEnumerable<StudioSearchEntry> GetEntries()
         {
             var modules = StudioModuleRegistry.Default.Modules;
@@ -35,6 +38,11 @@ namespace Studio.Editor.Core
             foreach (var check in StudioPreflightChecks.Discover())
             {
                 yield return new StudioSearchEntry(StudioSearchKind.Check, check.Id, "Check: " + check.Title, "Pre-build check, shown in the Health panel", "health validate preflight build");
+            }
+
+            foreach (var command in StudioCommands.Discover())
+            {
+                yield return new StudioSearchEntry(StudioSearchKind.Command, command.Id, "Command: " + command.Id, command.Description, "run automation cli mcp script");
             }
         }
 
@@ -59,9 +67,37 @@ namespace Studio.Editor.Core
                     return true;
                 case StudioSearchKind.Check:
                     return EditorApplication.ExecuteMenuItem(HealthMenuPath);
+                case StudioSearchKind.Command:
+                    return RunOrOpen(entry.Id);
                 default:
                     return false;
             }
+        }
+
+        /// <summary>A command that only reads and needs no arguments runs at once and logs its answer; any other opens the Commands window.</summary>
+        private static bool RunOrOpen(string id)
+        {
+            var commands = StudioCommands.Discover();
+            var command = StudioCommands.Find(commands, id);
+            if (command == null)
+            {
+                return false;
+            }
+
+            var needsArguments = false;
+            for (var i = 0; command.Arguments != null && i < command.Arguments.Count; i++)
+            {
+                needsArguments |= command.Arguments[i].Required;
+            }
+
+            if (command.Effect != StudioCommandEffect.ReadOnly || needsArguments)
+            {
+                return EditorApplication.ExecuteMenuItem(CommandsMenuPath);
+            }
+
+            var result = StudioCommands.Run(commands, id, string.Empty);
+            StudioLog.Info(id + ": " + result.Message);
+            return true;
         }
     }
 
