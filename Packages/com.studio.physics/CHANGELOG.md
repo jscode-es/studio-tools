@@ -3,6 +3,11 @@
 All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-18
+
+### Removed
+- The Debug Console command `timescale`: the console already has one (same behaviour: 0 to 100), so both registered the same name and the console warned about the duplicate. `physics` and `colliders` stay.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added

@@ -63,8 +63,9 @@ Con el **Build Manager** instalado, la comprobación `studio.physics` ejecuta el
 Con `com.studio.debug` instalado:
 
 - `physics`: gravedad, iteraciones del solver, número de cuerpos y de colliders de la escena.
-- `timescale [valor]`: muestra o cambia la escala de tiempo (0 pausa, 1 normal, máximo 100).
 - `colliders [on|off]`: activa o desactiva el depurador de colliders.
+
+La escala de tiempo la cambia el comando `timescale [valor]` de la propia Debug Console.
 
 ## Qué no hace
 
