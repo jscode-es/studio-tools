@@ -32,7 +32,7 @@
             "description": "In-game console with logs, performance stats and commands, for the Editor and development builds.",
             "category": "QADebug",
             "version": "0.1.2",
-            "minCoreVersion": "0.4.0"
+            "minCoreVersion": "0.8.0"
         },
         {
             "packageName": "com.studio.leveldesign",

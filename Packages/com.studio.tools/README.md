@@ -71,11 +71,16 @@ Todas las ventanas comparten densidad (**Project Settings > Studio > Interface**
 
 **Studio > QA and Debug > Health** ejecuta las comprobaciones previas a la build de todos los módulos en un solo sitio, con un botón para abrir la herramienta que posee cada una y, cuando la comprobación sabe repararlo, un botón de arreglar. Las herramientas de Studio (módulos, ajustes, documentación y comprobaciones) aparecen también en la búsqueda de Unity; escribe `studio:` para ver solo esas. Ver [Health y búsqueda global](Documentation~/health-and-search.md).
 
+## Comandos, CLI y MCP
+
+**Studio > QA and Debug > Commands** ejecuta operaciones de Studio sin abrir sus ventanas (`health.run`, `modules.list`, `search`...). Los mismos comandos se lanzan desde la línea de comandos de Unity (`-executeMethod Studio.Editor.Core.StudioBatch.Run`, con código de salida para CI) y, con el paquete Unity Pipeline instalado, desde el Unity CLI y sus herramientas MCP. Cualquier paquete añade los suyos implementando `IStudioCommand`. Ver [Comandos, CLI y MCP](Documentation~/commands-and-cli.md).
+
 ## Documentación
 
 - [Arquitectura y decisiones](Documentation~/architecture.md)
 - [Cómo crear un módulo](Documentation~/creating-modules.md)
 - [Health y búsqueda global](Documentation~/health-and-search.md)
+- [Comandos, CLI y MCP](Documentation~/commands-and-cli.md)
 - [Publicar módulos](Documentation~/publishing-modules.md)
 - [Documentar un módulo](Documentation~/writing-documentation.md)
 - [Ventanas adaptables](Documentation~/responsive-windows.md)

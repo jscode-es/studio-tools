@@ -23,6 +23,12 @@
       "menu": "Studio/Help/Shortcuts",
       "width": 860,
       "height": 560
+    },
+    {
+      "image": "Documentation~/images/commands.png",
+      "menu": "Studio/QA and Debug/Commands",
+      "width": 860,
+      "height": 620
     }
   ]
 }
