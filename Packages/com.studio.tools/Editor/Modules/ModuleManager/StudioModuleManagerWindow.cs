@@ -23,6 +23,7 @@ namespace Studio.Editor.Modules.ModuleManager
         private string _query = string.Empty;
 
         private StudioCatalog _catalog;
+        private HashSet<string> _publishedTags;
         private string _loadError;
         private string _operationError;
         private bool _loading;
@@ -95,7 +96,12 @@ namespace Studio.Editor.Modules.ModuleManager
                 return;
             }
 
-            _catalog = result.Catalog ?? _catalog;
+            if (result.Catalog != null)
+            {
+                _catalog = result.Catalog;
+                _publishedTags = result.PublishedTags;
+            }
+
             _loadError = result.Error;
             Rebuild();
         }
@@ -195,10 +201,15 @@ namespace Studio.Editor.Modules.ModuleManager
                 text.Add(description);
             }
 
+            // The catalog lives on the main branch and a release is merged before its tags are pushed, so the newest
+            // version of the catalog can still lack its tag. The Package Manager cannot install a version without it.
+            var installable = GetInstallableVersion(entry, out var tagPending);
+
             var isInstalled = !string.IsNullOrEmpty(installedVersion);
-            var status = new Label(isInstalled
-                ? $"Installed {installedVersion} · Latest {entry.Version}"
-                : $"Latest {entry.Version}");
+            var latestText = tagPending
+                ? (installable.HasValue ? $"Latest published {installable.Value} (version {entry.Version} is not published yet)" : $"Version {entry.Version} is not published yet")
+                : $"Latest {entry.Version}";
+            var status = new Label(isInstalled ? $"Installed {installedVersion} · {latestText}" : latestText);
             status.AddToClassList("studio-card__description");
             text.Add(status);
 
@@ -218,13 +229,15 @@ namespace Studio.Editor.Modules.ModuleManager
             var busy = _pending != null;
 
             var hasUpdate = isInstalled
+                            && installable.HasValue
                             && StudioVersion.TryParse(installedVersion, out var current)
-                            && current < entry.Version;
+                            && current < installable.Value;
 
-            if (!isInstalled || hasUpdate)
+            if (installable.HasValue && (!isInstalled || hasUpdate))
             {
                 var label = isInstalled ? "Update" : "Install";
-                var primary = new Button(() => Install(entry)) { text = label };
+                var target = installable.Value;
+                var primary = new Button(() => Install(entry, target)) { text = label };
                 primary.SetEnabled(!busy && !incompatible);
                 actions.Add(primary);
             }
@@ -240,9 +253,32 @@ namespace Studio.Editor.Modules.ModuleManager
             return card;
         }
 
-        private void Install(StudioCatalogEntry entry)
+        /// <summary>
+        /// The version that can be installed now: the catalog version when its tag exists (or the tags are unknown),
+        /// otherwise the newest older version that has one. Null when no version of the module has been published.
+        /// </summary>
+        private StudioVersion? GetInstallableVersion(StudioCatalogEntry entry, out bool tagPending)
         {
-            StartOperation(Client.Add(_catalog.GetInstallUrl(entry)));
+            tagPending = false;
+            if (_publishedTags == null)
+            {
+                return entry.Version;
+            }
+
+            if (_publishedTags.Contains(StudioCatalog.GetTagName(entry.PackageName, entry.Version)))
+            {
+                return entry.Version;
+            }
+
+            tagPending = true;
+            return StudioCatalog.TryGetPublishedVersion(entry.PackageName, entry.Version, _publishedTags, out var published)
+                ? published
+                : (StudioVersion?)null;
+        }
+
+        private void Install(StudioCatalogEntry entry, StudioVersion version)
+        {
+            StartOperation(Client.Add(_catalog.GetInstallUrl(entry, version)));
         }
 
         private void Remove(StudioCatalogEntry entry)
@@ -287,6 +323,8 @@ namespace Studio.Editor.Modules.ModuleManager
             {
                 _operationError = _pending.Error != null ? _pending.Error.message : "The Package Manager operation failed.";
                 StudioLog.Warning(_operationError);
+                _operationError += "\n\nIf GitHub was unavailable (the git error is in Logs/upm.log, for example HTTP 503), " +
+                                   "wait a moment and press Refresh, then try again.";
             }
 
             _pending = null;

@@ -123,7 +123,100 @@ namespace Studio.Editor.Core
                 throw new ArgumentNullException(nameof(entry));
             }
 
-            return $"{Repository}?path=/{entry.Path}#{GetTagName(entry.PackageName, entry.Version)}";
+            return GetInstallUrl(entry, entry.Version);
+        }
+
+        /// <summary>Git URL for a specific version of the entry (it must have a published tag).</summary>
+        public string GetInstallUrl(StudioCatalogEntry entry, StudioVersion version)
+        {
+            if (entry == null)
+            {
+                throw new ArgumentNullException(nameof(entry));
+            }
+
+            return $"{Repository}?path=/{entry.Path}#{GetTagName(entry.PackageName, version)}";
+        }
+
+        /// <summary>
+        /// Reads the output of <c>git ls-remote --tags</c> (<c>&lt;sha&gt;\trefs/tags/&lt;name&gt;</c>, annotated tags
+        /// also appear once with a <c>^{}</c> suffix) and returns the tag names.
+        /// </summary>
+        public static HashSet<string> ParseTagList(string lsRemoteOutput)
+        {
+            var tags = new HashSet<string>(StringComparer.Ordinal);
+            if (string.IsNullOrEmpty(lsRemoteOutput))
+            {
+                return tags;
+            }
+
+            const string prefix = "refs/tags/";
+            var lines = lsRemoteOutput.Split('\n');
+            for (var i = 0; i < lines.Length; i++)
+            {
+                var tab = lines[i].IndexOf('\t');
+                if (tab < 0)
+                {
+                    continue;
+                }
+
+                var reference = lines[i].Substring(tab + 1).Trim();
+                if (!reference.StartsWith(prefix, StringComparison.Ordinal))
+                {
+                    continue;
+                }
+
+                var name = reference.Substring(prefix.Length);
+                if (name.EndsWith("^{}", StringComparison.Ordinal))
+                {
+                    name = name.Substring(0, name.Length - 3);
+                }
+
+                if (name.Length > 0)
+                {
+                    tags.Add(name);
+                }
+            }
+
+            return tags;
+        }
+
+        /// <summary>
+        /// Finds the newest version of a package, not newer than <paramref name="latest"/>, whose tag
+        /// <c>{packageName}-v{version}</c> exists in <paramref name="publishedTags"/>. Installing a version without its
+        /// tag always fails in the Package Manager, so the Module Manager only offers versions found here.
+        /// </summary>
+        public static bool TryGetPublishedVersion(
+            string packageName,
+            StudioVersion latest,
+            IEnumerable<string> publishedTags,
+            out StudioVersion version)
+        {
+            version = default;
+            if (string.IsNullOrEmpty(packageName) || publishedTags == null)
+            {
+                return false;
+            }
+
+            var prefix = packageName + "-v";
+            var found = false;
+            foreach (var tag in publishedTags)
+            {
+                if (tag == null
+                    || !tag.StartsWith(prefix, StringComparison.Ordinal)
+                    || !StudioVersion.TryParse(tag.Substring(prefix.Length), out var candidate)
+                    || candidate > latest)
+                {
+                    continue;
+                }
+
+                if (!found || candidate > version)
+                {
+                    version = candidate;
+                    found = true;
+                }
+            }
+
+            return found;
         }
 
         private static bool TryCreateEntry(

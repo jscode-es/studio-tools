@@ -47,6 +47,6 @@ Añade una entrada en `catalog/modules.json`:
 1. Actualiza `version` en el `package.json` del paquete y su `CHANGELOG.md`.
 2. Haz merge en `main`.
 3. Crea el tag `<paquete>-v<versión>` sobre ese commit y súbelo, por ejemplo `com.studio.assets-v1.0.0`.
-4. Actualiza `version` de la entrada en `catalog/modules.json` (en el mismo merge o después del tag). Hasta que el tag exista, instalar esa versión fallará.
+4. Actualiza `version` de la entrada en `catalog/modules.json` (en el mismo merge o después del tag). Hasta que el tag exista, instalar esa versión fallará: desde el núcleo 0.8.1 el Module Manager consulta los tags del remoto y solo ofrece la versión más reciente que ya tiene tag. Comprueba el resultado con `bash scripts/check-catalog-tags.sh` (falla si el catálogo anuncia una versión sin tag).
 
 El Module Manager compone la instalación como `<repositorio>?path=/Packages/<paquete>#<paquete>-v<versión>`.

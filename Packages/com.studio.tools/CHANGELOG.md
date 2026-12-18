@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-18
+
+### Fixed
+- Module Manager: it no longer offers a version that cannot be installed. The catalog is read from the main branch, and a release is merged before its tags are pushed, so a module could be listed at a version whose tag did not exist yet (Package Manager error "Could not clone ... Make sure [tag] is a valid branch name, tag or full commit hash"). The window now asks the remote for its tags (`git ls-remote --tags`, one call) and installs the newest version that has a tag; when the catalog version has none, the card says "Latest published X (version Y is not published yet)", or hides Install when no version is published. If the tags cannot be read (offline, local catalog file) it behaves as before.
+- Module Manager: a failed install now explains that a temporary GitHub error (for example HTTP 503, visible in `Logs/upm.log`) is solved by waiting and pressing Refresh.
+
+### Added
+- `StudioCatalog.ParseTagList`, `StudioCatalog.TryGetPublishedVersion` and `GetInstallUrl(entry, version)`, with tests.
+
 ## [0.8.0] - 2026-12-18
 
 ### Added

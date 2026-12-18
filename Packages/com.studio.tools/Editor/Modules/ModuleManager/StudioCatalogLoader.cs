@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Threading.Tasks;
@@ -10,19 +11,27 @@ namespace Studio.Editor.Modules.ModuleManager
 {
     public readonly struct StudioCatalogLoadResult
     {
-        private StudioCatalogLoadResult(StudioCatalog catalog, string error)
+        private StudioCatalogLoadResult(StudioCatalog catalog, string error, HashSet<string> publishedTags)
         {
             Catalog = catalog;
             Error = error;
+            PublishedTags = publishedTags;
         }
 
         public StudioCatalog Catalog { get; }
 
         public string Error { get; }
 
-        public static StudioCatalogLoadResult Success(StudioCatalog catalog) => new StudioCatalogLoadResult(catalog, null);
+        /// <summary>
+        /// Names of the tags that exist in the remote repository, or null when they could not be read (offline, local
+        /// catalog file). The Module Manager only offers versions whose tag is in this set.
+        /// </summary>
+        public HashSet<string> PublishedTags { get; }
 
-        public static StudioCatalogLoadResult Failure(string error) => new StudioCatalogLoadResult(null, error);
+        public static StudioCatalogLoadResult Success(StudioCatalog catalog, HashSet<string> publishedTags = null)
+            => new StudioCatalogLoadResult(catalog, null, publishedTags);
+
+        public static StudioCatalogLoadResult Failure(string error) => new StudioCatalogLoadResult(null, error, null);
     }
 
     /// <summary>
@@ -53,9 +62,10 @@ namespace Studio.Editor.Modules.ModuleManager
 
             string json;
             string error;
+            HashSet<string> publishedTags;
             try
             {
-                (json, error) = await Task.Run(() => ReadCatalogText(localPath, cacheFolder));
+                (json, error, publishedTags) = await Task.Run(() => ReadCatalogText(localPath, cacheFolder));
             }
             catch (Exception exception)
             {
@@ -69,35 +79,48 @@ namespace Studio.Editor.Modules.ModuleManager
 
             // JsonUtility is used back on the main thread.
             return StudioCatalog.TryParse(json, out var catalog, out var parseError)
-                ? StudioCatalogLoadResult.Success(catalog)
+                ? StudioCatalogLoadResult.Success(catalog, publishedTags)
                 : StudioCatalogLoadResult.Failure(parseError);
         }
 
-        private static (string json, string error) ReadCatalogText(string localPath, string cacheFolder)
+        private static (string json, string error, HashSet<string> publishedTags) ReadCatalogText(
+            string localPath,
+            string cacheFolder)
         {
             if (localPath.Length > 0)
             {
                 if (!File.Exists(localPath))
                 {
-                    return (null, $"Catalog file not found: {localPath}");
+                    return (null, $"Catalog file not found: {localPath}", null);
                 }
 
-                return (File.ReadAllText(localPath), null);
+                return (File.ReadAllText(localPath), null, null);
             }
 
             var syncError = SyncCache(cacheFolder);
             if (syncError != null)
             {
-                return (null, syncError);
+                return (null, syncError, null);
             }
 
             var file = Path.Combine(cacheFolder, "catalog", "modules.json");
             if (!File.Exists(file))
             {
-                return (null, "The repository does not contain catalog/modules.json.");
+                return (null, "The repository does not contain catalog/modules.json.", null);
             }
 
-            return (File.ReadAllText(file), null);
+            return (File.ReadAllText(file), null, ReadPublishedTags(cacheFolder));
+        }
+
+        /// <summary>
+        /// Asks the remote for its tags (one cheap call). The catalog lives on the default branch and a release is merged
+        /// before its tags are pushed, so the catalog can announce a version that cannot be installed yet.
+        /// Returns null when the call fails: the Module Manager then offers the catalog versions as before.
+        /// </summary>
+        private static HashSet<string> ReadPublishedTags(string cacheFolder)
+        {
+            var error = RunGit(cacheFolder, out var output, "ls-remote", "--tags", "origin");
+            return error == null ? StudioCatalog.ParseTagList(output) : null;
         }
 
         private static string SyncCache(string cacheFolder)
@@ -110,16 +133,17 @@ namespace Studio.Editor.Modules.ModuleManager
                 }
 
                 Directory.CreateDirectory(Path.GetDirectoryName(cacheFolder));
-                return RunGit(null, "clone", "--depth", "1", DefaultRepository, cacheFolder);
+                return RunGit(null, out _, "clone", "--depth", "1", DefaultRepository, cacheFolder);
             }
 
-            return RunGit(cacheFolder, "fetch", "--depth", "1", "origin", "HEAD")
-                   ?? RunGit(cacheFolder, "reset", "--hard", "FETCH_HEAD");
+            return RunGit(cacheFolder, out _, "fetch", "--depth", "1", "origin", "HEAD")
+                   ?? RunGit(cacheFolder, out _, "reset", "--hard", "FETCH_HEAD");
         }
 
-        /// <summary>Runs git and returns an error message, or null when it succeeded.</summary>
-        private static string RunGit(string workingDirectory, params string[] arguments)
+        /// <summary>Runs git and returns an error message, or null when it succeeded. <paramref name="output"/> is what git printed.</summary>
+        private static string RunGit(string workingDirectory, out string output, params string[] arguments)
         {
+            output = string.Empty;
             var info = new ProcessStartInfo("git")
             {
                 UseShellExecute = false,
@@ -151,7 +175,7 @@ namespace Studio.Editor.Modules.ModuleManager
                     }
 
                     var standardError = process.StandardError.ReadToEndAsync();
-                    process.StandardOutput.ReadToEndAsync();
+                    var standardOutput = process.StandardOutput.ReadToEndAsync();
 
                     if (!process.WaitForExit(GitTimeoutMilliseconds))
                     {
@@ -168,6 +192,7 @@ namespace Studio.Editor.Modules.ModuleManager
                     }
 
                     process.WaitForExit();
+                    output = standardOutput.Result;
                     return process.ExitCode == 0
                         ? null
                         : $"git {arguments[0]} failed: {standardError.Result.Trim()}";

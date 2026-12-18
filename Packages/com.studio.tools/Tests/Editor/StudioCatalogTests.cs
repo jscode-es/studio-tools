@@ -119,5 +119,76 @@ namespace Studio.Editor.Tests
 
             Assert.AreEqual("com.studio.tools-v0.3.1", StudioCatalog.GetTagName("com.studio.tools", version));
         }
+
+        [Test]
+        public void GetInstallUrl_WithVersion_PinsThatVersionTag()
+        {
+            StudioCatalog.TryParse(Json(Module()), out var catalog, out _);
+            StudioVersion.TryParse("1.1.0", out var older);
+
+            var url = catalog.GetInstallUrl(catalog.Find("com.studio.assets"), older);
+
+            Assert.AreEqual(Repository + "?path=/Packages/com.studio.assets#com.studio.assets-v1.1.0", url);
+        }
+
+        [Test]
+        public void ParseTagList_ReadsLightweightAndAnnotatedTags()
+        {
+            var output = "b6bfcf1d\trefs/tags/com.studio.assets-v0.3.0\n" +
+                         "6c062a59\trefs/tags/com.studio.assets-v0.3.0^{}\r\n" +
+                         "ccb2562d\trefs/tags/com.studio.project-v0.2.0\n" +
+                         "aaaaaaaa\trefs/heads/main\n" +
+                         "not a line\n";
+
+            var tags = StudioCatalog.ParseTagList(output);
+
+            Assert.AreEqual(2, tags.Count);
+            Assert.IsTrue(tags.Contains("com.studio.assets-v0.3.0"));
+            Assert.IsTrue(tags.Contains("com.studio.project-v0.2.0"));
+        }
+
+        [TestCase("")]
+        [TestCase(null)]
+        public void ParseTagList_EmptyOutput_ReturnsNoTags(string output)
+        {
+            Assert.AreEqual(0, StudioCatalog.ParseTagList(output).Count);
+        }
+
+        [Test]
+        public void TryGetPublishedVersion_NewestTagNotAboveCatalogVersion()
+        {
+            StudioVersion.TryParse("0.1.4", out var latest);
+            var tags = new[]
+            {
+                "com.studio.scenes-v0.1.2",
+                "com.studio.scenes-v0.1.3",
+                "com.studio.scenes-v0.2.0",
+                "com.studio.assets-v0.1.9",
+                "com.studio.scenes-vnot-a-version",
+            };
+
+            Assert.IsTrue(StudioCatalog.TryGetPublishedVersion("com.studio.scenes", latest, tags, out var version));
+            Assert.AreEqual("0.1.3", version.ToString());
+        }
+
+        [Test]
+        public void TryGetPublishedVersion_CatalogVersionTagged_ReturnsIt()
+        {
+            StudioVersion.TryParse("0.1.4", out var latest);
+
+            Assert.IsTrue(StudioCatalog.TryGetPublishedVersion(
+                "com.studio.scenes", latest, new[] { "com.studio.scenes-v0.1.4" }, out var version));
+            Assert.AreEqual("0.1.4", version.ToString());
+        }
+
+        [Test]
+        public void TryGetPublishedVersion_NoTagForPackage_ReturnsFalse()
+        {
+            StudioVersion.TryParse("0.1.4", out var latest);
+
+            Assert.IsFalse(StudioCatalog.TryGetPublishedVersion(
+                "com.studio.scenes", latest, new[] { "com.studio.assets-v0.1.4" }, out _));
+            Assert.IsFalse(StudioCatalog.TryGetPublishedVersion("com.studio.scenes", latest, null, out _));
+        }
     }
 }
