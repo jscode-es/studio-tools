@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- **Non-destructive layers** (section 6 of the window). A `TerrainLayerStack` asset keeps the terrain's base heightmap (a `.base.bytes` file next to it, 16 bits per cell) and an ordered list of layers; applying the stack rebuilds the terrain from the base, so any layer can be edited, reordered, disabled or removed without losing work. Layer types: Noise (add, max or replace; optional round area), Hill, Plateau, Smooth, Road and River. Each layer has an opacity. One Undo step per apply, a progress bar with Cancel, and an optional live update (heightmaps up to 1025).
+- **Rivers** (`RiverCarver`): a channel along a path whose bed never climbs, so it always flows in the direction it was drawn, with banks that blend into the ground. **Roads** reuse `PathCarver`.
+- Roads and rivers take their path from the children of the selected object or, with the optional Splines package (`com.unity.splines` 2.0+), from its first spline (`TerrainPathSource`, `ITerrainPathReader`). Points are stored in terrain metres and can be dragged in the Scene view, as can the centre of areas.
+- The stack remembers what it wrote: if the terrain was changed by hand since, Apply layers asks before discarding those changes (discard, cancel, or keep them as the new base). Restore base and Use terrain as base.
+- `TerrainLayerEvaluator`, `TerrainHeightStorage` and `PathDistanceField` are plain C# with tests.
+
 ## [0.2.0] - 2026-12-17
 
 ### Added

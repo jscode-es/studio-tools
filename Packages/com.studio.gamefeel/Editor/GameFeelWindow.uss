@@ -1,0 +1,21 @@
+.sgf-row {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+}
+
+.sgf-row > * {
+    margin-right: 6px;
+    margin-bottom: 2px;
+}
+
+.sgf-grow {
+    flex-grow: 1;
+}
+
+.sgf-note {
+    white-space: normal;
+    margin-bottom: 6px;
+    opacity: 0.85;
+}

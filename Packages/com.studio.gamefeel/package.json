@@ -1,0 +1,21 @@
+{
+  "name": "com.studio.gamefeel",
+  "version": "0.1.0",
+  "displayName": "Studio Game Feel",
+  "description": "Studio module for Gameplay: the small things that make a hit feel like a hit. Camera shake with the trauma model, hit-stop and slow motion that never leave the game stuck, presets as assets, and one call from code, a UnityEvent or the Debug Console. The shake is applied only when the camera renders, so it works with any camera script or Cinemachine.",
+  "unity": "6000.0",
+  "documentationUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.gamefeel/README.md",
+  "changelogUrl": "https://github.com/jscode-es/studio-tools/blob/main/Packages/com.studio.gamefeel/CHANGELOG.md",
+  "keywords": [
+    "studio",
+    "game feel",
+    "camera shake",
+    "hit stop",
+    "juice",
+    "gameplay"
+  ],
+  "author": {
+    "name": "JSCode",
+    "url": "https://github.com/jscode-es"
+  }
+}

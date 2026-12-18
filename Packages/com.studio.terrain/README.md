@@ -10,7 +10,7 @@ Módulo de Studio para World Building. Crea la base de los escenarios exteriores
 
 ## Qué hace
 
-Una ventana con cinco secciones, de arriba abajo:
+Una ventana con seis secciones, de arriba abajo:
 
 1. **Create**: crea un terreno con un tamaño y una resolución estándar (Small 500 m, Medium 1000 m, Large 2000 m, o Custom). Guarda su `TerrainData` en `Assets/_Project/Terrain` y coloca el terreno **centrado en el origen**.
 2. **Shape**: da forma al terreno.
@@ -26,7 +26,36 @@ Una ventana con cinco secciones, de arriba abajo:
 4. **Paint automatically**: reparte las capas del terreno según la **altura y la pendiente**. Las reglas se guardan en un asset (`TerrainPaintRules`) que el equipo comparte.
 5. **Vegetation**: coloca árboles y arbustos sobre el sistema de árboles del propio terreno, con reglas de altura y pendiente. Las reglas se guardan en un asset (`TerrainVegetationRules`) que el equipo comparte.
 
+6. **Layers (non-destructive)**: guarda la forma del terreno como una **base** más una pila de capas que puedes editar cuando quieras (ver abajo).
+
 Toda operación que cambia el terreno es **un paso de Undo** (Ctrl+Z). Las que reemplazan el terreno entero (generar, importar, pintar) piden confirmación. La generación, la erosión y el pintado muestran una barra de progreso con **Cancelar**: si cancelas, el terreno no cambia.
+
+## Capas no destructivas
+
+Las secciones 2 y 3 cambian el terreno de forma definitiva (solo se deshacen con Undo). La sección 6 trabaja al revés: el terreno se **reconstruye** siempre a partir de una base guardada y de la lista de capas, así que puedes mover una colina, cambiar el ancho de un río o desactivar el ruido sin perder nada.
+
+**Cómo se usa**
+
+1. Con el terreno como lo quieras de base, pulsa **New stack from this terrain**. Crea un asset `TerrainLayerStack` en `Assets/_Project/Terrain` y, a su lado, un archivo `.base.bytes` con las alturas actuales (16 bits por celda, la misma precisión que usa Unity). Lleva los dos a git.
+2. Elige el tipo en **Add layer** y pulsa **Add**. Cada capa tiene un interruptor, **Opacity**, y sube o baja con **Up** / **Down**: el orden importa, cada capa se aplica sobre el resultado de las anteriores.
+3. Pulsa **Apply layers**: el terreno se vuelve a calcular desde la base (un solo paso de Undo, con barra de progreso y **Cancelar**). Con **Live update** se aplica solo, medio segundo después de cada cambio (hasta resolución 1025).
+
+**Tipos de capa**
+
+| Capa | Qué hace |
+|---|---|
+| **Noise** | Relieve procedural (los mismos parámetros que la sección 2) que se **suma**, se queda con el **máximo** o **reemplaza**. Puede limitarse a un área redonda. |
+| **Hill** | Colina redonda (o foso con altura negativa): centro, radio, caída y altura en metros. |
+| **Plateau** | Zona plana redonda para un pueblo o un campamento, a una altura fija o a la que ya tiene el centro. |
+| **Smooth** | Suaviza todo el terreno o un área. |
+| **Road** | Franja nivelada que sigue un camino (la misma que **Carve path**). |
+| **River** | Cauce que **solo baja** a lo largo del camino, en el sentido en que lo trazaste: el fondo sigue el terreno suavizado menos la profundidad y se queda plano donde el terreno sube. Las orillas se funden con el suelo. |
+
+**Caminos y áreas en la escena.** Una capa Road o River toma su trazado con **Path from selected object**: de los hijos del objeto seleccionado (en el orden de la Jerarquía) o, si tienes el paquete **Splines** (`com.unity.splines` 2.0 o superior), de su primer spline. Los puntos se guardan en la capa en metros del terreno, así que el camino no depende de ningún objeto de la escena. Mientras la capa está abierta se dibuja en la Scene view y sus puntos se **arrastran** con un manipulador (también el centro de las áreas, con su radio y su caída). Con **Centre on selected object** llevas un área al objeto elegido.
+
+**Si tocas el terreno a mano.** El stack recuerda lo último que escribió. Si el terreno ya no coincide (esculpiste, erosionaste o pintaste las alturas con otra herramienta), **Apply layers** avisa antes de descartar esos cambios y deja elegir: descartarlos, cancelar o **Keep as new base** (el terreno actual pasa a ser la base y las capas se aplican encima). **Restore base** devuelve el terreno a la base sin capas, y **Use terrain as base** sustituye la base guardada por el terreno actual (no se puede deshacer, pide confirmación). La resolución del heightmap debe ser la misma que cuando se guardó la base.
+
+La pintura automática (sección 4) y la vegetación (sección 5) siguen siendo pasos aparte: vuelve a aplicarlas después de cambiar la forma.
 
 ## Flujo recomendado
 
@@ -76,7 +105,9 @@ El cálculo vive en clases puras sin escena (`HeightmapOps`, `HeightmapGenerator
 
 - La vegetación usa el sistema de **árboles** del Terrain: no reparte hierba ni detalles (`DetailPrototype`), y las rocas o props sueltos se colocan mejor con el Prefab Painter. Un prefab con un solo material y sin LOD funciona, pero un bosque grande pide prefabs con LOD.
 - Con **Replace existing** desactivado, los árboles nuevos se añaden a los que ya hay sin comprobar solapes con ellos.
-- Los caminos se definen con los hijos de un objeto, no con splines de Unity. Para un trazado largo basta con colocar más hijos.
+- Los caminos de la sección 3 se definen con los hijos de un objeto. Las capas Road y River aceptan además un spline si el paquete Splines está instalado (es opcional: sin él todo sigue funcionando con hijos).
+- Las capas Road y River no pintan el suelo ni colocan agua: solo modelan el relieve. El agua se pone con un plano o un shader de agua a la altura del cauce.
+- Las capas trabajan sobre un solo terreno y solo con áreas redondas: no hay máscaras pintadas ni capas que dependan de otra capa.
 - Las operaciones se calculan de una vez, con barra de progreso y cancelación, no repartidas en varios frames. Una erosión larga sobre un terreno de 2049 puede tardar unos segundos.
 - El terreno se supone sin rotar. El pintado funciona con un solo terreno (sin mosaicos de terrenos vecinos).
 - Los terrenos grandes ocupan memoria en el Undo: cada paso guarda una copia del `TerrainData`.
@@ -84,4 +115,4 @@ El cálculo vive en clases puras sin escena (`HeightmapOps`, `HeightmapGenerator
 
 ## Tests
 
-Tests de EditMode en `Tests/Editor`: operaciones de heightmap (normalizar, muestreo, reescalado, máscaras, aplanado, suavizado, erosión), erosión hidráulica (misma semilla, mismo resultado; nunca crea material; alturas entre 0 y 1; cancelación), reparto de vegetación (densidad, bandas de altura y pendiente, distancia mínima, grupos, límite de instancias, prioridad entre reglas, cancelación), generador (determinismo, rangos, isla, cancelación), importación (RAW en los dos órdenes de bytes, texturas), curva y carving de caminos, cálculo del pintado (bandas, pendiente, prioridad, suma 1, ruido repetible), reglas de pintado, tamaños y resoluciones válidos, y la lectura y escritura sobre un `TerrainData` real.
+Tests de EditMode en `Tests/Editor`: operaciones de heightmap (normalizar, muestreo, reescalado, máscaras, aplanado, suavizado, erosión), erosión hidráulica (misma semilla, mismo resultado; nunca crea material; alturas entre 0 y 1; cancelación), reparto de vegetación (densidad, bandas de altura y pendiente, distancia mínima, grupos, límite de instancias, prioridad entre reglas, cancelación), generador (determinismo, rangos, isla, cancelación), importación (RAW en los dos órdenes de bytes, texturas), curva y carving de caminos, cálculo del pintado (bandas, pendiente, prioridad, suma 1, ruido repetible), reglas de pintado, tamaños y resoluciones válidos, la lectura y escritura sobre un `TerrainData` real y las capas (orden y opacidad de las capas, colinas, mesetas, ruido con área, carreteras, ríos que nunca suben, formato de la base, detección de cambios a mano y lectura de caminos).

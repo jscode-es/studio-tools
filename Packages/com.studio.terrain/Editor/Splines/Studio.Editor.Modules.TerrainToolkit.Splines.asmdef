@@ -1,0 +1,28 @@
+{
+    "name": "Studio.Editor.Modules.TerrainToolkit.Splines",
+    "rootNamespace": "Studio.Editor.Modules.TerrainToolkit",
+    "references": [
+        "Studio.Editor.Modules.TerrainToolkit",
+        "Unity.Splines",
+        "Unity.Mathematics"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "STUDIO_SPLINES"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.splines",
+            "expression": "2.0.0",
+            "define": "STUDIO_SPLINES"
+        }
+    ],
+    "noEngineReferences": false
+}
