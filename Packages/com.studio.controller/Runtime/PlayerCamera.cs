@@ -152,16 +152,16 @@ namespace Studio.Runtime.Controller
             var origin = _pivot + side;
             var direction = Quaternion.Euler(_pitch, _yaw, 0f) * Vector3.back;
 
-            var hit = Physics.SphereCast(
+            var hit = CameraCollision.TryFindObstacle(
                 origin,
                 Mathf.Max(0.01f, settings.CollisionRadius),
                 direction,
-                out var info,
                 settings.Distance,
                 _obstacleLayers,
-                QueryTriggerInteraction.Ignore);
+                _player.transform,
+                out var hitDistance);
 
-            var distance = CameraMath.FitDistance(settings.Distance, hit, hit ? info.distance : 0f, MinOrbitDistance);
+            var distance = CameraMath.FitDistance(settings.Distance, hit, hitDistance, MinOrbitDistance);
             transform.SetPositionAndRotation(origin + direction * distance, Quaternion.Euler(_pitch, _yaw, 0f));
         }
 

@@ -19,7 +19,7 @@ Una ventana crea el jugador completo en la escena abierta, en un solo paso de Un
 | Tipo | Cámara | El cuerpo |
 |---|---|---|
 | First Person | Los ojos del jugador; ratón o stick derecho para mirar | Gira con la cámara |
-| Third Person | Órbita por detrás con desplazamiento de hombro y colisión con paredes | Gira hacia donde camina |
+| Third Person | Órbita por detrás con desplazamiento de hombro y colisión con paredes (nunca con el propio jugador) | Gira hacia donde camina |
 | Top Down | Alta, casi vertical, ángulo fijo | Gira hacia donde camina |
 | Isometric | Diagonal fija, ortográfica | Gira hacia donde camina; el movimiento sigue la diagonal de la cámara |
 | Side Scroller (2.5D) | De lado, ángulo fijo | Solo se mueve en un eje |
@@ -75,13 +75,14 @@ Por defecto la cámara es la propia de Studio (`PlayerCamera`), sin dependencias
 
 - Un pivote sigue al jugador a la altura del perfil y gira con la mirada que `PlayerCamera` lee de la entrada.
 - Una **Cinemachine Camera** sigue ese pivote: *Hard Lock To Target* en primera persona y *Third Person Follow* en los demás tipos (sin colisión con techos y paredes en top-down, isométrico y 2.5D; con lente ortográfica en isométrico).
+- En tercera persona, Cinemachine ignora al jugador como obstáculo por su **tag**. Si el jugador no tiene ninguno, se le pone `Player`.
 - La cámara real lleva un **Cinemachine Brain** y `PlayerCamera` solo lee la entrada.
 
 Cinemachine 3 trae como dependencia propia el paquete `com.unity.splines`, que Unity instala solo. Así puedes añadir mezclas, amortiguación y extensiones de Cinemachine. Sin Cinemachine el ensamblado del puente ni se compila y la casilla aparece desactivada.
 
 ## Código
 
-- `Runtime/` (`Studio.Runtime.Controller`): perfiles, `MotorSimulator`, `PlayerController`, `PlayerCamera`, matemáticas puras (`PlayerMath`, `CameraMath`).
+- `Runtime/` (`Studio.Runtime.Controller`): perfiles, `MotorSimulator`, `PlayerController`, `PlayerCamera`, `CameraCollision` (obstáculos de la cámara), matemáticas puras (`PlayerMath`, `CameraMath`).
 - `Runtime/Input/`: `StudioPlayerInput`, el único ensamblado que depende del Input System.
 - `Runtime/Cinemachine/`: `PlayerCinemachineRig`, solo si existe `com.unity.cinemachine` (`versionDefines`).
 - `Editor/` (`Studio.Editor.Modules.PlayerControl`): módulo, ventana, fábrica del jugador e inspector de perfiles.
@@ -89,4 +90,4 @@ Cinemachine 3 trae como dependencia propia el paquete `com.unity.splines`, que U
 
 ## Verificación pendiente
 
-El código se escribió sin compilador a mano: se comprueba en Unity. Los puntos a vigilar son `InspectorElement.FillDefaultInspector` y `TrackSerializedObjectValue` en el inspector del perfil, el `SphereCast` del suelo y de la cámara contra el propio jugador, los nombres de las clases de Cinemachine 3 usadas por el puente (`CinemachineThirdPersonFollow`, `CinemachineRotateWithFollowTarget`, `LensSettings.OverrideModes`) y que `Active Input Handling` incluya el Input System.
+El código se escribió sin compilador a mano: se comprueba en Unity. Los puntos a vigilar son `InspectorElement.FillDefaultInspector` y `TrackSerializedObjectValue` en el inspector del perfil, el `SphereCast` del suelo contra el propio jugador, los nombres de las clases de Cinemachine 3 usadas por el puente (`CinemachineThirdPersonFollow`, `CinemachineRotateWithFollowTarget`, `LensSettings.OverrideModes`) y que `Active Input Handling` incluya el Input System.
