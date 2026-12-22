@@ -3,7 +3,7 @@
 All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.2.3] - 2026-12-22
 
 ### Fixed
 - The third-person camera no longer jumps into the player when it runs towards the camera. The camera follows with a small delay, so the player's own capsule got between the pivot and the camera and was taken for a wall. The collision check now ignores the player and everything under it (`CameraCollision`).

@@ -95,7 +95,7 @@
             "displayName": "Character Controller",
             "description": "Ready-to-use players (first person, third person, top-down, isometric and side-scroller) with their cameras and movement profiles.",
             "category": "Gameplay",
-            "version": "0.2.2",
+            "version": "0.2.3",
             "minCoreVersion": "0.4.0"
         },
         {

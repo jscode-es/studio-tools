@@ -2,6 +2,14 @@
 
 Cambios del monorepo. Cada paquete lleva además su propio `CHANGELOG.md` con el detalle.
 
+## 2026-12-22: la cámara en tercera persona no choca con el jugador
+
+Character Controller 0.2.3. En tercera persona, al correr hacia la cámara, la imagen se rompía: la cámara sigue al jugador con un pequeño retraso, la cápsula del propio jugador quedaba en medio y se tomaba por una pared. La comprobación de obstáculos ignora ahora al jugador, también con Cinemachine (por el tag del jugador, que pasa a ser `Player` si no tiene ninguno).
+
+| Paquete | Versión | Tag |
+| --- | --- | --- |
+| `com.studio.controller` | 0.2.3 | `com.studio.controller-v0.2.3` |
+
 ## 2026-12-18: Project Settings > Studio sin secciones solapadas
 
 Núcleo 0.8.2. `Edit > Project Settings > Studio` dibujaba las secciones de los módulos unas sobre otras (campos, etiquetas y avisos montados, alturas colapsadas). Una página de Project Settings hecha con UI Toolkit tiene altura fija y Unity no la desplaza; con más de 15 módulos el contenido era más alto que la ventana y el layout lo encogía hasta que cabía. La página tiene ahora su propio scroll vertical y cada sección conserva su altura.
