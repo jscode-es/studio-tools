@@ -3,6 +3,12 @@
 All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- The third-person camera no longer jumps into the player when it runs towards the camera. The camera follows with a small delay, so the player's own capsule got between the pivot and the camera and was taken for a wall. The collision check now ignores the player and everything under it (`CameraCollision`).
+- The same problem with Cinemachine: the rig sets `AvoidObstacles.IgnoreTag` to the tag of the player, and gives the player Unity's `Player` tag when it has none. Rigs that are already in a scene are fixed when the game starts.
+
 ## [0.2.2] - 2026-12-17
 
 ### Added

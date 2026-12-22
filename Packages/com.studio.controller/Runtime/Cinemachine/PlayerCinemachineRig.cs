@@ -13,6 +13,9 @@ namespace Studio.Runtime.Controller
     [DefaultExecutionOrder(-40)]
     public sealed class PlayerCinemachineRig : MonoBehaviour
     {
+        private const string UntaggedTag = "Untagged";
+        private const string PlayerTag = "Player";
+
         [SerializeField]
         private PlayerController _player;
 
@@ -66,6 +69,7 @@ namespace Studio.Runtime.Controller
                 // be pushed in by roofs and walls, and Cinemachine leaves the avoidance off until it is enabled.
                 follow.AvoidObstacles.Enabled = kind == PlayerKind.ThirdPerson;
                 follow.AvoidObstacles.CameraRadius = Mathf.Max(0.001f, settings.CollisionRadius);
+                IgnorePlayerBody(player, follow);
             }
 
             rigObject.AddComponent<CinemachineRotateWithFollowTarget>();
@@ -75,6 +79,35 @@ namespace Studio.Runtime.Controller
             rig._playerCamera = playerCamera;
             rig._pivot = pivot.transform;
             return rigObject;
+        }
+
+        private void Awake()
+        {
+            // Rigs saved before the tag was set would still take the player for an obstacle.
+            if (_player != null && TryGetComponent<CinemachineThirdPersonFollow>(out var follow))
+            {
+                IgnorePlayerBody(_player, follow);
+            }
+        }
+
+        /// <summary>
+        /// Keeps Cinemachine from taking the player's own capsule for an obstacle, which pulls the camera into the
+        /// body when the player runs towards it. Cinemachine tells them apart by tag, so a player without one gets
+        /// Unity's built-in "Player". A tag that somebody already chose is respected.
+        /// </summary>
+        private static void IgnorePlayerBody(PlayerController player, CinemachineThirdPersonFollow follow)
+        {
+            if (!follow.AvoidObstacles.Enabled || !string.IsNullOrEmpty(follow.AvoidObstacles.IgnoreTag))
+            {
+                return;
+            }
+
+            if (player.CompareTag(UntaggedTag))
+            {
+                player.gameObject.tag = PlayerTag;
+            }
+
+            follow.AvoidObstacles.IgnoreTag = player.tag;
         }
 
         private void LateUpdate()
