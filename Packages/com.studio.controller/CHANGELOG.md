@@ -3,6 +3,16 @@
 All notable changes to this package are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.2.4] - 2026-12-28
+
+### Fixed
+- The third-person camera no longer goes through walls and roofs. When the player walked along a wall, the check started at the shoulder, already inside the wall, and a check that starts inside a collider does not see it. With a cave made of a single mesh that turned off the whole collision. The check now starts inside the player and has two steps: to the shoulder and then back to the camera.
+- The near plane no longer cuts through a wall the camera is touching. `PlayerCamera` lowers the near clip of the camera to fit `CollisionRadius` when it is needed.
+
+### Changed
+- The camera goes back out little by little, and comes in without a jump when there is room for it.
+- When a narrow place leaves the camera against the player, the body is hidden and keeps its shadow.
+
 ## [0.2.3] - 2026-12-22
 
 ### Fixed

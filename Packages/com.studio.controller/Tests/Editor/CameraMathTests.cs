@@ -153,5 +153,39 @@ namespace Studio.Editor.Modules.PlayerControl.Tests
         {
             Assert.AreEqual(0.3f, CameraMath.FitDistance(4f, true, 0f, 0.3f), 0.001f);
         }
+
+        [Test]
+        public void SafeHeight_IsInsideTheBody()
+        {
+            Assert.AreEqual(1.55f, CameraMath.SafeHeight(1.6f, 1.8f, 0.25f), 0.001f);
+            Assert.AreEqual(0.95f, CameraMath.SafeHeight(1.6f, 1.2f, 0.25f), 0.001f, "Crouched.");
+            Assert.AreEqual(1f, CameraMath.SafeHeight(1f, 1.8f, 0.25f), 0.001f);
+        }
+
+        [Test]
+        public void SweepRadius_FitsInsideTheBody()
+        {
+            Assert.AreEqual(0.25f, CameraMath.SweepRadius(0.25f, 0.35f), 0.001f);
+            Assert.AreEqual(0.18f, CameraMath.SweepRadius(0.25f, 0.2f), 0.001f);
+        }
+
+        [Test]
+        public void Return_ComesInAtOnceAndGoesOutLittleByLittle()
+        {
+            Assert.AreEqual(1f, CameraMath.Return(4f, 1f, 0.2f, 0.016f), 0.001f);
+
+            var next = CameraMath.Return(1f, 4f, 0.2f, 0.016f);
+            Assert.Greater(next, 1f);
+            Assert.Less(next, 2f);
+        }
+
+        [Test]
+        public void MaxNearClip_KeepsTheCornersInsideTheSphere()
+        {
+            var near = CameraMath.MaxNearClip(0.25f, 65f, 16f / 9f);
+            var tall = near * Mathf.Tan(32.5f * Mathf.Deg2Rad);
+
+            Assert.AreEqual(0.25f, new Vector3(tall * 16f / 9f, tall, near).magnitude, 0.001f);
+        }
     }
 }

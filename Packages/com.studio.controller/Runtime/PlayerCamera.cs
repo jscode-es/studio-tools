@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Studio.Runtime.Controller
 {
@@ -12,7 +13,17 @@ namespace Studio.Runtime.Controller
     [RequireComponent(typeof(Camera))]
     public sealed class PlayerCamera : MonoBehaviour
     {
-        private const float MinOrbitDistance = 0.3f;
+        /// <summary>How much smaller the second sweep is than the first, so it never starts against a wall.</summary>
+        private const float SweepMargin = 0.02f;
+
+        /// <summary>Seconds the camera takes to move away again when nothing is in its way any more.</summary>
+        private const float ReturnTime = 0.2f;
+
+        /// <summary>Seconds it takes to come closer when something gets in between but there is room where it is.</summary>
+        private const float ApproachTime = 0.08f;
+
+        /// <summary>Metres from the body at which the camera is so close that it would only see a piece of it.</summary>
+        private const float HideMargin = 0.15f;
 
         [SerializeField]
         private PlayerController _player;
@@ -38,6 +49,14 @@ namespace Studio.Runtime.Controller
         private Vector3 _pivot;
         private bool _hasPivot;
         private bool _started;
+        private CharacterController _body;
+        private float _nearClip;
+        private float _reach = 1f;
+        private float _distance = float.MaxValue;
+        private Vector3 _lastPlace;
+        private bool _hasPlace;
+        private Renderer[] _hidden;
+        private ShadowCastingMode[] _hiddenShadows;
 
         public float Yaw => _yaw;
 
@@ -81,6 +100,9 @@ namespace Studio.Runtime.Controller
         {
             _started = false;
             _hasPivot = false;
+            _reach = 1f;
+            _distance = float.MaxValue;
+            _hasPlace = false;
         }
 
         private void OnEnable()
@@ -94,6 +116,7 @@ namespace Studio.Runtime.Controller
 
         private void OnDisable()
         {
+            ShowBody();
             if (_lockCursor && Application.isPlaying)
             {
                 Cursor.lockState = CursorLockMode.None;
@@ -142,27 +165,141 @@ namespace Studio.Runtime.Controller
                 return;
             }
 
+            ShowBody();
+
             var offset = CameraMath.OrbitOffset(_pitch, _yaw, settings.Distance);
             transform.SetPositionAndRotation(_pivot + offset, Quaternion.Euler(_pitch, _yaw, 0f));
         }
 
+        /// <summary>
+        /// Two sweeps, and the first one starts inside the player, where there is always room. The shoulder can be
+        /// inside a wall when the player walks along it, and a sweep that starts there does not see that wall.
+        /// </summary>
         private void PlaceThirdPerson(CameraSettings settings)
         {
-            var side = Quaternion.Euler(0f, _yaw, 0f) * Vector3.right * settings.ShoulderOffset;
-            var origin = _pivot + side;
+            var player = _player.transform;
+            var body = Body();
+            var radius = CameraMath.SweepRadius(settings.CollisionRadius, body != null ? body.radius : settings.CollisionRadius);
+            var height = body != null ? CameraMath.SafeHeight(settings.PivotHeight, body.height, radius) : settings.PivotHeight;
+            var inside = player.position + Vector3.up * height;
+
+            var shoulder = _pivot + Quaternion.Euler(0f, _yaw, 0f) * Vector3.right * settings.ShoulderOffset;
+            var toShoulder = shoulder - inside;
+            var length = toShoulder.magnitude;
+            if (length > 0.001f)
+            {
+                var blocked = CameraCollision.TryFindObstacle(inside, radius, toShoulder / length, length, _obstacleLayers, player, out var room);
+                _reach = CameraMath.Return(_reach, blocked ? room / length : 1f, ReturnTime, Time.deltaTime);
+            }
+
+            var origin = inside + toShoulder * _reach;
             var direction = Quaternion.Euler(_pitch, _yaw, 0f) * Vector3.back;
+            radius -= SweepMargin;
+            var hit = CameraCollision.TryFindObstacle(origin, radius, direction, settings.Distance, _obstacleLayers, player, out var hitDistance);
+            var free = CameraMath.FitDistance(settings.Distance, hit, hitDistance, 0f);
+            radius -= SweepMargin;
+            _distance = _hasPlace && _distance > free && CanGlide(origin, direction, free, radius, player, out var closer)
+                ? closer
+                : CameraMath.Return(_distance, free, ReturnTime, Time.deltaTime);
 
-            var hit = CameraCollision.TryFindObstacle(
-                origin,
-                Mathf.Max(0.01f, settings.CollisionRadius),
-                direction,
-                settings.Distance,
-                _obstacleLayers,
-                _player.transform,
-                out var hitDistance);
+            FitNearClip(radius);
+            _lastPlace = origin + direction * _distance;
+            _hasPlace = true;
+            transform.SetPositionAndRotation(_lastPlace, Quaternion.Euler(_pitch, _yaw, 0f));
+            HideBodyWhenClose(body);
+        }
 
-            var distance = CameraMath.FitDistance(settings.Distance, hit, hitDistance, MinOrbitDistance);
-            transform.SetPositionAndRotation(origin + direction * distance, Quaternion.Euler(_pitch, _yaw, 0f));
+        /// <summary>In a narrow place the camera ends up against the player: it keeps its shadow, but not its body.</summary>
+        private void HideBodyWhenClose(CharacterController body)
+        {
+            if (body == null || _player.Visual == null)
+            {
+                ShowBody();
+                return;
+            }
+
+            var gap = Mathf.Sqrt(body.bounds.SqrDistance(_lastPlace));
+            if (_hidden != null)
+            {
+                if (gap > HideMargin * 2f)
+                {
+                    ShowBody();
+                }
+
+                return;
+            }
+
+            if (gap > HideMargin)
+            {
+                return;
+            }
+
+            _hidden = _player.Visual.GetComponentsInChildren<Renderer>();
+            _hiddenShadows = new ShadowCastingMode[_hidden.Length];
+            for (var i = 0; i < _hidden.Length; i++)
+            {
+                _hiddenShadows[i] = _hidden[i].shadowCastingMode;
+                _hidden[i].shadowCastingMode = ShadowCastingMode.ShadowsOnly;
+            }
+        }
+
+        private void ShowBody()
+        {
+            if (_hidden == null)
+            {
+                return;
+            }
+
+            for (var i = 0; i < _hidden.Length; i++)
+            {
+                if (_hidden[i] != null)
+                {
+                    _hidden[i].shadowCastingMode = _hiddenShadows[i];
+                }
+            }
+
+            _hidden = null;
+        }
+
+        /// <summary>
+        /// Something is between the player and the camera. If the camera can move from where it was to a place a bit
+        /// closer without touching anything, it is still on this side of the walls and does not need to jump.
+        /// </summary>
+        private bool CanGlide(Vector3 origin, Vector3 direction, float free, float radius, Transform player, out float closer)
+        {
+            closer = Mathf.Lerp(_distance, free, 1f - Mathf.Exp(-Time.deltaTime / ApproachTime));
+            var move = origin + direction * closer - _lastPlace;
+            var length = move.magnitude;
+            return length < 0.001f || !CameraCollision.TryFindObstacle(_lastPlace, radius, move / length, length, _obstacleLayers, player, out _);
+        }
+
+        /// <summary>The corners of the near plane must stay inside the sphere, or they cut through what it touches.</summary>
+        private void FitNearClip(float radius)
+        {
+            if (_camera == null)
+            {
+                _camera = GetComponent<Camera>();
+            }
+
+            if (_nearClip <= 0f)
+            {
+                _nearClip = _camera.nearClipPlane;
+            }
+
+            if (!_camera.orthographic)
+            {
+                _camera.nearClipPlane = Mathf.Min(_nearClip, CameraMath.MaxNearClip(radius, _camera.fieldOfView, _camera.aspect));
+            }
+        }
+
+        private CharacterController Body()
+        {
+            if (_body == null)
+            {
+                _body = _player.GetComponent<CharacterController>();
+            }
+
+            return _body;
         }
 
         private void EnsureStarted()
