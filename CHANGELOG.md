@@ -2,6 +2,14 @@
 
 Cambios del monorepo. Cada paquete lleva además su propio `CHANGELOG.md` con el detalle.
 
+## 2026-12-28: la cámara en tercera persona no atraviesa paredes ni techos
+
+Character Controller 0.2.4. Al caminar pegado a una pared, la comprobación de obstáculos empezaba en el hombro, que ya estaba dentro de la pared, y desde ahí no la veía. En una cueva hecha de una sola malla eso apagaba toda la colisión y se veía el exterior. Ahora empieza dentro del jugador, el plano cercano de la cámara se ajusta para no cortar la pared que toca, la cámara vuelve a alejarse poco a poco y, si queda pegada al jugador, su cuerpo se oculta y conserva la sombra.
+
+| Paquete | Versión | Tag |
+| --- | --- | --- |
+| `com.studio.controller` | 0.2.4 | `com.studio.controller-v0.2.4` |
+
 ## 2026-12-22: la cámara en tercera persona no choca con el jugador
 
 Character Controller 0.2.3. En tercera persona, al correr hacia la cámara, la imagen se rompía: la cámara sigue al jugador con un pequeño retraso, la cápsula del propio jugador quedaba en medio y se tomaba por una pared. La comprobación de obstáculos ignora ahora al jugador, también con Cinemachine (por el tag del jugador, que pasa a ser `Player` si no tiene ninguno).

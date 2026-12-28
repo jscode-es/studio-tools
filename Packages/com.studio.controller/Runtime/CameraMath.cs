@@ -42,6 +42,40 @@ namespace Studio.Runtime.Controller
             pitch = ClampPitch(pitch, settings.MinPitch, settings.MaxPitch);
         }
 
+        /// <summary>The radius to sweep with: it has to fit inside the body of the player, where the sweep starts.</summary>
+        public static float SweepRadius(float wanted, float bodyRadius)
+        {
+            return Mathf.Clamp(Mathf.Min(wanted, bodyRadius * 0.9f), 0.05f, 1f);
+        }
+
+        /// <summary>The height closest to the pivot at which a sphere is still inside the body of the player.</summary>
+        public static float SafeHeight(float pivotHeight, float bodyHeight, float radius)
+        {
+            return Mathf.Clamp(pivotHeight, Mathf.Min(radius, bodyHeight * 0.5f), Mathf.Max(bodyHeight - radius, bodyHeight * 0.5f));
+        }
+
+        /// <summary>
+        /// Comes in at once, because what is beyond <paramref name="free"/> is inside a wall, and goes out little by
+        /// little. <paramref name="time"/> is the time constant in seconds.
+        /// </summary>
+        public static float Return(float current, float free, float time, float deltaTime)
+        {
+            if (current >= free || time <= 0f)
+            {
+                return free;
+            }
+
+            return deltaTime > 0f ? Mathf.Lerp(current, free, 1f - Mathf.Exp(-deltaTime / time)) : current;
+        }
+
+        /// <summary>The furthest near plane whose corners are inside a sphere around the camera.</summary>
+        public static float MaxNearClip(float radius, float fieldOfView, float aspect)
+        {
+            var tall = Mathf.Tan(Mathf.Clamp(fieldOfView, 1f, 179f) * 0.5f * Mathf.Deg2Rad);
+            var wide = tall * Mathf.Max(0.01f, aspect);
+            return Mathf.Max(0.01f, radius / Mathf.Sqrt(1f + tall * tall + wide * wide));
+        }
+
         /// <summary>How far the camera sits from its pivot after a collision check against the world.</summary>
         public static float FitDistance(float desired, bool hit, float hitDistance, float minDistance)
         {
